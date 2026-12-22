@@ -8,3 +8,5 @@ skills-lock.json
 next-env.d.ts
 .env*
 .qa/
+
+public/icon-*.png
