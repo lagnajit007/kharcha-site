@@ -1,0 +1,2 @@
+coverage stage-1: 195 frames, 3.22s, largest gap 17.8ms (complete)
+jumps: no-issues-detected; visual motion review is still required

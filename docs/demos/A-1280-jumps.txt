@@ -1,0 +1,4 @@
+coverage stage-1: 505 frames, 8.41s, largest gap 48.1ms (inconclusive)
+  incomplete: 1 sampling gap(s) exceeded 27ms; motion during those gaps was not judged
+[stage-1] manual: same-box content change: b "1" changes text or drawing at 3.06s; inspect the transition in motion (geometry alone cannot judge it)
+jumps: inconclusive; visual motion review is still required

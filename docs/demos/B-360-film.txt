@@ -1,0 +1,22 @@
+10 frames every 500ms -> D:\Kharcha-Site\docs\demos\B-360.png
+coverage stage-1: 309 frames, 5.21s, largest gap 67.4ms (inconclusive)
+  incomplete: 18 sampling gap(s) exceeded 27ms; motion during those gaps was not judged
+[stage-1] lopsided: div.track has 0px on the left and 44px on the right (10 frames from 0.0s)
+[stage-1] near-tangent: div.ss-phone__glass sits 1px from the stage's left edge (10 frames from 0.0s)
+[stage-1] kit override: .ss-phone[data-frame="android"] .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (10 frames from 0.0s)
+[stage-1] kit override: .ss-phone[data-frame="android"] .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (10 frames from 0.0s)
+[stage-1] kit override: .ss-phone[data-frame="android"] .ss-phone__home is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (10 frames from 0.0s)
+[stage-1] kit override: .ss-phone__screen is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (10 frames from 0.0s)
+[stage-1] kit override: .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (10 frames from 0.0s)
+[stage-1] kit override: .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (10 frames from 0.0s)
+[stage-1] framing: div.ss-phone ends 3px short of the bottom edge; give it a full gutter (16px) or run it well past the edge so it is clearly masked (10 frames from 0.0s)
+[stage-1] framing: div.ss-phone is whole but off center (left 0, right 0, top 0, bottom 3px in the visible crop); a whole window gets even margins (10 frames from 0.0s)
+[stage-1] small text: small "₹20 debited · SHARMA" renders at 8.6px on a phone; the floor is about 10px, so lay compact out at the column's width and set its type for it, not shrunk from the wide design (0.0s, 0.5s)
+[stage-1] small text: small "To tag" renders at 8.6px on a phone; the floor is about 10px, so lay compact out at the column's width and set its type for it, not shrunk from the wide design (1.0s, 1.5s)
+[stage-1] touching: div.goal "Chai goal Coming s" is overlapping div.track; text never touches a neighboring box, so hold the pair apart with a fixed gap (gap: 8-12px), not leftover space (6 frames from 2.0s)
+[stage-1] small text: span.status "Coming soon" renders at 6.9px on a phone; the floor is about 10px, so lay compact out at the column's width and set its type for it, not shrunk from the wide design (6 frames from 2.0s)
+[stage-1] jump: sms "Bank SMS₹20 debite" y -5.1px in one frame at 1.05s [scroll-ready]
+[stage-1] lands on a transform: div "SSharma Tea StallTo " comes to rest at the end of a transform, so its text hops a fraction of a pixel as it lands; keep it on a layer for good (will-change: transform), or scale only its surface
+[stage-1] lands on a transform: b "8,4208,440" comes to rest at the end of a transform, so its text hops a fraction of a pixel as it lands; keep it on a layer for good (will-change: transform), or scale only its surface
+[stage-1] manual: same-box content change: screen-head "Payments" changes text or drawing at 2.43s [scroll-ready]; inspect the transition in motion (geometry alone cannot judge it)
+film: inconclusive; watch the motion and inspect every image before approval

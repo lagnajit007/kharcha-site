@@ -1,0 +1,27 @@
+{
+  "status": "no-issues-detected",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "complete",
+        "frames": 313,
+        "durationMs": 5199.4000000003725,
+        "medianMs": 16.699999999254942,
+        "maxGapMs": 23.5,
+        "skippedGaps": 0,
+        "cameraFrames": 0,
+        "reasons": []
+      },
+      "findings": [],
+      "manual": [
+        "same-box content change: strong \"₹20\" changes text or drawing at 1.65s; inspect the transition in motion (geometry alone cannot judge it)"
+      ]
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 0
+}

@@ -1,0 +1,11 @@
+6 frames every 500ms -> D:\Kharcha-Site\docs\demos\C2-360.png
+coverage stage-1: 203 frames, 3.36s, largest gap 26.2ms (complete)
+[stage-1] kit override: .ss-phone[data-frame="android"] .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)
+[stage-1] kit override: .ss-phone[data-frame="android"] .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)
+[stage-1] kit override: .ss-phone[data-frame="android"] .ss-phone__home is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)
+[stage-1] kit override: .ss-phone__screen is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)
+[stage-1] kit override: .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)
+[stage-1] kit override: .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)
+[stage-1] lopsided: div.track has 0px on the left and 44px on the right (1.5s, 2.0s, 2.5s)
+[stage-1] manual: same-box content change: b "8%" changes text or drawing at 0.61s; inspect the transition in motion (geometry alone cannot judge it)
+film: issues; watch the motion and inspect every image before approval

@@ -1,0 +1,3 @@
+coverage stage-1: 313 frames, 5.20s, largest gap 23.5ms (complete)
+[stage-1] manual: same-box content change: strong "₹20" changes text or drawing at 1.65s; inspect the transition in motion (geometry alone cannot judge it)
+jumps: no-issues-detected; visual motion review is still required

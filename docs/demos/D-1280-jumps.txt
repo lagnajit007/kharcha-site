@@ -1,0 +1,3 @@
+coverage stage-1: 195 frames, 3.22s, largest gap 31.6ms (inconclusive)
+  incomplete: 2 sampling gap(s) exceeded 27ms; motion during those gaps was not judged
+jumps: inconclusive; visual motion review is still required

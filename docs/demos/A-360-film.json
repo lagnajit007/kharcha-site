@@ -1,0 +1,53 @@
+{
+  "status": "inconclusive",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "inconclusive",
+        "frames": 500,
+        "durationMs": 8365,
+        "medianMs": 16.700000000186265,
+        "maxGapMs": 55,
+        "skippedGaps": 10,
+        "cameraFrames": 0,
+        "reasons": [
+          "10 sampling gap(s) exceeded 27ms; motion during those gaps was not judged",
+          "some layout geometry was still moving at the final shot"
+        ],
+        "framingSamples": 16,
+        "layout": {
+          "controls": 0,
+          "paddedContainers": 4,
+          "compositionCrops": 0
+        }
+      },
+      "findings": [
+        "near-tangent: div.ss-phone__glass sits 1px from the stage's left edge (16 frames from 0.0s)",
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (16 frames from 0.0s)",
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (16 frames from 0.0s)",
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__home is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (16 frames from 0.0s)",
+        "kit override: .ss-phone__screen is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (16 frames from 0.0s)",
+        "kit override: .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (16 frames from 0.0s)",
+        "kit override: .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (16 frames from 0.0s)",
+        "steps in its box: div.todo \"To tag 1\" moves by layout, so its text snaps to whole pixels while the box glides, and hops inside it as it lands; give it or a parent a lasting layer (will-change: transform), and glide it by a transform",
+        "steps in its box: b \"1\" moves by layout, so its text snaps to whole pixels while the box glides, and hops inside it as it lands; give it or a parent a lasting layer (will-change: transform), and glide it by a transform",
+        "steps in its box: div.payment \"GGupta KiranaMilk × \" moves by layout, so its text snaps to whole pixels while the box glides, and hops inside it as it lands; give it or a parent a lasting layer (will-change: transform), and glide it by a transform",
+        "steps in its box: i \"G\" moves by layout, so its text snaps to whole pixels while the box glides, and hops inside it as it lands; give it or a parent a lasting layer (will-change: transform), and glide it by a transform",
+        "lands on a transform: div.notice.show \"Kharcha · now₹20 at \" comes to rest at the end of a transform, so its text hops a fraction of a pixel as it lands; keep it on a layer for good (will-change: transform), or scale only its surface",
+        "steps in its box: span \"☕ Chai\" moves by layout, so its text snaps to whole pixels while the box glides, and hops inside it as it lands; give it or a parent a lasting layer (will-change: transform), and glide it by a transform",
+        "lands on a transform: div.incoming.show \"SSharma Tea Stall☕ C\" comes to rest at the end of a transform, so its text hops a fraction of a pixel as it lands; keep it on a layer for good (will-change: transform), or scale only its surface",
+        "lands on a transform: b \"8,4208,440\" comes to rest at the end of a transform, so its text hops a fraction of a pixel as it lands; keep it on a layer for good (will-change: transform), or scale only its surface"
+      ],
+      "manual": [
+        "same-box content change: b \"1\" changes text or drawing at 3.09s; inspect the transition in motion (geometry alone cannot judge it)",
+        "Layout checks remain deferred: div.notice.show: bottom content geometry is moving. Capture a settled state."
+      ]
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 2
+}

@@ -1,0 +1,31 @@
+{
+  "status": "inconclusive",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "inconclusive",
+        "frames": 194,
+        "durationMs": 3224,
+        "medianMs": 16.699999999254942,
+        "maxGapMs": 47.799999999813735,
+        "skippedGaps": 1,
+        "cameraFrames": 0,
+        "reasons": [
+          "1 sampling gap(s) exceeded 27ms; motion during those gaps was not judged"
+        ]
+      },
+      "findings": [
+        "jump: sms \"Bank SMS₹20 debite\" y -2.1px in one frame at 1.30s [scroll-ready]"
+      ],
+      "manual": [
+        "same-box content change: screen-head \"Payments\" changes text or drawing at 2.70s [scroll-ready]; inspect the transition in motion (geometry alone cannot judge it)"
+      ]
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 2
+}

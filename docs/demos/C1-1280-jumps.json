@@ -1,0 +1,29 @@
+{
+  "status": "inconclusive",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "inconclusive",
+        "frames": 311,
+        "durationMs": 5182.700000000186,
+        "medianMs": 16.700000000186265,
+        "maxGapMs": 33.40000000037253,
+        "skippedGaps": 2,
+        "cameraFrames": 0,
+        "reasons": [
+          "2 sampling gap(s) exceeded 27ms; motion during those gaps was not judged"
+        ]
+      },
+      "findings": [],
+      "manual": [
+        "same-box content change: strong \"₹20\" changes text or drawing at 1.67s; inspect the transition in motion (geometry alone cannot judge it)"
+      ]
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 2
+}

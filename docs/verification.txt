@@ -1,0 +1,111 @@
+﻿---- verified-build ----
+
+> kharcha-site@1.0.0 build
+> node scripts/assets.mjs && next build && node scripts/preload.mjs
+
+   ▲ Next.js 15.5.31
+   - Experiments (use with caution):
+     · cpus: 3
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 3.8s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/9) ...
+   Generating static pages (2/9)
+   Generating static pages (4/9)
+   Generating static pages (6/9)
+ ✓ Generating static pages (9/9)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    9.47 kB         147 kB
+├ ○ /_not-found                            133 B         104 kB
+├ ○ /install                             2.19 kB         139 kB
+├ ○ /manifest.webmanifest                  133 B         104 kB
+├ ○ /privacy                             2.45 kB         140 kB
+├ ○ /robots.txt                            133 B         104 kB
+└ ○ /sitemap.xml                           133 B         104 kB
++ First Load JS shared by all             104 kB
+  ├ chunks/255-10e97c251ad6d290.js       46.7 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          2.56 kB
+
+
+○  (Static)  prerendered as static content
+
+---- verified-browser ----
+1440 [ 1440, 188, 1, 'inter, "inter Fallback"' ]
+request https://api.github.com/repos/lagnajit007/kharcha/releases/latest
+faq true errors []
+360 [ 360, 180, 1, 'inter, "inter Fallback"' ]
+request https://api.github.com/repos/lagnajit007/kharcha/releases/latest
+faq true errors []
+sheet 1
+768 [ 768, 113, 1, 'inter, "inter Fallback"' ]
+request https://api.github.com/repos/lagnajit007/kharcha/releases/latest
+faq true errors []
+2560 [ 2560, 188, 1, 'inter, "inter Fallback"' ]
+request https://api.github.com/repos/lagnajit007/kharcha/releases/latest
+faq true errors []
+---- verified-edge ----
+noJS OK []
+reduced OK []
+iOS OK []
+android OK []
+failure OK []
+success OK []
+200% width [ 360 ]
+long OK []
+JS gzip [
+  [ 'webpack-0e4b1eb253120b6a.js', 2339 ],
+  [ '4bd1b696-c023c6e3521b1417.js', 54358 ],
+  [ '255-10e97c251ad6d290.js', 46832 ],
+  [ 'main-app-0bd27080800f0309.js', 226 ],
+  [ 'page-9d05efeb5982c5a4.js', 4077 ],
+  [ '88-a0dea86d04336279.js', 33598 ],
+  [ '440-87f52593d19f0fb3.js', 5390 ],
+  [ '403-a5edce8c8e546c23.js', 8845 ],
+  [ 'layout-c53b0040c84a15e2.js', 3042 ],
+  [ '328.f8f9321cbf27dab6.js', 20397 ]
+]
+anchor [ '#how', 95.796875, 1 ]
+story step 1
+desktop OK []
+---- nav ----
+menu [ '#features', 95.78125 ]
+back [ '#features', 4696, 95.78125 ]
+forward http://127.0.0.1:4190/privacy/
+download https://github.com/lagnajit007/kharcha/releases/latest/download/Kharcha.apk
+slow network before [ 338, 56 ]
+after [ 338, 56 ]
+---- npm run lint ----
+✔ No ESLint warnings or errors
+---- npm audit --omit=dev ----
+found 0 vulnerabilities
+---- Authored source hex values outside tokens ----
+---- Authored URL literals ----
+src/app/page.jsx:15:            "@context": "https://schema.org",
+src/components/release.jsx:15:    "https://api.github.com/repos/lagnajit007/kharcha/releases/latest",
+src/content/config.js:5:    "https://github.com/lagnajit007/kharcha/releases/latest/download/Kharcha.apk",
+src/content/config.js:6:  releasesUrl: "https://github.com/lagnajit007/kharcha/releases/latest",
+src/content/config.js:7:  repoUrl: "https://github.com/lagnajit007/kharcha",
+---- Mobile Lighthouse ----
+12.8.2 mobile
+[
+  [ 'performance', 0.97 ],
+  [ 'accessibility', 0.96 ],
+  [ 'best-practices', 1 ],
+  [ 'seo', 1 ]
+] 1.9 s 0 150 ms
+---- Final compressed export ----
+12.8.2 mobile
+[
+  [ 'performance', 0.95 ],
+  [ 'accessibility', 1 ],
+  [ 'best-practices', 1 ],
+  [ 'seo', 1 ]
+] 2.3 s 0 210 ms

@@ -1,0 +1,29 @@
+{
+  "status": "inconclusive",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "inconclusive",
+        "frames": 193,
+        "durationMs": 3199.4000000003725,
+        "medianMs": 16.699999999254942,
+        "maxGapMs": 30.600000000558794,
+        "skippedGaps": 2,
+        "cameraFrames": 0,
+        "reasons": [
+          "2 sampling gap(s) exceeded 27ms; motion during those gaps was not judged"
+        ]
+      },
+      "findings": [],
+      "manual": [
+        "same-box content change: b \"8%\" changes text or drawing at 0.58s; inspect the transition in motion (geometry alone cannot judge it)"
+      ]
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 2
+}

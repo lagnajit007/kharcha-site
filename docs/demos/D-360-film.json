@@ -1,0 +1,45 @@
+{
+  "status": "inconclusive",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "inconclusive",
+        "frames": 204,
+        "durationMs": 3369.399999999441,
+        "medianMs": 16.700000000186265,
+        "maxGapMs": 33.39999999944121,
+        "skippedGaps": 3,
+        "cameraFrames": 0,
+        "reasons": [
+          "3 sampling gap(s) exceeded 27ms; motion during those gaps was not judged"
+        ],
+        "framingSamples": 6,
+        "layout": {
+          "controls": 0,
+          "paddedContainers": 1,
+          "compositionCrops": 0
+        }
+      },
+      "findings": [
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__home is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone__screen is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "framing: div.raw ends 4px short of the top edge; give it a full gutter or run it well past so it is masked (4 frames from 0.0s)",
+        "framing: div.payment ends 4px short of the left edge; give it a full gutter or run it well past so it is masked (1.5s, 2.0s, 2.5s)",
+        "framing: div.payment ends 4px short of the right edge; give it a full gutter or run it well past so it is masked (1.5s, 2.0s, 2.5s)",
+        "framing: div.payment ends 5px short of the bottom edge; give it a full gutter or run it well past so it is masked (1.5s, 2.0s, 2.5s)",
+        "lands on a transform: div.payment \"SSharma Tea Stall☕ C\" comes to rest at the end of a transform, so its text hops a fraction of a pixel as it lands; keep it on a layer for good (will-change: transform), or scale only its surface"
+      ],
+      "manual": []
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 2
+}

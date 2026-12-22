@@ -1,0 +1,27 @@
+{
+  "status": "inconclusive",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "inconclusive",
+        "frames": 195,
+        "durationMs": 3220.100000000559,
+        "medianMs": 16.700000000186265,
+        "maxGapMs": 31.59999999962747,
+        "skippedGaps": 2,
+        "cameraFrames": 0,
+        "reasons": [
+          "2 sampling gap(s) exceeded 27ms; motion during those gaps was not judged"
+        ]
+      },
+      "findings": [],
+      "manual": []
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 2
+}

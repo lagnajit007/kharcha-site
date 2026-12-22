@@ -1,0 +1,3 @@
+layout coverage: 0 controls, 6 padded containers
+manual: This snapshot checks box fit and authored insets; inspect optical centering, shape contours, interaction states and motion visually.
+layout: no-issues-detected; this snapshot is not visual approval

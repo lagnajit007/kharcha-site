@@ -1,0 +1,40 @@
+{
+  "status": "issues",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "complete",
+        "frames": 207,
+        "durationMs": 3422.7999999998137,
+        "medianMs": 16.700000000186265,
+        "maxGapMs": 25.699999999254942,
+        "skippedGaps": 0,
+        "cameraFrames": 0,
+        "reasons": [],
+        "framingSamples": 6,
+        "layout": {
+          "controls": 0,
+          "paddedContainers": 1,
+          "compositionCrops": 0
+        }
+      },
+      "findings": [
+        "uneven gutters: div.mini sits 94px from the left of button.demo, 94px from the right and 18px from the bottom; bleed it off an edge, or keep one gutter on every side it doesn't bleed (6 frames from 0.0s)",
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone[data-frame=\"android\"] .ss-phone__home is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone__screen is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone__status is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "kit override: .ss-phone__island is restyled by the example's own CSS (position, size or spacing); a kit part's geometry is the kit's. Style your own class, pass the part's props, or set its tokens (6 frames from 0.0s)",
+        "lands on a transform: div.branch.show \"My share₹200\" comes to rest at the end of a transform, so its text hops a fraction of a pixel as it lands; keep it on a layer for good (will-change: transform), or scale only its surface"
+      ],
+      "manual": []
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 0
+}

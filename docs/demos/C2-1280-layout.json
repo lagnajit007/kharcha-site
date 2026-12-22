@@ -1,0 +1,26 @@
+{
+  "status": "no-issues-detected",
+  "exitCode": 0,
+  "scopes": [
+    {
+      "selector": ".demo-C2",
+      "findings": [],
+      "checked": {
+        "controls": 0,
+        "paddedContainers": 1,
+        "compositionCrops": 0
+      },
+      "deferred": [],
+      "manual": [
+        "This snapshot checks box fit and authored insets; inspect optical centering, shape contours, interaction states and motion visually."
+      ]
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "url": "http://127.0.0.1:4189/?demo=C2"
+}

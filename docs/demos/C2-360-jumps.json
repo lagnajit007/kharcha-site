@@ -1,0 +1,27 @@
+{
+  "status": "no-issues-detected",
+  "mode": "motion",
+  "stages": [
+    {
+      "key": "stage-1",
+      "label": "ss-fit",
+      "coverage": {
+        "status": "complete",
+        "frames": 193,
+        "durationMs": 3198.5999999996275,
+        "medianMs": 16.699999999254942,
+        "maxGapMs": 20.600000000558794,
+        "skippedGaps": 0,
+        "cameraFrames": 0,
+        "reasons": []
+      },
+      "findings": [],
+      "manual": [
+        "same-box content change: b \"8%\" changes text or drawing at 0.60s; inspect the transition in motion (geometry alone cannot judge it)"
+      ]
+    }
+  ],
+  "errors": [],
+  "manualReviewRequired": true,
+  "exitCode": 0
+}
