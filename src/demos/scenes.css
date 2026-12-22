@@ -342,7 +342,7 @@
   background: var(--haldi);
 }
 .mini {
-  margin: 0 10px;
+  margin: 0 20px;
   position: absolute;
   inset: 50% 0 auto;
   translate: 0 -50%;
@@ -366,12 +366,13 @@
   justify-content: space-between;
 }
 .mini .suggest span {
+  padding-inline: 8px;
   flex: 1;
   text-align: center;
 }
 .branch {
   position: relative;
-  margin-left: 14px;
+  margin-left: 0;
   border-left: 1px solid var(--hover);
   padding: 12px 0 0 24px;
   opacity: 0;
