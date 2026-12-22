@@ -1,0 +1,52 @@
+import {useEffect,useState} from "react"
+import {Stage} from "@/stageshow/stage"
+import {Phone} from "@/stageshow/phone"
+import {Coffee,Check,ChevronRight,Plus,ArrowDownLeft} from "lucide-react"
+import {StatusPill} from "./status"
+import "./scenes.css"
+
+const initial={phase:0}
+async function chai(a){
+for(const [phase,delay] of [[1,650],[2,1050],[3,600],[4,650],[5,1850],[0,1300]]){
+await a.wait(delay);await a.set({phase})
+}
+await a.wait(900)
+}
+function PhoneFrame({children}){return <Phone frame="android" width={360} status={false} wallpaper="var(--canvas)"><div className="screen">{children}</div></Phone>}
+function Payment({tag=true}){return <div className="payment"><i>S</i><div>Sharma Tea Stall<small>{tag?"☕ Chai × 1":"To tag"}</small></div><b>₹20</b></div>}
+function Suggestions({selected}){return <div className="suggest"><span className={selected?"chosen":""}>☕ Chai</span><span>🍪 Snacks</span><span>More</span></div>}
+function Money({added}){return <div className="money">Spent this month<div><sup>₹</sup><div className="roll"><b style={{translate:added?"0 -50%":"0 0"}}>8,420<br/>8,440</b></div></div></div>}
+function Home({phase}){
+const added=phase===4||phase===5
+return <PhoneFrame><div className="screen-head">Kharcha <Plus/></div><Money added={added}/><div className="todo">To tag <b>{added?"0":"1"}</b></div><strong>Recent</strong>
+<div className={"incoming "+(added?"show":"")}><Payment/></div>
+<div className="payment"><i>G</i><div>Gupta Kirana<small>Milk × 2</small></div><b>₹140</b></div>
+<div className={"notice "+(phase>0&&phase<4?"show":"")}><small>Kharcha · now</small><strong>₹20 at Sharma Tea Stall · What was it?</strong><Suggestions selected={phase===3}/><div className={"finger phase"+phase}/></div>
+<div className={"undo "+(phase===5?"show":"")}>Undo tag ↶</div></PhoneFrame>
+}
+function Story({step}){
+const [current,set]=useState(step??0)
+useEffect(()=>{if(step!==undefined)return
+const el=document.getElementById("how"),update=()=>set(Number(el.dataset.step||0))
+update();el.addEventListener("step",update);return ()=>el.removeEventListener("step",update)},[step])
+return <PhoneFrame><div className="screen-head">{current===2?"Items":"Payments"} <Plus/></div>
+<Money added={current>0}/><div className="pages" data-index={current}>
+<div><div className="sms">Bank SMS<small>₹20 debited · SHARMA TEA ST</small></div><div className="captured"><ArrowDownLeft/> Payment captured</div><Payment tag={false}/></div>
+<div><Payment tag={false}/><div className="tag-sheet">What was it?<Suggestions selected/><div className="saved"><Check/> Chai × 1</div></div></div>
+<div><strong>This month</strong>{[["Chai","38 cups","₹760"],["Milk","8 packs","₹560"],["Biscuits","12 packs","₹120"]].map(([item,number,amount],i)=><div key={item} className="bar-row">{item} · {number}<b>{amount}</b><div style={{width:[90,68,18][i]+"%"}}/></div>)}<div className="goal">Chai goal <StatusPill/><div className="track"><div/></div>38 of 50 cups</div></div>
+</div></PhoneFrame>
+}
+async function cycle(a){for(const phase of [1,2,3,4,5]){await a.wait(800);await a.set({phase})}}
+async function fill(a){for(const phase of [1,2,3]){await a.wait(580);await a.set({phase})}}
+function Tile({name,phase}){
+if(name==="C1"){const index=Math.floor(phase/2);return <div className="mini"><b>What was it?</b><strong>{["₹20","₹10","₹140"][index]}</strong><div className="suggest">{["Chai","Biscuits","Milk"].map((s,i)=><span className={i===index&&phase%2?"chosen":""} key={s}>{s}</span>)}</div></div>}
+if(name==="C2")return <div className="mini"><div className="line"><Coffee/> Monthly limit</div><div className={"track "+(phase===3?"near":"")}><div style={{width:[8,40,65,80][phase]+"%"}}/></div><div className="line">{phase===3?"Near your limit":"On track"}<b>{[8,40,65,80][phase]}%</b></div></div>
+return <div className="mini"><strong>₹600 dinner</strong>{["My share","Owed · Rohan","Owed · Mira"].map((s,i)=><div key={s} className={"branch "+(phase>i?"show":"")}>{s}<b>₹200</b></div>)}</div>
+}
+export default function Scenes({name,step}){
+if(name==="A")return <Stage width={360} height={460} initial={initial} poster={{phase:4}} script={chai} fidelity="realistic">{s=><Home phase={s.phase}/>}</Stage>
+if(name==="B")return <Stage width={360} height={780} fidelity="realistic">{()=> <Story step={step}/>}</Stage>
+if(name==="D")return <Stage width={440} height={176} compact={{below:400,width:320,height:176}}>{()=> <div className="before-after"><div className="raw">UPI/4821/SHARMA TEA ST · ₹20</div><ChevronRight/><Payment/></div>}</Stage>
+const tags=name==="C1"
+return <Stage width={tags?360:300} height={210} initial={initial} poster={{phase:tags?5:3}} play="once" script={tags?cycle:fill}>{s=><Tile phase={s.phase} name={name}/>}</Stage>
+}
