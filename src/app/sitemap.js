@@ -1,3 +1,7 @@
-import {origin} from "@/content/config"
-export const dynamic="force-static"
-export default function sitemap(){return ["/","/install/","/privacy/"].map(path=>({url:origin+path}))}
+import { origin } from "@/content/config";
+export const dynamic = "force-static";
+export default function sitemap() {
+  return ["/", "/install/", "/privacy/"].map((path) => ({
+    url: origin + path,
+  }));
+}

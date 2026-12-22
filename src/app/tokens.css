@@ -1,11 +1,32 @@
 :root {
-  --canvas:#F4F6EF; --surface:#FFFFFF; --surface-muted:#ECEFE6;
-  --border:rgba(18,51,42,.10); --text:#101511; --text-muted:#5B655E; --text-faint:#97A099;
-  --lime:#B6F36A; --lime-strong:#A3E555; --lime-soft:#E6FAD0;
-  --neem:#12332A; --neem-strong:#0B231D;
-  --haldi:#F4B740; --haldi-soft:#FDF0D2;
-  --sindoor:#E5484D; --credit:#2F8F4E;
-  --radius-pill:999px; --radius-card:24px; --radius-card-lg:32px; --radius-input:16px;
-  --shadow-float:0 12px 32px rgba(18,51,42,.14);
---food:#4E9F6F;--travel:#3F7FBF;--groceries:#C9853A;--shopping:#8A63B8;--habits:#C25A7C;--bills:#5A8C99;--hover:rgba(18,51,42,.22);--white:#fff;--overlay:rgba(11,35,29,.48)
+  --canvas: #f4f6ef;
+  --surface: #ffffff;
+  --surface-muted: #ecefe6;
+  --border: rgba(18, 51, 42, 0.1);
+  --text: #101511;
+  --text-muted: #5b655e;
+  --text-faint: #97a099;
+  --lime: #b6f36a;
+  --lime-strong: #a3e555;
+  --lime-soft: #e6fad0;
+  --neem: #12332a;
+  --neem-strong: #0b231d;
+  --haldi: #f4b740;
+  --haldi-soft: #fdf0d2;
+  --sindoor: #e5484d;
+  --credit: #2f8f4e;
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-card-lg: 32px;
+  --radius-input: 16px;
+  --shadow-float: 0 12px 32px rgba(18, 51, 42, 0.14);
+  --food: #4e9f6f;
+  --travel: #3f7fbf;
+  --groceries: #c9853a;
+  --shopping: #8a63b8;
+  --habits: #c25a7c;
+  --bills: #5a8c99;
+  --hover: rgba(18, 51, 42, 0.22);
+  --white: #fff;
+  --overlay: rgba(11, 35, 29, 0.48);
 }

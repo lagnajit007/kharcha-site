@@ -1,12 +1,133 @@
-@media(prefers-reduced-motion:no-preference){
-.marquee>div{animation:run 60s linear infinite}.marquee:is(:hover,:focus-within)>div{animation-play-state:paused}
-.answer[data-state=open]{animation:expand .24s ease}.answer[data-state=closed]{animation:expand .24s ease reverse}
-#how[data-step] li:not(.current) :is(h3,p,small){color:var(--text-muted)}
-#how[data-step] .current h3{color:var(--neem)}
-#how[data-step] ol{position:relative}
-#how[data-step] ol:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--neem);scale:1 var(--progress);transform-origin:top}
+@media (prefers-reduced-motion: no-preference) {
+  .hero :is(.badge, h1 span, .lead, .actions) {
+    animation: enter 0.5s both ease-out;
+  }
+  .hero h1 span {
+    animation-delay: 0.08s;
+  }
+  .hero h1 span + span {
+    animation-delay: 0.16s;
+  }
+  .hero .lead {
+    animation-delay: 0.24s;
+  }
+  .hero .actions {
+    animation-delay: 0.32s;
+  }
+  .scene .demo {
+    animation: rise 0.5s 0.4s ease-out both;
+  }
+  .scene .art {
+    animation: pop 0.5s 0.65s cubic-bezier(0.18, 0.88, 0.28, 1.35) both;
+  }
+  .scene .art > * {
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+  .scene .hero-tag > * {
+    animation-duration: 5s;
+  }
+  .scene .hero-receipt > * {
+    animation-duration: 7s;
+  }
+  .scene .hero-shield > * {
+    animation-duration: 8s;
+  }
+  .scene .hero-coin > * {
+    animation-duration: 5.6s;
+  }
+  @keyframes drift {
+    from {
+      translate: 0 -10px;
+    }
+    to {
+      translate: 0 10px;
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0.25;
+      translate: 0 24px;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 80px;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.25;
+    }
+  }
+  .marquee > div {
+    animation: run 60s linear infinite;
+  }
+  .marquee:is(:hover, :focus-within) > div {
+    animation-play-state: paused;
+  }
+  .answer[data-state="open"] {
+    animation: expand 0.24s ease;
+  }
+  .answer[data-state="closed"] {
+    animation: expand 0.24s ease reverse;
+  }
+  #how[data-step] li:not(.current) :is(h3, p, small) {
+    color: var(--text-muted);
+  }
+  #how[data-step] .current h3 {
+    color: var(--neem);
+  }
+  #how[data-step] ol {
+    position: relative;
+  }
+  #how[data-step] ol:after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--neem);
+    scale: 1 var(--progress);
+    transform-origin: top;
+  }
 }
-@keyframes run{to{transform:translateX(-100%)}}
-@keyframes expand{from{height:0}to{height:var(--radix-accordion-content-height)}}
-@media(prefers-reduced-motion:reduce),(max-height:819px){.story{grid-template-columns:1fr}.mobile-story{display:block;margin-top:24px}.desktop-story{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.marquee{overflow:auto}.marquee>div+div{display:none}}
+@keyframes run {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes expand {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 819px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
+  .mobile-story {
+    display: block;
+    margin-top: 24px;
+  }
+  .desktop-story {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .marquee {
+    overflow: auto;
+  }
+  .marquee > div + div {
+    display: none;
+  }
+}
