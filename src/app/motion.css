@@ -1,0 +1,12 @@
+@media(prefers-reduced-motion:no-preference){
+.marquee>div{animation:run 60s linear infinite}.marquee:is(:hover,:focus-within)>div{animation-play-state:paused}
+.answer[data-state=open]{animation:expand .24s ease}.answer[data-state=closed]{animation:expand .24s ease reverse}
+#how[data-step] li:not(.current) :is(h3,p,small){color:var(--text-muted)}
+#how[data-step] .current h3{color:var(--neem)}
+#how[data-step] ol{position:relative}
+#how[data-step] ol:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--neem);scale:1 var(--progress);transform-origin:top}
+}
+@keyframes run{to{transform:translateX(-100%)}}
+@keyframes expand{from{height:0}to{height:var(--radix-accordion-content-height)}}
+@media(prefers-reduced-motion:reduce),(max-height:819px){.story{grid-template-columns:1fr}.mobile-story{display:block;margin-top:24px}.desktop-story{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.marquee{overflow:auto}.marquee>div+div{display:none}}
