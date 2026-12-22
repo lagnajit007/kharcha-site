@@ -3,6 +3,7 @@ import { useState, useEffect, createContext, useContext } from "react";
 import { Download, Copy, Check } from "lucide-react";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { Button } from "./ui";
+import { GithubMark } from "./github-mark";
 import { CONFIG as c, download, origin } from "@/content/config";
 const Release = createContext({});
 const cacheKey = "kharcha-release";
@@ -81,7 +82,7 @@ export function Version() {
     </small>
   ) : null;
 }
-export function DownloadButton({ hero, compact, ...props }) {
+export function DownloadButton({ hero, navigation, ...props }) {
   const { platform } = useContext(Release);
   if (hero && platform === "ios")
     return (
@@ -96,14 +97,26 @@ export function DownloadButton({ hero, compact, ...props }) {
   return (
     <Button
       href={download}
+      className={hero ? "apk-badge" : undefined}
       {...(!c.apkUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
     >
-      <Download size={compact ? 17 : 20} />
-      <span>
-        Download{compact ? <span className="wide"> APK</span> : " APK"}
-        <Version />
-      </span>
+      {navigation ? (
+        "Get the app"
+      ) : hero ? (
+        <>
+          <GithubMark />
+          Download APK
+        </>
+      ) : (
+        <>
+          <Download size={20} />
+          <span>
+            Download APK
+            <Version />
+          </span>
+        </>
+      )}
     </Button>
   );
 }

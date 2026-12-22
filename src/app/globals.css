@@ -337,8 +337,7 @@ footer {
   .container-k {
     width: calc(100% - 64px);
   }
-  .navlinks,
-  .wide {
+  .navlinks {
     display: none;
   }
   .menu {

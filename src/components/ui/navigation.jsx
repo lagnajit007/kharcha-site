@@ -39,7 +39,7 @@ export function MobileMenuSheet() {
               <a href={"/#" + id}>{name}</a>
             </Dialog.Close>
           ))}
-          <DownloadButton />
+          <DownloadButton navigation />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -80,7 +80,7 @@ export function NavPill() {
           ))}
         </div>
         <DownloadButton
-          compact
+          navigation
           size="sm"
           variant={small ? "primary" : "secondary"}
         />

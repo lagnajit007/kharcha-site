@@ -32,6 +32,26 @@
   justify-content: flex-start;
   margin-top: 32px;
 }
+.intro .btn.apk-badge {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  box-shadow: 0 2px 4px var(--border);
+  padding: 12px 20px;
+  gap: 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.intro .apk-badge svg {
+  flex: none;
+}
+@media (hover: hover) {
+  .intro .btn.apk-badge:hover {
+    border-color: var(--hover);
+    background: var(--surface-muted);
+  }
+}
 .assurance {
   display: flex;
   align-items: center;
@@ -182,12 +202,22 @@
     margin-top: 24px;
   }
   .intro .btn {
-    padding-inline: 12px;
+    padding-inline: 8px;
     font-size: 0.875rem;
     gap: 4px;
   }
   .intro .btn svg {
     width: 16px;
+  }
+  .intro .btn.apk-badge {
+    font-size: 0.875rem;
+    padding-inline: 8px;
+    gap: 8px;
+  }
+  .intro .btn.apk-badge svg {
+    display: block;
+    width: 24px;
+    height: 24px;
   }
   .assurance {
     font-size: 0.8125rem;
@@ -215,9 +245,6 @@
 @media (max-width: 355px) {
   .hero h1 {
     font-size: 2.125rem;
-  }
-  .intro .btn {
-    padding-inline: 8px;
   }
   .intro .btn svg {
     display: none;
