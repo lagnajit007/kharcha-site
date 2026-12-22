@@ -6,6 +6,11 @@ import { StatusPill } from "./status";
 import "./scenes.css";
 
 const initial = { phase: 0 };
+// Scroll owns the step. Register a single scene so the kit only uses its
+// static poster mode for visitors who request reduced motion.
+async function scrollScene(act) {
+  act.mark("scroll-ready");
+}
 async function chai(a) {
   for (const [phase, delay] of [
     [1, 650],
@@ -242,13 +247,21 @@ export default function Scenes({ name, step }) {
     );
   if (name === "B")
     return (
-      <Stage width={248} height={538} fidelity="realistic">
+      <Stage
+        width={248}
+        height={538}
+        fidelity="realistic"
+        script={scrollScene}
+        play="once"
+      >
         {() => <Story step={step} />}
       </Stage>
     );
   if (name === "D")
     return (
       <Stage
+        script={scrollScene}
+        play="once"
         width={440}
         height={176}
         compact={{ below: 400, width: 320, height: 176 }}
