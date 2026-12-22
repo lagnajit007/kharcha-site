@@ -129,7 +129,8 @@
 }
 .notice {
   position: absolute;
-  top: 36px;
+  top: 40px;
+  padding: 12px 16px;
   inset-inline: 12px;
   translate: 0 -140%;
   transition:
@@ -140,6 +141,9 @@
 .notice.show {
   translate: 0;
   opacity: 1;
+}
+.notice .suggest {
+  margin-top: 8px;
 }
 .notice strong {
   display: block;
@@ -153,6 +157,10 @@
   font-size: 16px;
 }
 .suggest span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   padding: 10px 14px;
   border-radius: 30px;
   background: var(--surface-muted);

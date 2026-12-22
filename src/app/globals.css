@@ -3,6 +3,7 @@
 @source "../components";
 @import "./tokens.css";
 @import "./sections.css";
+@import "./hero.css";
 @import "./motion.css";
 @theme inline {
   --color-neem: var(--neem);
@@ -70,7 +71,7 @@ h2,
 h3,
 .brand {
   color: var(--neem);
-  font-weight: 800;
+  font-weight: 700;
   text-wrap: balance;
 }
 h1,
@@ -106,7 +107,7 @@ figcaption {
 }
 .heading .lead,
 h3 + p {
-  margin-top: 14px;
+  margin-top: 12px;
 }
 .eyebrow,
 .chip,
@@ -123,16 +124,15 @@ h3 + p {
 }
 .eyebrow {
   margin-bottom: 20px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: var(--surface-muted);
+  padding: 0;
+  border-radius: 0;
   color: var(--text-muted);
 }
 .status {
   font-size: 0.75rem;
   background: var(--haldi-soft);
   color: var(--neem);
-  padding: 6px 10px;
+  padding: 4px 12px;
 }
 .chip,
 .badge {
@@ -143,7 +143,7 @@ h3 + p {
 .btn {
   border-radius: var(--radius-pill);
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
@@ -193,7 +193,7 @@ header {
 }
 .navpill {
   pointer-events: auto;
-  width: min(960px, 100% - 32px);
+  width: min(1200px, 100% - 48px);
   margin: auto;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -221,11 +221,6 @@ header {
   }
   .navpill .brand {
     max-width: 45%;
-  }
-}
-@media (min-width: 961px) and (max-width: 1250px) {
-  .hero h1 span {
-    display: inline;
   }
 }
 

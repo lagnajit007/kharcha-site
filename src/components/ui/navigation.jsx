@@ -79,7 +79,11 @@ export function NavPill() {
             </a>
           ))}
         </div>
-        <DownloadButton compact size="sm" />
+        <DownloadButton
+          compact
+          size="sm"
+          variant={small ? "primary" : "secondary"}
+        />
         <MobileMenuSheet />
       </nav>
     </header>

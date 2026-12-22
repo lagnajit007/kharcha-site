@@ -24,21 +24,21 @@ export function Features() {
     <Section
       id="features"
       eyebrow="Features"
-      title="Built for how India actually pays."
-      lead="Small payments, many apps, no receipts. Kharcha is made for that."
+      title="Track the little things you buy every day"
+      lead="See what you spend on chai, milk or metro rides across shops."
     >
       <div className="bento">
         <BentoTile
           id="items"
           title="Items for every payment"
-          text="Even the tea stall with no bill. Kharcha learns “₹20 here is usually chai” and asks with one tap."
+          text="Tap a suggestion or split a single payment into several items, even when there’s no bill."
         >
           <Demo name="C1" />
         </BentoTile>
         <BentoTile
           id="memory"
           title="Shop memory"
-          text="Tag a shop three times and the right answer is already selected."
+          text="Kharcha remembers what you usually buy at each shop and suggests it next time."
         >
           <Illustration name="feature-memory" />
           <b>Seen 9 times → Chai</b>
@@ -46,14 +46,14 @@ export function Features() {
         <BentoTile
           id="goals"
           title="Habits and goals"
-          text="Count items, not just rupees: “70 packs, ₹1,400”. Set a monthly limit and get a nudge at 80%."
+          text="Set a monthly limit for an item. Get a nudge when you reach 80%."
         >
           <Demo name="C2" />
         </BentoTile>
         <BentoTile
           id="owed"
           title="Paid for someone"
-          text="Paid for a friend? It stays out of your own spend and shows under Owed to me until they pay back."
+          text="A friend’s share of dinner goes to Owed to me. Only your share counts towards your spending."
         >
           <Demo name="C3" />
         </BentoTile>
@@ -81,7 +81,7 @@ export function Boundaries() {
       <Reveal className="dark">
         <div>
           <Eyebrow>Clear boundaries</Eyebrow>
-          <h2>Kharcha never touches your money.</h2>
+          <h2>Kharcha never touches your money</h2>
           <p>
             It does not move money, ask for your bank login, your UPI PIN or
             your card details. It only reads messages already on your phone, and
@@ -91,7 +91,7 @@ export function Boundaries() {
         <Illustration name="feature-private" />
       </Reveal>
       <div className="stats">
-        {["accounts to create", "ads", "tabs, nothing to learn"].map((s, i) => (
+        {["accounts to create", "ads", "tabs in the app"].map((s, i) => (
           <div className="card" key={s}>
             <strong>{i === 2 ? 3 : 0}</strong> {s}
           </div>
@@ -113,7 +113,7 @@ export function CompareTable() {
     <Section
       id="compare"
       eyebrow="Why Kharcha"
-      title="A bank statement tells you where. Kharcha tells you what."
+      title="What you can see after a payment"
     >
       <div
         className="table-wrap"

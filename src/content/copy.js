@@ -56,16 +56,16 @@ export const steps = [
 ];
 export const story = [
   [
-    "Payment captured.",
+    "Capture the payment",
     "A bank SMS arrives. Kharcha reads it on your phone, links the amount and the shop, and ignores OTPs and promos.",
   ],
   [
     "What was it?",
-    "A notification asks with three guesses learned from your own habits. Tap one. Chai at this stall for ₹20 is almost always chai.",
+    "Kharcha suggests items based on your past visits. Tap Chai right in the notification.",
   ],
   [
-    "See your habits.",
-    'Spend by item, not just by shop: "38 cups of chai, ₹760 this month". Set a gentle goal if you want one.',
+    "See your habits",
+    "See the month’s total, like 38 cups of chai for ₹760. You can also set a monthly goal.",
   ],
 ];
 export const privacy = [

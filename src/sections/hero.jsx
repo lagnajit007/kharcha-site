@@ -1,76 +1,72 @@
-import {
-  ArrowDown,
-  ShieldCheck,
-  Ban,
-  UserRound,
-  Smartphone,
-} from "lucide-react";
-import {
-  Container,
-  FactChip,
-  Illustration,
-  StatusPill,
-} from "@/components/base";
+import { ArrowDown, Coffee, ShieldCheck, Smartphone } from "lucide-react";
+import { Container, Illustration, StatusPill } from "@/components/base";
 import { Button } from "@/components/ui";
 import { DownloadButton } from "@/components/release";
 import { Demo } from "@/demos";
 import { live } from "@/content/features";
+
+function ChaiReceipt() {
+  return (
+    <div className="receipt">
+      <div className="receipt-shop">
+        <Coffee size={20} />
+        Sharma Tea Stall
+      </div>
+      <div className="receipt-item">
+        <span>Chai × 1</span>
+        <b>₹20</b>
+      </div>
+    </div>
+  );
+}
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <Container>
-        <div className="badge">
-          <Smartphone size={16} />
-          Free while in beta · Android
-        </div>
-        <h1 id="hero-title">
-          <span>See what your UPI</span> <span>payments actually bought.</span>
-        </h1>
-        <p className="lead">
-          Kharcha reads your bank alerts on your phone and asks one question:
-          what was it? One tap turns “₹20 to Sharma Tea Stall” into “Chai × 1”.
-        </p>
-        <div className="actions">
-          <DownloadButton hero />
-          <Button variant="secondary" href="#how">
-            See how it works <ArrowDown size={18} />
-          </Button>
-        </div>
-        <p className="micro">Android 8+ · No account · Works offline</p>
-        <div className="facts">
-          <FactChip icon={ShieldCheck}>Stored only on your phone</FactChip>
-          <FactChip icon={Ban}>No ads</FactChip>
-          <FactChip icon={UserRound}>No account</FactChip>
+        <div className="intro">
+          <div className="badge">
+            <Smartphone size={16} />
+            Android 8+ · Free while in beta
+          </div>
+          <h1 id="hero-title">
+            <span>See what your</span> <span>UPI payments</span>{" "}
+            <span>actually bought</span>
+          </h1>
+          <p className="lead">
+            Kharcha reads bank SMS on your phone. One tap turns “₹20 at Sharma
+            Tea Stall” into “Chai × 1”.
+          </p>
+          <div className="actions">
+            <DownloadButton hero />
+            <Button variant="secondary" href="#how">
+              See how it works <ArrowDown size={16} />
+            </Button>
+          </div>
+          <p className="assurance">
+            <ShieldCheck size={16} />
+            No account · No ads · Works offline
+          </p>
         </div>
         <div className="scene">
-          <div className="orb" />
-          <div className="orb second" />
+          <Demo name="A" />
           {["chai", "coin", "receipt", "shield", "tag"].map((key) => (
             <Illustration key={key} name={"hero-" + key} />
           ))}
-          <Demo name="A" />
+          <ChaiReceipt />
         </div>
       </Container>
     </section>
   );
 }
-const apps = [
-  "GPay",
-  "PhonePe",
-  "Paytm",
-  "Navi",
-  "BHIM",
-  "Amazon Pay",
-  "CRED",
-  "Bank SMS",
-];
+const apps = ["GPay", "PhonePe", "Paytm", "Navi", "BHIM", "Amazon Pay", "CRED"];
 export function MarqueeChips() {
   return (
     <div className="strip">
       <p>
         {live("alerts")
           ? "Reads alerts from the apps you already use."
-          : "Reads bank SMS today. UPI app alerts are being added."}
+          : "Reads bank SMS today. UPI app alerts"}{" "}
+        <StatusPill id="alerts" />
       </p>
       <div
         className="marquee"
@@ -84,7 +80,6 @@ export function MarqueeChips() {
               <span className="chip" key={name}>
                 <b>{name[0]}</b>
                 {name}
-                {name !== "Bank SMS" && <StatusPill id="alerts" />}
               </span>
             ))}
           </div>

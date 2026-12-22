@@ -52,7 +52,7 @@ export function GetStarted({ guide = false }) {
   return (
     <Section
       id="download"
-      title="Install in about a minute."
+      title="Install Kharcha in four steps"
       eyebrow="Get started"
     >
       <Stepper guide={guide} />

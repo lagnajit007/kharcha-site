@@ -42,8 +42,8 @@ export function Privacy() {
     <Section
       id="privacy"
       eyebrow="Privacy"
-      title="Your money stays on your phone."
-      lead="Kharcha is built so that nothing about your payments needs to leave your device."
+      title="Your payment history stays on your phone"
+      lead="Kharcha reads bank alerts on your device, only with your permission."
     >
       <div className="pair">
         {privacy.map(([name, text], i) => {

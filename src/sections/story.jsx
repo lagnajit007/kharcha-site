@@ -12,9 +12,9 @@ export function Problem() {
   return (
     <section className="section" aria-labelledby="problem">
       <Container>
-        <Eyebrow>The problem</Eyebrow>
+        <Eyebrow>Bank SMS and Kharcha</Eyebrow>
         <h2 id="problem" className="words">
-          {"Your bank says “SHARMA TEA ST ₹20”. Your memory says nothing. Every app shows a payee and an amount. None of them knows what you bought."
+          {"₹20 at the tea stall. Was it chai, biscuits or both? Your bank statement only shows the shop."
             .split(" ")
             .map((word, i) => (
               <span key={i}>{word} </span>
@@ -30,7 +30,11 @@ export function Problem() {
 }
 export function How() {
   return (
-    <Section id="how" title="One tap, no typing." eyebrow="How it works">
+    <Section
+      id="how"
+      title="From bank SMS to item history"
+      eyebrow="How it works"
+    >
       <div className="story">
         <ol>
           {story.map(([title, text], i) => (

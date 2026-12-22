@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { Stage } from "@/stageshow/stage";
 import { Phone } from "@/stageshow/phone";
-import { Coffee, Check, ChevronRight, Plus, ArrowDownLeft } from "lucide-react";
+import {
+  Cookie,
+  Coffee,
+  Check,
+  ChevronRight,
+  Plus,
+  ArrowDownLeft,
+} from "lucide-react";
 import { StatusPill } from "./status";
 import "./scenes.css";
 
@@ -42,7 +49,7 @@ function Payment({ tag = true }) {
     <div className="payment">
       <i>S</i>
       <div>
-        Sharma Tea Stall<small>{tag ? "☕ Chai × 1" : "To tag"}</small>
+        Sharma Tea Stall<small>{tag ? "Chai × 1" : "To tag"}</small>
       </div>
       <b>₹20</b>
     </div>
@@ -51,8 +58,12 @@ function Payment({ tag = true }) {
 function Suggestions({ selected }) {
   return (
     <div className="suggest">
-      <span className={selected ? "chosen" : ""}>☕ Chai</span>
-      <span>🍪 Snacks</span>
+      <span className={selected ? "chosen" : ""}>
+        <Coffee size={16} /> Chai
+      </span>
+      <span>
+        <Cookie size={16} /> Snacks
+      </span>
       <span>More</span>
     </div>
   );

@@ -1,29 +1,4 @@
-.hero {
-  text-align: center;
-  padding-top: 132px;
-  overflow: clip;
-}
-.badge {
-  background: var(--lime-soft);
-  border: none;
-}
-.hero h1 {
-  font-size: clamp(2.75rem, 7.2vw, 5.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  margin: 22px auto;
-  max-width: 1180px;
-}
-.hero h1 span {
-  display: block;
-}
-.hero .lead {
-  max-width: 715px;
-  margin: auto;
-  text-wrap: pretty;
-}
 .actions,
-.facts,
 .links {
   justify-content: center;
   display: flex;
@@ -31,38 +6,11 @@
   gap: 12px;
 }
 .actions {
-  margin-top: 28px;
+  margin-top: 24px;
 }
 .micro {
   margin-top: 12px;
   font-size: 0.875rem;
-}
-.facts {
-  margin-top: 24px;
-  gap: 8px;
-}
-.scene {
-  height: 460px;
-  position: relative;
-  isolation: isolate;
-  margin-top: 42px;
-}
-.orb {
-  position: absolute;
-  width: min(86%, 900px);
-  aspect-ratio: 1;
-  left: 50%;
-  translate: -50%;
-  top: 7%;
-  border-radius: 50%;
-  z-index: -2;
-  background: var(--lime-soft);
-}
-.orb.second {
-  width: min(70%, 700px);
-  top: 23%;
-  background: var(--lime-soft);
-  outline: 2px solid var(--canvas);
 }
 .art {
   width: min(100%, 200px);
@@ -89,58 +37,10 @@
   width: 52%;
   height: 52%;
 }
-.scene .art {
-  position: absolute;
-  width: 10%;
-  z-index: -1;
-}
-.hero-chai {
-  left: 14%;
-  top: 29%;
-  rotate: -14deg;
-}
-.hero-coin {
-  right: 21%;
-  top: 0;
-  rotate: 14deg;
-}
-.hero-receipt {
-  right: 10%;
-  top: 51%;
-  rotate: 13deg;
-}
-.hero-tag {
-  top: -8%;
-  left: 24%;
-  rotate: 15deg;
-}
-.hero-shield {
-  top: 75%;
-  left: 25%;
-  rotate: -12deg;
-}
-.scene .hero-tag,
-.scene .hero-shield {
-  width: 7%;
-}
-.hero-coin .placeholder,
-.hero-tag .placeholder {
-  background: var(--haldi-soft);
-  border-radius: 50%;
-}
-.hero-shield .placeholder {
-  background: var(--neem);
-  color: var(--lime-soft);
-}
-.hero-chai .placeholder,
-.hero-receipt .placeholder {
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
 .strip {
   background: var(--surface-muted);
   text-align: center;
-  padding: 46px 0;
+  padding: 40px 0;
   color: var(--text-muted);
 }
 .strip p {
@@ -168,7 +68,8 @@
   border-radius: 50%;
 }
 .words {
-  text-wrap: pretty;
+  max-width: 1050px;
+  text-wrap: balance;
 }
 .problem-row {
   display: flex;
@@ -177,6 +78,9 @@
   gap: 48px;
   margin-top: 40px;
 }
+.problem-row .art:has(.placeholder) {
+  display: none;
+}
 .problem-row .art {
   margin: 0;
 }
@@ -184,9 +88,7 @@
   background: var(--surface-muted);
   padding-block: 72px;
 }
-#how .eyebrow {
-  background: var(--surface);
-}
+
 .story {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -272,12 +174,11 @@
   margin-top: 20px;
 }
 .dark .eyebrow {
-  background: var(--neem-strong);
-  color: inherit;
+  color: var(--lime-soft);
 }
 .dark .art {
   width: min(100%, 260px);
-  rotate: 9deg;
+  align-self: center;
 }
 .stats,
 .pair,
@@ -332,9 +233,7 @@ td svg {
 #privacy {
   background: var(--surface-muted);
 }
-#privacy .eyebrow {
-  background: var(--surface);
-}
+
 .pair {
   grid-template-columns: 1fr 1fr;
   gap: 24px;
@@ -512,17 +411,7 @@ td svg {
   margin-top: 28px;
 }
 .final .art {
-  scale: 1.35;
-  translate: 10% 22%;
-  position: relative;
-}
-.final .art:before {
-  content: "";
-  position: absolute;
-  inset: -12%;
-  border-radius: 50%;
-  background: var(--lime-soft);
-  z-index: -1;
+  max-width: 240px;
 }
 .guide {
   padding-top: 148px;
@@ -575,25 +464,6 @@ td svg {
     display: flex;
     align-items: start;
   }
-  .hero h1 span {
-    display: inline;
-  }
-  .scene .art {
-    width: 12%;
-  }
-  .hero-tag,
-  .hero-shield {
-    left: 8%;
-  }
-  .hero-coin {
-    right: 9%;
-  }
-  .hero-chai {
-    left: 1%;
-  }
-  .hero-receipt {
-    right: 2%;
-  }
   .mobile-story {
     display: block;
     margin: 24px auto;
@@ -616,82 +486,6 @@ td svg {
   }
 }
 @media (max-width: 640px) {
-  .hero {
-    padding-top: 112px;
-  }
-  .hero h1 {
-    margin-block: 18px;
-  }
-  .facts .chip {
-    font-size: 0.75rem;
-    padding: 6px 9px;
-  }
-  .facts {
-    gap: 6px;
-  }
-  .actions {
-    gap: 10px;
-  }
-  .hero .actions {
-    gap: 6px;
-  }
-  .hero .actions .btn {
-    font-size: 0.875rem;
-    padding-inline: 10px;
-    gap: 4px;
-  }
-  .hero .actions .btn svg {
-    width: 16px;
-  }
-  .facts .chip svg {
-    width: 13px;
-  }
-  .scene {
-    height: 338px;
-    margin-top: 42px;
-  }
-  .hero {
-    padding-top: 102px;
-  }
-  .hero h1 {
-    font-size: clamp(2.75rem, 9vw, 3rem);
-    line-height: 1.02;
-  }
-  .hero .lead {
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  .actions {
-    margin-top: 18px;
-  }
-  .facts {
-    margin-top: 16px;
-  }
-  .scene .art {
-    width: 14%;
-  }
-  .hero-chai {
-    left: -5%;
-    top: 4%;
-  }
-  .hero-coin {
-    right: 1%;
-    top: -10%;
-  }
-  .hero-tag {
-    left: 15%;
-    top: -10%;
-  }
-  .hero-receipt {
-    right: -5%;
-    top: 20%;
-  }
-  .orb {
-    width: 145%;
-  }
-  .orb.second {
-    width: 130%;
-  }
   .strip {
     padding-inline: 12px;
   }

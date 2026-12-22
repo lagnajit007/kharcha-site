@@ -1,0 +1,225 @@
+.hero {
+  overflow: clip;
+  padding: 152px 0 80px;
+}
+.hero > .container-k {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+.intro .badge {
+  padding: 0;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+}
+.hero h1 {
+  font-size: clamp(3rem, 5.6vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  margin: 24px 0;
+}
+.hero h1 span {
+  display: block;
+}
+.hero .lead {
+  max-width: 480px;
+  text-wrap: pretty;
+}
+.intro .actions {
+  justify-content: flex-start;
+  margin-top: 32px;
+}
+.assurance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  margin-top: 20px;
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  overflow: clip;
+  padding-top: 40px;
+  background: var(--neem);
+  border-radius: var(--radius-card-lg);
+}
+.scene .art {
+  position: absolute;
+  width: 18%;
+  z-index: 1;
+}
+.scene .art:has(.placeholder) {
+  display: none;
+}
+.hero-chai {
+  right: 2%;
+  bottom: 24%;
+}
+.hero-coin {
+  top: 4%;
+  left: 4%;
+}
+.hero-receipt {
+  top: 30%;
+  right: 0;
+}
+.hero-shield {
+  bottom: 32%;
+  left: 0;
+}
+.hero-tag {
+  top: 0;
+  right: 8%;
+}
+.receipt {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--lime-soft);
+  padding: 24px 32px;
+  color: var(--neem);
+  border-top: 2px dashed var(--hover);
+}
+.receipt-shop,
+.receipt-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.receipt-item {
+  gap: 24px;
+  justify-content: space-between;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+.receipt-item b {
+  font-weight: 700;
+}
+@media (max-width: 1100px) {
+  .hero > .container-k {
+    gap: 24px;
+  }
+  .intro .btn {
+    padding-inline: 16px;
+  }
+  .scene .demo-A {
+    max-width: 320px;
+  }
+  .receipt {
+    padding: 20px;
+  }
+}
+@media (max-width: 960px) {
+  .hero {
+    padding-block: 128px 64px;
+  }
+  .hero > .container-k {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    justify-items: center;
+  }
+  .intro {
+    text-align: center;
+  }
+  .intro .actions,
+  .assurance {
+    justify-content: center;
+  }
+  .hero h1 {
+    max-width: 720px;
+    font-size: clamp(2.75rem, 7vw, 4rem);
+    margin: 16px auto;
+  }
+  .hero h1 span {
+    display: inline;
+  }
+  .hero .lead {
+    margin: auto;
+    max-width: 540px;
+  }
+  .scene {
+    width: 100%;
+    max-width: 680px;
+    padding-top: 40px;
+  }
+  .scene .demo-A {
+    max-width: 360px;
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 112px 40px;
+  }
+  .hero > .container-k {
+    gap: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 10vw, 3.25rem);
+    line-height: 1.06;
+  }
+  .hero h1 span {
+    display: block;
+  }
+  .hero .lead {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .intro .actions {
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .intro .btn {
+    padding-inline: 12px;
+    font-size: 0.875rem;
+    gap: 4px;
+  }
+  .intro .btn svg {
+    width: 16px;
+  }
+  .assurance {
+    font-size: 0.8125rem;
+    margin-top: 16px;
+  }
+  .scene {
+    padding: 24px 0 0;
+    border-radius: 24px;
+  }
+  .scene .demo-A {
+    max-width: 280px;
+  }
+  .receipt {
+    padding: 16px;
+    gap: 8px;
+  }
+  .receipt-shop {
+    font-size: 0.75rem;
+  }
+  .receipt-item {
+    font-size: 1.125rem;
+    gap: 12px;
+  }
+}
+@media (max-width: 355px) {
+  .hero h1 {
+    font-size: 2.125rem;
+  }
+  .intro .btn {
+    padding-inline: 8px;
+  }
+  .intro .btn svg {
+    display: none;
+  }
+}

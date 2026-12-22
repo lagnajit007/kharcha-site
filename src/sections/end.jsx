@@ -4,7 +4,7 @@ import { FaqAccordion } from "@/components/ui/faq";
 import { CONFIG } from "@/content/config";
 export function FAQ() {
   return (
-    <Section id="faq" title="Questions people ask first." eyebrow="FAQ">
+    <Section id="faq" title="Before you install" eyebrow="FAQ">
       <div className="faq">
         <FaqAccordion />
         {CONFIG.contactEmail && (
@@ -22,7 +22,7 @@ export function FinalCTA() {
     <Container>
       <div className="dark final">
         <div>
-          <h2>Know what every rupee bought.</h2>
+          <h2>Remember your next ₹20 payment</h2>
           <p className="lead">Free while in beta. Android only for now.</p>
           <DownloadButton variant="dark" />
         </div>
