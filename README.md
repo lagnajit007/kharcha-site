@@ -15,7 +15,8 @@ npm run preview
 The preview serves the export on [localhost](http://127.0.0.1:4190) with Brotli compression. Deploy the contents of `out/` at the domain root with compression enabled. The export contains no server functions.
 
 - [Release and asset checklist](docs/RELEASE_NOTES_FOR_SITE.md)
-- [Test results and limitations](docs/QA.md)
+- [Current design review and screenshots](docs/UNSLOP.md)
+- [Original test results and limitations](docs/QA.md)
 - [Motion scan](docs/MOTION_SCAN.md)
 - [Demo contact sheets and verification logs](docs/demos)
 
