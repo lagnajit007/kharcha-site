@@ -2,7 +2,15 @@ import { Container, Eyebrow, StatusPill, exists } from "@/components/base";
 import { GalleryTrack } from "@/components/gallery";
 import { CONFIG as c } from "@/content/config";
 
-const apps = ["GPay", "PhonePe", "Paytm", "Navi", "BHIM", "Amazon Pay", "CRED"];
+const apps = [
+  { name: "GPay", src: "/logos/gpay.svg", kind: "wordmark" },
+  { name: "PhonePe", src: "/logos/phonepe.svg", kind: "wordmark" },
+  { name: "Paytm", src: "/logos/paytm.svg", kind: "wordmark" },
+  { name: "Navi", src: "/logos/navi.png", kind: "icon" },
+  { name: "BHIM", src: "/logos/bhim.svg", kind: "wordmark" },
+  { name: "Amazon Pay", src: "/logos/amazonpay.svg", kind: "wordmark" },
+  { name: "CRED", src: "/logos/cred.png", kind: "icon" },
+];
 
 export function Source() {
   return c.license ? (
@@ -21,10 +29,15 @@ export function Connect() {
           <div className="orbit-ring inner" aria-hidden="true" />
 
           <div className="orbit-track" aria-hidden="true">
-            {apps.map((name, i) => (
-              <div className={"orbit-node n" + i} key={name}>
-                <b>{name[0]}</b>
-                <span>{name}</span>
+            {apps.map((app, i) => (
+              <div className={"orbit-node n" + i + " " + app.kind} key={app.name}>
+                <img
+                  src={app.src}
+                  alt={app.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {app.kind === "icon" && <span>{app.name}</span>}
               </div>
             ))}
           </div>

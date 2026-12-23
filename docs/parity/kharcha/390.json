@@ -2,7 +2,7 @@
   "overflowX": false,
   "scrollWidth": 390,
   "innerWidth": 390,
-  "scrollHeight": 12205,
+  "scrollHeight": 12125,
   "nav": {
     "top": 20,
     "width": 350,
@@ -126,7 +126,7 @@
       "id": "connect",
       "y": 6700,
       "width": 390,
-      "height": 560,
+      "height": 480,
       "paddingTop": "60px",
       "paddingBottom": "60px",
       "heading": {
@@ -146,7 +146,7 @@
       "index": 6,
       "tag": "SECTION",
       "id": "plan",
-      "y": 7260,
+      "y": 7180,
       "width": 390,
       "height": 1445,
       "paddingTop": "60px",
@@ -164,7 +164,7 @@
       "index": 7,
       "tag": "SECTION",
       "id": "faq",
-      "y": 8705,
+      "y": 8625,
       "width": 390,
       "height": 769,
       "paddingTop": "60px",
@@ -186,7 +186,7 @@
       "index": 8,
       "tag": "SECTION",
       "id": "download",
-      "y": 9474,
+      "y": 9394,
       "width": 390,
       "height": 1875,
       "paddingTop": "60px",
@@ -208,7 +208,7 @@
       "index": 9,
       "tag": "FOOTER",
       "id": "",
-      "y": 11409,
+      "y": 11329,
       "width": 390,
       "height": 796,
       "paddingTop": "60px",
@@ -301,6 +301,69 @@
       "rect": [
         240,
         240
+      ]
+    },
+    {
+      "src": "/logos/gpay.svg",
+      "complete": true,
+      "naturalWidth": 64,
+      "rect": [
+        37,
+        14
+      ]
+    },
+    {
+      "src": "/logos/phonepe.svg",
+      "complete": true,
+      "naturalWidth": 230,
+      "rect": [
+        46,
+        14
+      ]
+    },
+    {
+      "src": "/logos/paytm.svg",
+      "complete": true,
+      "naturalWidth": 150,
+      "rect": [
+        26,
+        26
+      ]
+    },
+    {
+      "src": "/logos/navi.png",
+      "complete": true,
+      "naturalWidth": 32,
+      "rect": [
+        18,
+        18
+      ]
+    },
+    {
+      "src": "/logos/bhim.svg",
+      "complete": true,
+      "naturalWidth": 493,
+      "rect": [
+        40,
+        14
+      ]
+    },
+    {
+      "src": "/logos/amazonpay.svg",
+      "complete": true,
+      "naturalWidth": 177,
+      "rect": [
+        56,
+        14
+      ]
+    },
+    {
+      "src": "/logos/cred.png",
+      "complete": true,
+      "naturalWidth": 96,
+      "rect": [
+        18,
+        18
       ]
     },
     {

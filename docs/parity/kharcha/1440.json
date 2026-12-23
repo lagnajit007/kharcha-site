@@ -304,6 +304,69 @@
       ]
     },
     {
+      "src": "/logos/gpay.svg",
+      "complete": true,
+      "naturalWidth": 64,
+      "rect": [
+        59,
+        22
+      ]
+    },
+    {
+      "src": "/logos/phonepe.svg",
+      "complete": true,
+      "naturalWidth": 230,
+      "rect": [
+        73,
+        22
+      ]
+    },
+    {
+      "src": "/logos/paytm.svg",
+      "complete": true,
+      "naturalWidth": 150,
+      "rect": [
+        46,
+        46
+      ]
+    },
+    {
+      "src": "/logos/navi.png",
+      "complete": true,
+      "naturalWidth": 32,
+      "rect": [
+        24,
+        24
+      ]
+    },
+    {
+      "src": "/logos/bhim.svg",
+      "complete": true,
+      "naturalWidth": 493,
+      "rect": [
+        62,
+        22
+      ]
+    },
+    {
+      "src": "/logos/amazonpay.svg",
+      "complete": true,
+      "naturalWidth": 177,
+      "rect": [
+        92,
+        22
+      ]
+    },
+    {
+      "src": "/logos/cred.png",
+      "complete": true,
+      "naturalWidth": 96,
+      "rect": [
+        24,
+        24
+      ]
+    },
+    {
       "src": "/art/final-cta@1x.webp",
       "complete": true,
       "naturalWidth": 800,

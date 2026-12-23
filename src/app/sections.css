@@ -285,15 +285,39 @@
   z-index: 3;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 10px 14px 10px 10px;
+  padding: 10px 14px;
   border-radius: 20px;
-  background: var(--surface);
-  border: none;
+  background: #ffffff;
+  border: 1px solid rgba(18, 51, 42, 0.06);
+  box-shadow: 0 8px 20px rgba(18, 51, 42, 0.07);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--neem);
   animation: orbit-counter 42s linear infinite;
+}
+.orbit-node.wordmark {
+  min-width: 84px;
+  min-height: 44px;
+}
+.orbit-node.wordmark img {
+  height: 22px;
+  width: auto;
+  max-width: 92px;
+  object-fit: contain;
+  display: block;
+}
+.orbit-node.wordmark img[src*="paytm"] {
+  height: 28px;
+  transform: scale(1.65);
+}
+.orbit-node.icon img {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  object-fit: contain;
+  display: block;
 }
 @media (prefers-reduced-motion: reduce) {
   .orbit-track,
@@ -694,28 +718,43 @@
     transform: scale(0.76);
   }
   .connect-orbit {
-    height: 440px;
+    height: 360px;
+    width: min(320px, 100%);
   }
   .orbit-ring.inner {
-    inset: 58px;
+    inset: 44px;
   }
   .orbit-node {
-    padding: 6px 10px 6px 6px;
-    font-size: 0.75rem;
-    gap: 6px;
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    gap: 5px;
+    border-radius: 14px;
   }
-  .orbit-node b {
-    width: 22px;
-    height: 22px;
-    font-size: 0.7rem;
+  .orbit-node.wordmark {
+    min-width: 56px;
+    min-height: 32px;
+  }
+  .orbit-node.wordmark img {
+    height: 14px;
+    max-width: 56px;
+  }
+  .orbit-node.wordmark img[src*="paytm"] {
+    height: 18px;
+    transform: scale(1.45);
+  }
+  .orbit-node.icon img {
+    width: 18px;
+    height: 18px;
   }
   .orbit-node.n1,
   .orbit-node.n2 {
-    right: -4px;
+    right: -6px;
+    translate: 10% -50%;
   }
-  .orbit-node.n4,
-  .orbit-node.n5 {
-    left: -4px;
+  .orbit-node.n5,
+  .orbit-node.n6 {
+    left: -6px;
+    translate: -10% -50%;
   }
   .download-inner {
     flex-direction: column;
