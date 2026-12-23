@@ -21,7 +21,11 @@ export function BenefitsGrid() {
           <button
             key={card.title}
             type="button"
-            className={"benefit-card " + (active === i ? "active" : "")}
+            className={
+              "benefit-card " +
+              (i === 1 ? "flipped " : "") +
+              (active === i ? "active" : "")
+            }
             onClick={() => setActive(i)}
             onMouseEnter={() => setActive(i)}
             aria-pressed={active === i}

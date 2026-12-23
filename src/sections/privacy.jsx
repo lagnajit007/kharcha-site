@@ -2,7 +2,7 @@ import { Container, Eyebrow, StatusPill, exists } from "@/components/base";
 import { GalleryTrack } from "@/components/gallery";
 import { CONFIG as c } from "@/content/config";
 
-const apps = ["GPay", "PhonePe", "Paytm", "Navi", "BHIM", "Amazon Pay"];
+const apps = ["GPay", "PhonePe", "Paytm", "Navi", "BHIM", "Amazon Pay", "CRED"];
 
 export function Source() {
   return c.license ? (
@@ -20,12 +20,14 @@ export function Connect() {
           <div className="orbit-ring outer" aria-hidden="true" />
           <div className="orbit-ring inner" aria-hidden="true" />
 
-          {apps.map((name, i) => (
-            <div className={"orbit-node n" + i} key={name}>
-              <b>{name[0]}</b>
-              <span>{name}</span>
-            </div>
-          ))}
+          <div className="orbit-track" aria-hidden="true">
+            {apps.map((name, i) => (
+              <div className={"orbit-node n" + i} key={name}>
+                <b>{name[0]}</b>
+                <span>{name}</span>
+              </div>
+            ))}
+          </div>
 
           <div className="connect-center">
             <Eyebrow>Connect</Eyebrow>

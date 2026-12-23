@@ -1,8 +1,10 @@
-import { ArrowDown, ShieldCheck, Smartphone } from "lucide-react";
+import { ShieldCheck, Smartphone } from "lucide-react";
+import { GithubMark } from "@/components/github-mark";
 import { Container, Illustration } from "@/components/base";
 import { Button } from "@/components/ui";
 import { DownloadButton } from "@/components/release";
 import { Demo } from "@/demos";
+import { CONFIG } from "@/content/config";
 
 export function Hero() {
   return (
@@ -23,8 +25,8 @@ export function Hero() {
           </p>
           <div className="actions">
             <DownloadButton hero />
-            <Button variant="secondary" href="#benefits">
-              See how it works <ArrowDown size={16} />
+            <Button variant="secondary" href={CONFIG.repoUrl}>
+              <GithubMark /> View on GitHub
             </Button>
           </div>
           <p className="assurance">

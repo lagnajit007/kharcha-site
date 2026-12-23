@@ -92,7 +92,7 @@ export function Features() {
         </div>
 
         <div className="features-stage">
-          <div className="feature-col">
+          <div className="feature-col left">
             {leftFeatures.map(({ id, Icon, title, text }) => (
               <article key={id} data-reveal className="feature-pill-card">
                 <div className="feature-icon">
@@ -110,7 +110,7 @@ export function Features() {
             <Demo name="B" step={1} />
           </div>
 
-          <div className="feature-col">
+          <div className="feature-col right">
             {rightFeatures.map(({ id, Icon, title, text }) => (
               <article key={id} data-reveal className="feature-pill-card">
                 <div className="feature-icon">
@@ -138,10 +138,10 @@ export function Highlights() {
     >
       <Container>
         <div data-reveal className="heading">
-          <Eyebrow>How it thinks</Eyebrow>
+          <Eyebrow>Intelligence</Eyebrow>
           <h2 id="highlights-title">
-            <span className="muted-line">Three quiet details</span>{" "}
-            <span>that save real time.</span>
+            <span className="muted-line">Smart by</span>{" "}
+            <span>learning.</span>
           </h2>
         </div>
 

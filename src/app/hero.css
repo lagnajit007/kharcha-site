@@ -1,7 +1,7 @@
 /* AppDrop Hero parity: centered text, 5 floating clay objects, 2 overlapping phones bleeding off bottom */
 .hero {
   overflow: clip;
-  padding: 132px 0 0;
+  padding: 136px 0 40px;
   text-align: center;
 }
 .hero > .container-k {
@@ -23,14 +23,15 @@
   padding: 6px 14px;
 }
 .hero h1 {
-  margin: 22px 0 16px;
-  font-size: clamp(2.35rem, 4vw, 3rem);
-  line-height: 1.2;
-  letter-spacing: -0.04em;
-  max-width: 18ch;
+  margin: 20px 0 14px;
+  font-size: 52px;
+  line-height: 58px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  max-width: 17ch;
 }
 .hero .lead {
-  max-width: 46ch;
+  max-width: 44ch;
   text-wrap: pretty;
 }
 .intro .actions {
@@ -92,20 +93,20 @@
   left: 36px;
   top: 28px;
   width: 248px;
-  transform: rotate(-10deg) scale(1.12);
+  transform: rotate(-8deg) scale(1.12);
   transform-origin: center top;
   z-index: 1;
-  filter: drop-shadow(0 22px 34px rgba(18, 51, 42, 0.18));
+  filter: drop-shadow(0 22px 34px rgba(18, 51, 42, 0.16));
 }
 .phone-front {
   position: absolute;
   right: 12px;
   top: 0;
   width: 360px;
-  transform: rotate(6deg) scale(0.95);
+  transform: rotate(8deg) scale(0.95);
   transform-origin: center top;
   z-index: 2;
-  filter: drop-shadow(0 28px 40px rgba(18, 51, 42, 0.24));
+  filter: drop-shadow(0 28px 40px rgba(18, 51, 42, 0.22));
 }
 
 .scene .art {
@@ -163,6 +164,8 @@
     gap: 36px;
   }
   .hero h1 {
+    font-size: 36px;
+    line-height: 42px;
     max-width: 14ch;
   }
   .intro .actions {

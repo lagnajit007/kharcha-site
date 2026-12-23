@@ -6,7 +6,7 @@ import { live } from "@/content/features";
 export function FaqAccordion() {
   return (
     <Accordion.Root type="single" collapsible>
-      {faq.map(([q, a], i) => {
+      {faq.slice(0, 6).map(([q, a], i) => {
         const answer =
           i === 7 && live("alerts")
             ? a.replace("are being added", "are supported")

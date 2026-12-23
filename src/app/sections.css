@@ -38,7 +38,10 @@
   height: 52%;
 }
 
-/* Challenge (AppDrop section 2: centered 26px H2 muted-to-ink) */
+/* Challenge (large whitespace above statement) */
+.challenge {
+  padding-top: 120px;
+}
 .challenge-inner {
   max-width: 520px;
   margin: 0 auto;
@@ -71,19 +74,30 @@
   align-items: stretch;
   text-align: left;
   padding: 0;
-  border-radius: 40px;
+  border-radius: 32px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: none;
+  box-shadow: none;
   overflow: hidden;
   min-height: 420px;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s,
-    translate 0.2s;
+  transition: translate 0.2s, opacity 0.2s;
+}
+.benefit-card.flipped {
+  flex-direction: column-reverse;
+}
+.benefit-card.flipped .benefit-text {
+  padding: 16px 32px 36px;
+}
+.benefit-card.flipped .benefit-screen {
+  align-items: flex-end;
+  mask-image: linear-gradient(to top, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 72%, transparent 100%);
+}
+.benefit-card.flipped .benefit-screen > * {
+  transform-origin: center bottom;
 }
 .benefit-card.active {
-  border-color: var(--neem);
-  box-shadow: 0 18px 34px rgba(18, 51, 42, 0.08);
+  background: #eff4e6;
 }
 .benefit-text {
   padding: 36px 32px 16px;
@@ -138,11 +152,20 @@
   padding: 24px;
   border-radius: 32px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  transition: border-color 0.2s;
+  border: none;
+  box-shadow: none;
 }
-.feature-pill-card:hover {
-  border-color: var(--hover);
+.feature-col.left .feature-pill-card:nth-child(1) {
+  transform: translateX(12px);
+}
+.feature-col.left .feature-pill-card:nth-child(3) {
+  transform: translateX(12px);
+}
+.feature-col.right .feature-pill-card:nth-child(1) {
+  transform: translateX(-12px);
+}
+.feature-col.right .feature-pill-card:nth-child(3) {
+  transform: translateX(-12px);
 }
 .feature-icon {
   width: 40px;
@@ -186,21 +209,21 @@
 }
 .highlight-media {
   aspect-ratio: 1;
-  border-radius: 40px;
+  border-radius: 32px;
   padding: 28px;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: none;
 }
 .highlight-media.tone-lime {
-  background: var(--lime-soft);
+  background: #eaf9d7;
 }
 .highlight-media.tone-sage {
-  background: var(--surface-muted);
+  background: #f6f8f1;
 }
 .highlight-media.tone-neem {
-  background: var(--neem);
+  background: #12332a;
 }
 .highlight-media .art {
   width: min(100%, 240px);
@@ -215,6 +238,9 @@
 }
 
 /* Connect (AppDrop section 6: concentric circular dashed orbit around center heading) */
+#connect {
+  overflow: clip;
+}
 .connect-orbit {
   position: relative;
   width: min(594px, 100%);
@@ -226,7 +252,7 @@
 .orbit-ring {
   position: absolute;
   border-radius: 999px;
-  border: 1.5px dashed var(--border);
+  border: 1px solid var(--border);
   pointer-events: none;
 }
 .orbit-ring.outer {
@@ -249,6 +275,11 @@
   margin-top: 10px;
   color: var(--text-faint);
 }
+.orbit-track {
+  position: absolute;
+  inset: 0;
+  animation: orbit-spin 42s linear infinite;
+}
 .orbit-node {
   position: absolute;
   z-index: 3;
@@ -258,11 +289,27 @@
   padding: 10px 14px 10px 10px;
   border-radius: 20px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 10px 24px rgba(18, 51, 42, 0.08);
+  border: none;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--neem);
+  animation: orbit-counter 42s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-track,
+  .orbit-node {
+    animation: none !important;
+  }
+}
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbit-counter {
+  to {
+    transform: rotate(-360deg);
+  }
 }
 .orbit-node b {
   width: 28px;
@@ -274,32 +321,13 @@
   place-items: center;
   font-size: 0.8125rem;
 }
-.orbit-node.n0 {
-  top: 2%;
-  left: 50%;
-  translate: -50% 0;
-}
-.orbit-node.n1 {
-  top: 22%;
-  right: -2%;
-}
-.orbit-node.n2 {
-  bottom: 22%;
-  right: -2%;
-}
-.orbit-node.n3 {
-  bottom: 2%;
-  left: 50%;
-  translate: -50% 0;
-}
-.orbit-node.n4 {
-  bottom: 22%;
-  left: -2%;
-}
-.orbit-node.n5 {
-  top: 22%;
-  left: -2%;
-}
+.orbit-node.n0 { top: 0%; left: 50%; translate: -50% -50%; }
+.orbit-node.n1 { top: 19%; right: 4%; translate: 35% -50%; }
+.orbit-node.n2 { top: 61%; right: 0%; translate: 40% -50%; }
+.orbit-node.n3 { bottom: 3%; right: 26%; translate: 50% 45%; }
+.orbit-node.n4 { bottom: 3%; left: 26%; translate: -50% 45%; }
+.orbit-node.n5 { top: 61%; left: 0%; translate: -40% -50%; }
+.orbit-node.n6 { top: 19%; left: 4%; translate: -35% -50%; }
 
 /* Plan / Boundaries split card with overlapping center phone (AppDrop section 8) */
 .plan-split {
@@ -319,14 +347,13 @@
 }
 .plan-light {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-right: none;
-  border-radius: 40px 0 0 40px;
+  border: none;
+  border-radius: 32px 0 0 32px;
 }
 .plan-dark {
   background: var(--neem);
   color: var(--white);
-  border-radius: 0 40px 40px 0;
+  border-radius: 0 32px 32px 0;
 }
 .plan-dark h2,
 .plan-dark .eyebrow {
@@ -417,7 +444,7 @@
 }
 .faq-center [data-orientation="vertical"] > [data-orientation="vertical"] {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: none;
   border-radius: 24px;
   overflow: hidden;
 }
@@ -646,14 +673,17 @@
   .guide .stepper {
     grid-template-columns: 1fr;
   }
+  .feature-col.left .feature-pill-card:nth-child(n),
+  .feature-col.right .feature-pill-card:nth-child(n) {
+    transform: none;
+  }
   .plan-light {
-    border-right: 1px solid var(--border);
-    border-bottom: none;
-    border-radius: 36px 36px 0 0;
+    border: none;
+    border-radius: 32px 32px 0 0;
     padding: 36px 28px;
   }
   .plan-dark {
-    border-radius: 0 0 36px 36px;
+    border-radius: 0 0 32px 32px;
     padding: 36px 28px;
   }
   .plan-phone {
