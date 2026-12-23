@@ -19,10 +19,14 @@
   box-shadow: none;
 }
 .screen {
-  padding: 52px 20px 20px;
+  padding: 50px 20px 22px;
   position: relative;
   font-size: 19px;
   line-height: 1.4;
+  background:
+    radial-gradient(circle at 90% 4%, rgba(182, 243, 106, 0.16), transparent 44%),
+    linear-gradient(180deg, #fafcf7 0%, #f3f6ee 100%);
+  min-height: 100%;
 }
 .screen-head,
 .payment,
@@ -46,11 +50,14 @@
   margin-bottom: 18px;
 }
 .screen-head svg {
-  background: var(--lime);
+  background: linear-gradient(180deg, #c8fa88 0%, #b6f36a 100%);
   width: 40px;
   height: 40px;
   border-radius: 50%;
   padding: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 6px 14px rgba(182, 243, 106, 0.36);
 }
 .money,
 .todo,
@@ -61,16 +68,22 @@
 .mini,
 .goal,
 .raw {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border: 1px solid rgba(18, 51, 42, 0.06);
   padding: 18px;
   border-radius: 22px;
+  box-shadow: 0 6px 18px rgba(18, 51, 42, 0.05);
 }
 .money {
-  background: var(--neem);
+  background:
+    radial-gradient(ellipse 80% 90% at 96% 0%, rgba(182, 243, 106, 0.24), transparent 58%),
+    linear-gradient(145deg, #174336 0%, #12332a 58%, #0b231d 100%);
   color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 24px;
-  font-size: 17px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 14px 28px rgba(18, 51, 42, 0.2);
 }
 .money > div {
   display: flex;
@@ -101,12 +114,14 @@
 .todo b,
 .payment i {
   border-radius: 50%;
-  background: var(--lime-soft);
+  background: linear-gradient(180deg, #effde0 0%, #dcf7bc 100%);
+  color: var(--neem);
   width: 34px;
   height: 34px;
   display: grid;
   place-items: center;
   font-style: normal;
+  font-weight: 700;
 }
 .payment {
   margin-top: 12px;
@@ -130,13 +145,14 @@
 .notice {
   position: absolute;
   top: 40px;
-  padding: 12px 16px;
+  padding: 14px 16px;
   inset-inline: 12px;
   translate: 0 -140%;
   transition:
     translate 0.5s ease,
     opacity 0.4s;
   opacity: 0;
+  box-shadow: 0 18px 34px rgba(18, 51, 42, 0.16);
 }
 .notice.show {
   translate: 0;
@@ -167,7 +183,10 @@
   transition: background 0.24s;
 }
 .suggest .chosen {
-  background: var(--lime);
+  background: linear-gradient(180deg, #c8fa88 0%, #b6f36a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 4px 10px rgba(182, 243, 106, 0.35);
 }
 .finger {
   position: absolute;
@@ -315,25 +334,35 @@
   margin-top: 32px;
 }
 .bar-row {
-  margin-block: 24px;
+  margin-block: 22px;
   font-size: 18px;
+  position: relative;
 }
 .bar-row b {
   float: right;
+  color: var(--neem);
 }
-.bar-row div,
-.track,
-.track div {
-  height: 14px;
+.bar-row div {
+  position: relative;
+  height: 12px;
   border-radius: 40px;
-  background: var(--food);
+  background: linear-gradient(90deg, #4e9f6f, #72be8f);
   margin-top: 10px;
+  box-shadow: 0 2px 6px rgba(78, 159, 111, 0.25);
 }
 .bar-row:nth-child(3) div {
-  background: var(--groceries);
+  background: linear-gradient(90deg, #c9853a, #e2a45c);
+  box-shadow: 0 2px 6px rgba(201, 133, 58, 0.25);
 }
 .bar-row:nth-child(4) div {
-  background: var(--shopping);
+  background: linear-gradient(90deg, #8a63b8, #aa86d6);
+  box-shadow: 0 2px 6px rgba(138, 99, 184, 0.25);
+}
+.track,
+.track div {
+  height: 12px;
+  border-radius: 40px;
+  margin-top: 10px;
 }
 .track {
   background: var(--surface-muted);

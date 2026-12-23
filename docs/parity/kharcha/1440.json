@@ -2,7 +2,7 @@
   "overflowX": false,
   "scrollWidth": 1440,
   "innerWidth": 1440,
-  "scrollHeight": 7369,
+  "scrollHeight": 7532,
   "nav": {
     "top": 20,
     "width": 748,
@@ -188,7 +188,7 @@
       "id": "download",
       "y": 5868,
       "width": 1440,
-      "height": 975,
+      "height": 1139,
       "paddingTop": "60px",
       "paddingBottom": "60px",
       "heading": {
@@ -208,7 +208,7 @@
       "index": 9,
       "tag": "FOOTER",
       "id": "",
-      "y": 6903,
+      "y": 7066,
       "width": 1440,
       "height": 466,
       "paddingTop": "100px",
@@ -364,15 +364,6 @@
       "rect": [
         34,
         34
-      ]
-    },
-    {
-      "src": "/art/final-cta@1x.webp",
-      "complete": true,
-      "naturalWidth": 800,
-      "rect": [
-        200,
-        160
       ]
     },
     {

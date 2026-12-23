@@ -1,21 +1,24 @@
 import QRCode from "qrcode";
 import { Download, Settings, Smartphone, MessageSquare } from "lucide-react";
 import { steps } from "@/content/copy";
-import { origin } from "@/content/config";
-import { Container, Eyebrow, Card, Illustration } from "@/components/base";
-import { Details } from "@/components/release";
+import { origin, download, CONFIG } from "@/content/config";
+import { Container, Eyebrow } from "@/components/base";
+import { DownloadButton } from "@/components/release";
+import { Demo } from "@/demos";
 
-async function QrCard() {
-  if (!origin) return null;
-  const svg = await QRCode.toString(origin + "/install", {
+async function QrTile() {
+  const target = origin ? origin + "/install" : download;
+  const svg = await QRCode.toString(target, {
     type: "svg",
-    margin: 4,
+    margin: 2,
+    width: 112,
+    color: { dark: "#12332a", light: "#ffffff" },
   });
   return (
-    <figure className="qr">
-      <div dangerouslySetInnerHTML={{ __html: svg }} />
-      <figcaption>Scan with your Android phone</figcaption>
-    </figure>
+    <div className="cta-qr">
+      <span>Or scan the QR code below</span>
+      <div className="cta-qr-box" dangerouslySetInnerHTML={{ __html: svg }} />
+    </div>
   );
 }
 
@@ -62,23 +65,35 @@ export function GetStarted({ guide = false }) {
           </h2>
         </div>
         <Stepper guide={guide} />
-        <Card large className="download-card">
-          <div className="download-cta-row">
-            <Details>
-              <QrCard />
-            </Details>
-            {!guide && (
-              <div className="download-art">
-                <Illustration name="final-cta" />
-              </div>
-            )}
+
+        <div className="cta-banner">
+          <div className="cta-banner-left">
+            <div className="cta-eyebrow">
+              <Smartphone size={16} />
+              Download the app
+            </div>
+            <h2>
+              Take charge of your daily UPI spending
+            </h2>
+            <p>
+              Install Kharcha in under a minute. {CONFIG.minAndroid}. Free while
+              in beta, stored privately on your phone.
+            </p>
+            <div className="cta-actions">
+              <DownloadButton />
+              {!guide && (
+                <a href="/install/" className="btn cta-secondary">
+                  Full install guide
+                </a>
+              )}
+            </div>
+            <QrTile />
           </div>
-          {!guide && (
-            <a href="/install/" className="textlink">
-              Full install guide
-            </a>
-          )}
-        </Card>
+
+          <div className="cta-banner-phone" aria-hidden="true">
+            <Demo name="B" step={2} />
+          </div>
+        </div>
       </Container>
     </section>
   );
