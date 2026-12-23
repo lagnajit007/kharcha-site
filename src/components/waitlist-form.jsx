@@ -5,6 +5,99 @@ import { submitWaitlist } from "@/lib/waitlist";
 import { trackEvent } from "@/lib/analytics";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONFETTI_COLORS = [
+  "#b6f36a",
+  "#c8fa88",
+  "#f4b740",
+  "#2f8f4e",
+  "#12332a",
+  "#e6fad0",
+];
+
+function launchConfetti(originEl) {
+  if (
+    typeof window === "undefined" ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  Object.assign(canvas.style, {
+    position: "fixed",
+    inset: "0",
+    width: "100vw",
+    height: "100vh",
+    pointerEvents: "none",
+    zIndex: "60",
+  });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.scale(dpr, dpr);
+  document.body.appendChild(canvas);
+
+  const rect = originEl?.getBoundingClientRect();
+  const originX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+  const originY = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.6;
+
+  const pieces = Array.from({ length: 72 }, (_, i) => {
+    const angle = (Math.random() - 0.5) * Math.PI * 0.9 - Math.PI / 2;
+    const speed = 5 + Math.random() * 8.5;
+    return {
+      x: originX + (Math.random() - 0.5) * 48,
+      y: originY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - Math.random() * 2,
+      w: 5 + Math.random() * 5,
+      h: 7 + Math.random() * 6,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.28,
+      color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+      round: i % 4 === 0,
+    };
+  });
+
+  const start = performance.now();
+  const duration = 1800;
+
+  function frame(now) {
+    const t = now - start;
+    if (t >= duration) {
+      canvas.remove();
+      return;
+    }
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const fade = t > duration * 0.62 ? 1 - (t - duration * 0.62) / (duration * 0.38) : 1;
+
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.24; // gravity
+      p.vx *= 0.988; // air drag
+      p.rot += p.vrot;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, fade);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.round) {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.w * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.cos(p.rot * 0.7));
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 
 export function WaitlistForm({ idPrefix = "waitlist", inputId }) {
   const endpoint = CONFIG.waitlistEndpoint;
@@ -46,7 +139,10 @@ export function WaitlistForm({ idPrefix = "waitlist", inputId }) {
     if (res.ok) {
       setStatus("success");
       trackEvent("waitlist_submit");
-      requestAnimationFrame(() => successRef.current?.focus());
+      requestAnimationFrame(() => {
+        successRef.current?.focus();
+        launchConfetti(successRef.current);
+      });
     } else {
       setStatus("error");
       setError(res.error);

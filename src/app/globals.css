@@ -275,13 +275,24 @@ header {
 .tight .navpill {
   box-shadow: 0 16px 36px rgba(18, 51, 42, 0.24);
 }
-.navpill .brand {
-  color: var(--white);
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1.125rem;
   font-weight: 700;
-  gap: 8px;
   letter-spacing: -0.04em;
   min-height: 38px;
+  color: var(--neem);
+}
+.brand img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: block;
+}
+.navpill .brand {
+  color: var(--white);
 }
 .navlinks {
   gap: 20px;

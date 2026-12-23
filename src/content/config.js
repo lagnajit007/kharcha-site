@@ -12,7 +12,7 @@ export const CONFIG = {
   minAndroid: "Android 8 or newer",
   contactEmail: ["lagnag123", "gmail.com"].join("@"),
   makerName: "Lagnajit Ghosh",
-  makerUrl: "", // TODO_MAKER_URL
+  makerUrl: "http://matterx.framer.website/",
   license: "", // TODO_LICENSE verify public LICENSE first
   waitlistEndpoint: process.env.NEXT_PUBLIC_WAITLIST_ENDPOINT || "",
   waitlistProvider: "Formspree", // Formspree endpoint configured via NEXT_PUBLIC_WAITLIST_ENDPOINT

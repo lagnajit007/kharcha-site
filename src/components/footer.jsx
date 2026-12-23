@@ -1,5 +1,4 @@
 import { Brand } from "./ui/navigation";
-import { Email } from "./release";
 import { CookieSettingsButton } from "./consent-banner";
 import { CONFIG as c, download } from "@/content/config";
 import { Container } from "./base";
@@ -29,7 +28,6 @@ export default function Footer() {
             <b>Project</b>
             <a href={c.repoUrl}>GitHub</a>
             <a href="/privacy/">Privacy</a>
-            <Email />
           </div>
         </div>
         <div className="bottom">
@@ -38,7 +36,13 @@ export default function Footer() {
           <CookieSettingsButton />
           <span>
             Made by{" "}
-            {c.makerUrl ? <a href={c.makerUrl}>{c.makerName}</a> : c.makerName}
+            {c.makerUrl ? (
+              <a href={c.makerUrl} target="_blank" rel="noopener noreferrer">
+                {c.makerName}
+              </a>
+            ) : (
+              c.makerName
+            )}
           </span>
         </div>
       </Container>

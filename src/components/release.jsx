@@ -104,11 +104,8 @@ export function DownloadButton({ hero, navigation, ...props }) {
     launch.primary
   ) : (
     <>
-      <Download size={20} />
-      <span>
-        {launch.primary}
-        <Version />
-      </span>
+      <Download size={18} />
+      {launch.primary}
     </>
   );
   if (c.launchState === "prelaunch") {
