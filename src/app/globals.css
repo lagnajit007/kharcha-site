@@ -47,14 +47,16 @@ button {
   min-height: 44px;
   min-width: 44px;
   transition:
+    transform var(--duration-fast) var(--ease-smooth-out),
     background-color var(--duration-fast) var(--ease-smooth-out),
     color var(--duration-fast) var(--ease-smooth-out),
-    scale var(--duration-quick) var(--ease-smooth-out),
     border-color var(--duration-fast) var(--ease-smooth-out),
-    box-shadow var(--duration-fast) var(--ease-smooth-out);
+    filter var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out);
 }
 :is(a, button):active {
-  scale: 0.98;
+  transform: scale(0.97);
+  transition-duration: var(--duration-micro);
 }
 :focus-visible {
   outline: 2px solid var(--neem);
@@ -633,12 +635,18 @@ footer {
 }
 
 @media (hover: hover) {
+  a:hover,
+  button:hover {
+    transition-duration: var(--duration-quick);
+  }
   .primary:hover {
-    background: var(--lime-strong);
+    filter: brightness(1.04) saturate(1.04);
+    transform: translateY(-1px);
   }
   .secondary:hover,
   .on-dark:hover {
     background: var(--lime-soft);
+    transform: translateY(-1px);
   }
   .card:hover {
     border-color: var(--hover);
@@ -648,10 +656,13 @@ footer {
   }
   .navlinks a:hover:after {
     scale: 1;
+    transition-duration: var(--duration-quick);
   }
   footer a:hover,
   .textlink:hover {
+    color: var(--neem);
     text-decoration: underline;
+    opacity: 0.78;
   }
 }
 

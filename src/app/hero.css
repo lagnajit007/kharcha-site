@@ -56,7 +56,7 @@
 }
 @media (hover: hover) {
   .intro .btn.apk-badge:hover {
-    filter: brightness(0.98);
+    filter: brightness(1.04) saturate(1.04);
     transform: translateY(-1px);
   }
 }

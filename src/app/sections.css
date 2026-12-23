@@ -81,9 +81,16 @@
   overflow: hidden;
   min-height: 420px;
   transition:
-    translate var(--duration-fast) var(--ease-smooth-out),
+    transform var(--duration-fast) var(--ease-smooth-out),
     opacity var(--duration-fast) var(--ease-smooth-out),
     background-color var(--duration-fast) var(--ease-smooth-out);
+}
+@media (hover: hover) {
+  .benefit-card:hover {
+    transform: translateY(-3px);
+    background-color: #eff4e6;
+    transition-duration: var(--duration-quick);
+  }
 }
 .benefit-card.flipped {
   flex-direction: column-reverse;
@@ -535,6 +542,13 @@
   border: none;
   border-radius: 24px;
   overflow: hidden;
+  transition: background-color var(--duration-fast) var(--ease-smooth-out);
+}
+@media (hover: hover) {
+  .faq-center [data-orientation="vertical"] > [data-orientation="vertical"]:hover {
+    background: #eff4e6;
+    transition-duration: var(--duration-quick);
+  }
 }
 .faq-center h3 {
   display: flex;
@@ -683,6 +697,7 @@
 @media (hover: hover) {
   .cta-secondary:hover {
     background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
   }
 }
 .cta-qr {
