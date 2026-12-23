@@ -2,7 +2,7 @@
   "overflowX": false,
   "scrollWidth": 390,
   "innerWidth": 390,
-  "scrollHeight": 12446,
+  "scrollHeight": 12324,
   "nav": {
     "top": 20,
     "width": 350,
@@ -20,8 +20,8 @@
       "id": "hero",
       "y": 0,
       "width": 390,
-      "height": 1010,
-      "paddingTop": "112px",
+      "height": 986,
+      "paddingTop": "98px",
       "paddingBottom": "0px",
       "heading": {
         "tag": "H1",
@@ -40,7 +40,7 @@
       "index": 1,
       "tag": "SECTION",
       "id": "section",
-      "y": 1010,
+      "y": 986,
       "width": 390,
       "height": 503,
       "paddingTop": "60px",
@@ -58,7 +58,7 @@
       "index": 2,
       "tag": "SECTION",
       "id": "benefits",
-      "y": 1513,
+      "y": 1489,
       "width": 390,
       "height": 1559,
       "paddingTop": "60px",
@@ -80,9 +80,9 @@
       "index": 3,
       "tag": "SECTION",
       "id": "features",
-      "y": 3072,
+      "y": 3048,
       "width": 390,
-      "height": 2050,
+      "height": 1986,
       "paddingTop": "60px",
       "paddingBottom": "60px",
       "heading": {
@@ -102,7 +102,7 @@
       "index": 4,
       "tag": "SECTION",
       "id": "highlights",
-      "y": 5122,
+      "y": 5034,
       "width": 390,
       "height": 1650,
       "paddingTop": "60px",
@@ -124,21 +124,21 @@
       "index": 5,
       "tag": "SECTION",
       "id": "connect",
-      "y": 6772,
+      "y": 6684,
       "width": 390,
-      "height": 530,
+      "height": 492,
       "paddingTop": "60px",
       "paddingBottom": "60px",
       "heading": {
         "tag": "H2",
-        "fontSize": "24px",
-        "lineHeight": "29px",
+        "fontSize": "22px",
+        "lineHeight": "27px",
         "fontWeight": "600",
-        "letterSpacing": "-0.72px"
+        "letterSpacing": "-0.66px"
       },
       "body": {
-        "fontSize": "15.04px",
-        "lineHeight": "26px",
+        "fontSize": "13px",
+        "lineHeight": "18.2px",
         "fontWeight": "500"
       }
     },
@@ -146,9 +146,9 @@
       "index": 6,
       "tag": "SECTION",
       "id": "plan",
-      "y": 7302,
+      "y": 7176,
       "width": 390,
-      "height": 1328,
+      "height": 1332,
       "paddingTop": "60px",
       "paddingBottom": "60px",
       "heading": {
@@ -164,7 +164,7 @@
       "index": 7,
       "tag": "SECTION",
       "id": "faq",
-      "y": 8630,
+      "y": 8508,
       "width": 390,
       "height": 769,
       "paddingTop": "60px",
@@ -186,7 +186,7 @@
       "index": 8,
       "tag": "SECTION",
       "id": "download",
-      "y": 9399,
+      "y": 9277,
       "width": 390,
       "height": 2191,
       "paddingTop": "60px",
@@ -208,7 +208,7 @@
       "index": 9,
       "tag": "FOOTER",
       "id": "",
-      "y": 11650,
+      "y": 11528,
       "width": 390,
       "height": 796,
       "paddingTop": "60px",
@@ -362,8 +362,8 @@
       "complete": true,
       "naturalWidth": 64,
       "rect": [
-        53,
-        20
+        48,
+        18
       ]
     },
     {
@@ -371,8 +371,8 @@
       "complete": true,
       "naturalWidth": 230,
       "rect": [
-        66,
-        20
+        59,
+        18
       ]
     },
     {
@@ -380,8 +380,8 @@
       "complete": true,
       "naturalWidth": 150,
       "rect": [
-        36,
-        36
+        31,
+        31
       ]
     },
     {
@@ -389,8 +389,8 @@
       "complete": true,
       "naturalWidth": 32,
       "rect": [
-        24,
-        24
+        22,
+        22
       ]
     },
     {
@@ -398,8 +398,8 @@
       "complete": true,
       "naturalWidth": 493,
       "rect": [
-        57,
-        20
+        51,
+        18
       ]
     },
     {
@@ -407,8 +407,8 @@
       "complete": true,
       "naturalWidth": 177,
       "rect": [
-        76,
-        20
+        68,
+        18
       ]
     },
     {
@@ -416,8 +416,8 @@
       "complete": true,
       "naturalWidth": 96,
       "rect": [
-        24,
-        24
+        22,
+        22
       ]
     },
     {

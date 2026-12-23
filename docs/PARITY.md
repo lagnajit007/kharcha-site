@@ -10,7 +10,7 @@ Measured with Chromium (`playwright-core`) at `1440×900` and `390×844` against
 
 | Metric | AppDrop 1440 | Kharcha 1440 | Delta | AppDrop 390 | Kharcha 390 | Delta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Total height | 8252px | 7369px | -10.7% | 12801px | 12205px | -4.7% |
+| Total height | 8252px | 7515px | -8.9% | 12801px | 12324px | -3.7% |
 | Nav top offset | 20px | 20px | +0.0% | 20px | 20px | +0.0% |
 | Nav width | 800px | 748px | -6.5% | 350px | 350px | +0.0% |
 | Nav height | 54px | 48px | -11.1% | 55px | 48px | -12.7% |
@@ -28,30 +28,30 @@ Measured with Chromium (`playwright-core`) at `1440×900` and `390×844` against
 
 | # | Section | Kharcha Height | Padding (top/bottom) | Heading (size/line-height/weight) | AppDrop Equivalent |
 | --- | --- | ---: | --- | --- | --- |
-| 0 | `hero` | 1158px | 136px / 40px | 52px/58px (700) | Hero (1192px) |
+| 0 | `hero` | 1094px | 124px / 40px | 52px/58px (700) | Hero (1192px) |
 | 1 | `section` | 430px | 60px / 60px | 26px/36.4px (600) | The Challenge (370px) |
 | 2 | `benefits` | 693px | 60px / 60px | 32px/38px (600) | Key Benefits (568px) |
-| 3 | `features` | 828px | 60px / 60px | 32px/38px (600) | Features (861px) |
+| 3 | `features` | 832px | 60px / 60px | 32px/38px (600) | Features (861px) |
 | 4 | `highlights` | 719px | 60px / 60px | 32px/38px (600) | Intelligence Powered 3 cards (651px) |
 | 5 | `connect` | 714px | 60px / 60px | 32px/38px (600) | Connect orbit (726px) |
-| 6 | `plan` | 590px | 60px / 60px | 32px/38px (600) | Pricing split card w/ phone (454px) |
+| 6 | `plan` | 633px | 60px / 60px | 32px/38px (600) | Pricing split card w/ phone (454px) |
 | 7 | `faq` | 735px | 60px / 60px | 32px/38px (600) | FAQs (573px) |
-| 8 | `download` | 975px | 60px / 60px | 32px/38px (600) | Download 4 steps (489px) |
+| 8 | `download` | 1139px | 60px / 60px | 32px/38px (600) | Download 4 steps (489px) |
 | 9 | `` | 466px | 100px / 60px | — | Footer (438px) |
 
 ## Section Order & Measurements (390×844)
 
 | # | Section | Kharcha Height | Padding (top/bottom) | Heading (size/line-height/weight) |
 | --- | --- | ---: | --- | --- |
-| 0 | `hero` | 1010px | 112px / 0px | 36px/42px (700) |
+| 0 | `hero` | 986px | 98px / 0px | 36px/42px (700) |
 | 1 | `section` | 503px | 60px / 60px | 26px/36.4px (600) |
 | 2 | `benefits` | 1559px | 60px / 60px | 28px/34px (600) |
-| 3 | `features` | 1978px | 60px / 60px | 28px/34px (600) |
+| 3 | `features` | 1986px | 60px / 60px | 28px/34px (600) |
 | 4 | `highlights` | 1650px | 60px / 60px | 28px/34px (600) |
-| 5 | `connect` | 560px | 60px / 60px | 28px/34px (600) |
-| 6 | `plan` | 1445px | 60px / 60px | 28px/34px (600) |
+| 5 | `connect` | 492px | 60px / 60px | 22px/27px (600) |
+| 6 | `plan` | 1332px | 60px / 60px | 32px/38px (600) |
 | 7 | `faq` | 769px | 60px / 60px | 28px/34px (600) |
-| 8 | `download` | 1875px | 60px / 60px | 28px/34px (600) |
+| 8 | `download` | 2191px | 60px / 60px | 28px/34px (600) |
 | 9 | `` | 796px | 60px / 40px | — |
 
 ## Motion & Runtime Verification

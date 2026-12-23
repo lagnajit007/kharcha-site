@@ -1,7 +1,7 @@
 /* AppDrop Hero parity: centered text, 5 floating clay objects, 2 overlapping phones bleeding off bottom */
 .hero {
   overflow: clip;
-  padding: 136px 0 40px;
+  padding: 124px 0 40px;
   text-align: center;
 }
 .hero > .container-k {
@@ -40,11 +40,12 @@
   gap: 12px;
 }
 .intro .btn.apk-badge {
-  background: var(--neem);
-  color: var(--white);
-  border: 1px solid var(--neem);
-  border-radius: var(--radius-input);
-  padding: 10px 20px;
+  background: var(--lime-grad);
+  color: var(--neem);
+  border: 1px solid rgba(18, 51, 42, 0.1);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--lime-glow);
+  padding: 10px 22px;
   gap: 10px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -55,7 +56,8 @@
 }
 @media (hover: hover) {
   .intro .btn.apk-badge:hover {
-    background: var(--neem-strong);
+    filter: brightness(0.98);
+    transform: translateY(-1px);
   }
 }
 .assurance {
@@ -163,10 +165,10 @@
 
 @media (max-width: 640px) {
   .hero {
-    padding: 112px 0 0;
+    padding: 98px 0 0;
   }
   .hero > .container-k {
-    gap: 36px;
+    gap: 28px;
   }
   .hero h1 {
     font-size: 36px;

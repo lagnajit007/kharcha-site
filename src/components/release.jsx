@@ -3,7 +3,6 @@ import { useState, useEffect, createContext, useContext } from "react";
 import { Download, Copy, Check } from "lucide-react";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { Button } from "./ui";
-import { GithubMark } from "./github-mark";
 import { CONFIG as c, download, origin, launch } from "@/content/config";
 import { trackEvent } from "@/lib/analytics";
 const Release = createContext({});
@@ -98,7 +97,7 @@ export function DownloadButton({ hero, navigation, ...props }) {
   const source = hero ? "hero" : navigation ? "nav" : "card";
   const label = hero ? (
     <>
-      <GithubMark />
+      <Download size={18} />
       {launch.primary}
     </>
   ) : navigation ? (
