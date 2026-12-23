@@ -4,6 +4,7 @@ import { NavPill } from "@/components/ui/navigation";
 import Footer from "@/components/footer";
 import { SkipLink, exists } from "@/components/base";
 import { ReleaseProvider } from "@/components/release";
+import { ConsentBanner } from "@/components/consent-banner";
 import { origin } from "@/content/config";
 import { theme } from "@/content/tokens";
 import SmoothScrollProvider from "@/components/smooth";
@@ -52,6 +53,7 @@ export default function Layout({ children }) {
           <main id="main">{children}</main>
           <Footer />
         </ReleaseProvider>
+        <ConsentBanner />
         <SmoothScrollProvider />
       </body>
     </html>

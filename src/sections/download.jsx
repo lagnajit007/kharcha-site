@@ -1,9 +1,10 @@
 import QRCode from "qrcode";
 import { Download, Settings, Smartphone, MessageSquare } from "lucide-react";
 import { steps } from "@/content/copy";
-import { origin, download, CONFIG } from "@/content/config";
+import { origin, download, CONFIG, launch } from "@/content/config";
 import { Container, Eyebrow } from "@/components/base";
 import { DownloadButton } from "@/components/release";
+import { WaitlistForm } from "@/components/waitlist-form";
 import { Demo } from "@/demos";
 
 async function QrTile() {
@@ -66,34 +67,51 @@ export function GetStarted({ guide = false }) {
         </div>
         <Stepper guide={guide} />
 
-        <div className="cta-banner">
-          <div className="cta-banner-left">
-            <div className="cta-eyebrow">
-              <Smartphone size={16} />
-              Download the app
+        {launch.showDownload ? (
+          <div className="cta-banner">
+            <div className="cta-banner-left">
+              <div className="cta-eyebrow">
+                <Smartphone size={16} />
+                Download the app
+              </div>
+              <h2>Take charge of your daily UPI spending</h2>
+              <p>
+                Install Kharcha in under a minute. {CONFIG.minAndroid}. Free
+                while in beta, stored privately on your phone.
+              </p>
+              <div className="cta-actions">
+                <DownloadButton />
+                {!guide && (
+                  <a href="/install/" className="btn cta-secondary">
+                    Full install guide
+                  </a>
+                )}
+              </div>
+              <QrTile />
             </div>
-            <h2>
-              Take charge of your daily UPI spending
-            </h2>
-            <p>
-              Install Kharcha in under a minute. {CONFIG.minAndroid}. Free while
-              in beta, stored privately on your phone.
-            </p>
-            <div className="cta-actions">
-              <DownloadButton />
-              {!guide && (
-                <a href="/install/" className="btn cta-secondary">
-                  Full install guide
-                </a>
-              )}
-            </div>
-            <QrTile />
-          </div>
 
-          <div className="cta-banner-phone" aria-hidden="true">
-            <Demo name="B" step={2} />
+            <div className="cta-banner-phone" aria-hidden="true">
+              <Demo name="B" step={2} />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div id="waitlist" className="waitlist-section">
+            <WaitlistForm idPrefix="prelaunch" />
+          </div>
+        )}
+      </Container>
+    </section>
+  );
+}
+
+export function WaitlistSection() {
+  if (!launch.showWaitlist || !CONFIG.waitlistEndpoint || !launch.showDownload) {
+    return null;
+  }
+  return (
+    <section id="waitlist" className="section waitlist-band">
+      <Container>
+        <WaitlistForm idPrefix="footer" />
       </Container>
     </section>
   );

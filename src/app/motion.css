@@ -1,24 +1,24 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero :is(.badge, h1 span, .lead, .actions) {
-    animation: enter 0.5s both ease-out;
+    animation: enter var(--duration-very-slow) var(--ease-smooth-out) both;
   }
   .hero h1 span {
-    animation-delay: 0.08s;
+    animation-delay: var(--duration-stagger);
   }
   .hero h1 span + span {
-    animation-delay: 0.16s;
+    animation-delay: calc(var(--duration-stagger) * 2);
   }
   .hero .lead {
-    animation-delay: 0.24s;
+    animation-delay: calc(var(--duration-stagger) * 3);
   }
   .hero .actions {
-    animation-delay: 0.32s;
+    animation-delay: calc(var(--duration-stagger) * 4);
   }
   .scene .demo {
-    animation: rise 0.5s 0.4s ease-out both;
+    animation: rise var(--duration-very-slow) var(--duration-fast) var(--ease-smooth-out) both;
   }
   .scene .art {
-    animation: pop 0.45s 0.15s cubic-bezier(0.18, 0.88, 0.28, 1.35) both;
+    animation: pop var(--duration-very-slow) var(--duration-quick) var(--ease-bounce) both;
   }
   .scene .art > * {
     animation: drift 6s ease-in-out infinite alternate;
@@ -46,19 +46,19 @@
   @keyframes enter {
     from {
       opacity: 0.25;
-      translate: 0 24px;
+      translate: 0 var(--distance-medium);
     }
   }
   @keyframes rise {
     from {
       opacity: 0;
-      translate: 0 80px;
+      translate: 0 32px;
     }
   }
   @keyframes pop {
     from {
       opacity: 0;
-      scale: 0.25;
+      scale: 0.82;
     }
   }
   .marquee > div {
@@ -68,10 +68,10 @@
     animation-play-state: paused;
   }
   .answer[data-state="open"] {
-    animation: expand 0.24s ease;
+    animation: expand var(--duration-fast) var(--ease-smooth-out);
   }
   .answer[data-state="closed"] {
-    animation: expand 0.24s ease reverse;
+    animation: expand var(--duration-fast) var(--ease-smooth-out) reverse;
   }
   #how[data-step] li:not(.current) :is(h3, p, small) {
     color: var(--text-muted);

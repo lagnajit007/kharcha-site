@@ -80,7 +80,10 @@
   box-shadow: none;
   overflow: hidden;
   min-height: 420px;
-  transition: translate 0.2s, opacity 0.2s;
+  transition:
+    translate var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out),
+    background-color var(--duration-fast) var(--ease-smooth-out);
 }
 .benefit-card.flipped {
   flex-direction: column-reverse;
@@ -353,35 +356,59 @@
 .orbit-node.n5 { top: 61%; left: 0%; translate: -40% -50%; }
 .orbit-node.n6 { top: 19%; left: 4%; translate: -35% -50%; }
 
-/* Plan / Boundaries split card with overlapping center phone (AppDrop section 8) */
+/* Plan / Boundaries split card — AppDrop sculptural 2-tone card with rising 3D phone & bottom crop */
 .plan-split {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: stretch;
   max-width: 1120px;
-  margin: 0 auto;
+  min-height: 416px;
+  margin: 72px auto 0;
 }
 .plan-side {
-  padding: 48px 44px;
+  padding: 52px 56px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 20px;
+  position: relative;
+  z-index: 1;
 }
 .plan-light {
   background: var(--surface);
   border: none;
-  border-radius: 32px 0 0 32px;
+  border-radius: 36px 0 0 36px;
+  padding-right: 170px;
 }
 .plan-dark {
   background: var(--neem);
   color: var(--white);
-  border-radius: 0 32px 32px 0;
+  border-radius: 0 36px 36px 0;
+  padding-left: 176px;
+  margin-top: -36px;
+}
+.plan-bridge {
+  position: absolute;
+  left: calc(50% - 140px);
+  top: -36px;
+  width: 140px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 1;
+}
+.plan-bridge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .plan-dark h2,
 .plan-dark .eyebrow {
   color: var(--white);
+}
+.plan-dark h2 {
+  font-size: 32px;
+  line-height: 38px;
 }
 .plan-dark .eyebrow {
   color: var(--lime-soft);
@@ -392,7 +419,7 @@
   gap: 8px;
 }
 .plan-price strong {
-  font-size: 3rem;
+  font-size: 3.25rem;
   line-height: 1;
   color: var(--neem);
   letter-spacing: -0.04em;
@@ -404,7 +431,7 @@
 .plan-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
   font-size: 0.95rem;
 }
 .plan-list li {
@@ -422,18 +449,42 @@
   align-self: flex-start;
   margin-top: 8px;
 }
+/* Clips the tall phone flush along the bottom card baseline while letting the top rise cleanly above */
+.plan-phone-clip {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 360px;
+  height: 560px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 52px;
+  z-index: 4;
+  pointer-events: none;
+}
 .plan-phone {
   position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 248px;
-  margin: -34px -38px;
-  filter: drop-shadow(0 24px 36px rgba(18, 51, 42, 0.25));
+  transform-origin: center top;
+  transform: perspective(1200px) rotateY(-12deg) rotateX(2deg) scale(1.04);
+  filter: drop-shadow(-14px 20px 30px rgba(18, 51, 42, 0.28));
 }
-.plan-phone > * {
-  transform: scale(0.84);
+.plan-phone .demo,
+.plan-phone .ss-stage {
+  overflow: visible !important;
+}
+.plan-phone .ss-phone[data-frame="android"] {
+  box-shadow:
+    -3px 0 0 #3f434a,
+    -6px 0 0 #1f2126,
+    -8px 0 0 #7a7f88,
+    -9px 0 0 #111215,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 2px 3px rgba(255, 255, 255, 0.22),
+    -18px 24px 44px -10px rgba(11, 35, 29, 0.38);
 }
 
 /* Gallery */
@@ -495,7 +546,7 @@
 }
 .faq-center button svg {
   margin-left: auto;
-  transition: rotate 0.24s;
+  transition: rotate var(--duration-fast) var(--ease-smooth-out);
 }
 .faq-center button[data-state="open"] svg {
   rotate: 180deg;
@@ -835,8 +886,18 @@
   }
   .plan-split {
     grid-template-columns: 1fr 1fr;
+    margin-top: 24px;
+    min-height: 0;
   }
-  .plan-phone {
+  .plan-light {
+    padding: 40px 32px;
+  }
+  .plan-dark {
+    padding: 40px 32px;
+    margin-top: 0;
+  }
+  .plan-bridge,
+  .plan-phone-clip {
     display: none;
   }
   .stepper {
@@ -862,18 +923,26 @@
   .plan-light {
     border: none;
     border-radius: 32px 32px 0 0;
-    padding: 36px 28px;
+    padding: 36px 26px;
   }
   .plan-dark {
     border-radius: 0 0 32px 32px;
-    padding: 36px 28px;
+    padding: 36px 26px;
+    margin-top: 0;
+  }
+  .plan-phone-clip {
+    display: flex;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    height: 360px;
+    padding-top: 12px;
+    margin: -12px auto 0;
   }
   .plan-phone {
-    display: flex;
-    margin: -16px auto;
-  }
-  .plan-phone > * {
-    transform: scale(0.76);
+    transform: perspective(1000px) rotateY(-6deg) scale(0.92);
   }
   .connect-orbit {
     height: 410px;

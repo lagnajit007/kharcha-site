@@ -1,5 +1,6 @@
 import { Brand } from "./ui/navigation";
 import { Email } from "./release";
+import { CookieSettingsButton } from "./consent-banner";
 import { CONFIG as c, download } from "@/content/config";
 import { Container } from "./base";
 export default function Footer() {
@@ -34,6 +35,7 @@ export default function Footer() {
         <div className="bottom">
           <span>© 2026 Kharcha</span>
           <span>Not affiliated with any bank or UPI app.</span>
+          <CookieSettingsButton />
           <span>
             Made by{" "}
             {c.makerUrl ? <a href={c.makerUrl}>{c.makerName}</a> : c.makerName}

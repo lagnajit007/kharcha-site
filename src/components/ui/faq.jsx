@@ -3,9 +3,16 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 import { faq } from "@/content/copy";
 import { live } from "@/content/features";
+import { trackEvent } from "@/lib/analytics";
 export function FaqAccordion() {
   return (
-    <Accordion.Root type="single" collapsible>
+    <Accordion.Root
+      type="single"
+      collapsible
+      onValueChange={(val) => {
+        if (val) trackEvent("faq_open");
+      }}
+    >
       {faq.slice(0, 6).map(([q, a], i) => {
         const answer =
           i === 7 && live("alerts")

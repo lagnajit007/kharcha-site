@@ -4,7 +4,8 @@ import { Download, Copy, Check } from "lucide-react";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { Button } from "./ui";
 import { GithubMark } from "./github-mark";
-import { CONFIG as c, download, origin } from "@/content/config";
+import { CONFIG as c, download, origin, launch } from "@/content/config";
+import { trackEvent } from "@/lib/analytics";
 const Release = createContext({});
 const cacheKey = "kharcha-release";
 async function latest() {
@@ -94,29 +95,43 @@ export function DownloadButton({ hero, navigation, ...props }) {
         />
       </div>
     );
+  const source = hero ? "hero" : navigation ? "nav" : "card";
+  const label = hero ? (
+    <>
+      <GithubMark />
+      {launch.primary}
+    </>
+  ) : navigation ? (
+    launch.primary
+  ) : (
+    <>
+      <Download size={20} />
+      <span>
+        {launch.primary}
+        <Version />
+      </span>
+    </>
+  );
+  if (c.launchState === "prelaunch") {
+    return (
+      <Button
+        href="#waitlist"
+        className={hero ? "apk-badge" : undefined}
+        {...props}
+      >
+        {launch.primary}
+      </Button>
+    );
+  }
   return (
     <Button
       href={download}
       className={hero ? "apk-badge" : undefined}
+      onClick={() => trackEvent("download_click", { source })}
       {...(!c.apkUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
     >
-      {navigation ? (
-        "Get the app"
-      ) : hero ? (
-        <>
-          <GithubMark />
-          Download APK
-        </>
-      ) : (
-        <>
-          <Download size={20} />
-          <span>
-            Download APK
-            <Version />
-          </span>
-        </>
-      )}
+      {label}
     </Button>
   );
 }

@@ -105,7 +105,7 @@
 }
 .roll b {
   display: block;
-  transition: translate 0.48s ease;
+  transition: translate var(--duration-slow) var(--ease-smooth-out);
 }
 .todo {
   margin: 16px 0 20px;
@@ -149,8 +149,8 @@
   inset-inline: 12px;
   translate: 0 -140%;
   transition:
-    translate 0.5s ease,
-    opacity 0.4s;
+    translate var(--duration-slow) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out);
   opacity: 0;
   box-shadow: 0 18px 34px rgba(18, 51, 42, 0.16);
 }
@@ -180,7 +180,7 @@
   padding: 10px 14px;
   border-radius: 30px;
   background: var(--surface-muted);
-  transition: background 0.24s;
+  transition: background var(--duration-fast) var(--ease-smooth-out);
 }
 .suggest .chosen {
   background: linear-gradient(180deg, #c8fa88 0%, #b6f36a 100%);
@@ -199,7 +199,7 @@
   border: 2px solid white;
   opacity: 0;
   translate: 28px 32px;
-  transition: 0.36s;
+  transition: var(--duration-medium) var(--ease-smooth-out);
 }
 .finger.phase2,
 .finger.phase3 {
@@ -248,7 +248,7 @@
   right: 20px;
   top: 366px;
   opacity: 0;
-  transition: opacity 0.25s;
+  transition: opacity var(--duration-fast) var(--ease-smooth-out);
 }
 .undo.show {
   opacity: 1;
@@ -389,7 +389,7 @@
 }
 .limit-text span {
   grid-area: 1/1;
-  transition: opacity 0.3s;
+  transition: opacity var(--duration-fast) var(--ease-in-out);
 }
 .line b {
   min-width: 46px;
@@ -414,7 +414,7 @@
   padding: 12px 0 0 24px;
   opacity: 0;
   translate: 0 -6px;
-  transition: 0.42s;
+  transition: var(--duration-slow) var(--ease-smooth-out);
 }
 .branch:before {
   content: "";

@@ -211,8 +211,19 @@ export function PlanCard() {
             <DownloadButton />
           </div>
 
-          <div className="plan-phone" aria-hidden="true">
-            <Demo name="B" step={0} />
+          <div className="plan-bridge" aria-hidden="true">
+            <svg viewBox="0 0 120 80" preserveAspectRatio="none">
+              <path
+                d="M 120 0 C 66 0, 56 76, 0 76 L 0 80 L 120 80 Z"
+                fill="var(--neem)"
+              />
+            </svg>
+          </div>
+
+          <div className="plan-phone-clip" aria-hidden="true">
+            <div className="plan-phone">
+              <Demo name="B" step={0} />
+            </div>
           </div>
 
           <div className="plan-side plan-dark">

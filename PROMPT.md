@@ -320,3 +320,14 @@ JS disabled (links and content readable, no blank sections) · reduced motion (n
 ## OUT OF SCOPE
 
 Dark theme (tokens ready, not built) · pricing page or plans · blog · login or accounts · waitlist or email capture · testimonials, ratings or user counts · comparison pages naming competitors · analytics or cookie banners · anything claiming features whose status is not `shipped` without the "Coming soon" pill.
+
+
+---
+
+## Addendum: Launch State, Waitlist, and Analytics Consent (Implemented)
+
+- **Launch state (`CONFIG.launchState`):** `"beta"` (default), `"prelaunch"`, `"live"`. Copy lives in `LAUNCH_COPY` inside `src/content/config.js` — never hard-coded.
+- **Waitlist (`NEXT_PUBLIC_WAITLIST_ENDPOINT`):** implemented in `src/components/waitlist-form.jsx` + `src/lib/waitlist.js`. Hidden cleanly whenever the endpoint is empty. Supports honeypot, 10s rate limit, validation, loading state, `role="status"` success with focus move, and no-JS native `POST`.
+- **Analytics consent (`NEXT_PUBLIC_GA_ID`):** implemented in `src/components/consent-banner.jsx` + `src/lib/analytics.js`. Hidden cleanly whenever `NEXT_PUBLIC_GA_ID` is empty. Zero `gtag.js` / Google scripts load or ping before Accept. Equal-weight `Accept` / `Decline` buttons, `localStorage["kharcha_consent_v1"]` (12-month expiry, private-browsing safe), and footer `Cookie settings` reopen button.
+- **Privacy page (`/privacy`):** split into `#app` (*The app*) and `#website` (*This website*).
+- **Owner note:** using Google Analytics on a privacy-first app site weakens the trust message; a cookieless tool (Plausible, Umami, or Cloudflare Web Analytics) needs no banner at all.

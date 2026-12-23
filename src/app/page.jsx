@@ -3,7 +3,7 @@ import { Problem } from "@/sections/story";
 import { Benefits, Features, Highlights, PlanCard } from "@/sections/features";
 import { Connect, Gallery } from "@/sections/privacy";
 import { FAQ } from "@/sections/end";
-import { GetStarted } from "@/sections/download";
+import { GetStarted, WaitlistSection } from "@/sections/download";
 import { download } from "@/content/config";
 
 export default function Home() {
@@ -33,6 +33,7 @@ export default function Home() {
       <PlanCard />
       <FAQ />
       <GetStarted />
+      <WaitlistSection />
     </>
   );
 }

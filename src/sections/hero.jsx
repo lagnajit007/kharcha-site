@@ -1,19 +1,37 @@
 import { ShieldCheck, Smartphone } from "lucide-react";
-import { GithubMark } from "@/components/github-mark";
 import { Container, Illustration } from "@/components/base";
 import { Button } from "@/components/ui";
 import { DownloadButton } from "@/components/release";
+import { GithubMark } from "@/components/github-mark";
 import { Demo } from "@/demos";
-import { CONFIG } from "@/content/config";
+import { CONFIG, launch } from "@/content/config";
 
 export function Hero() {
+  const isBeta = CONFIG.launchState === "beta";
+  const isPrelaunch = CONFIG.launchState === "prelaunch";
+  const hasWaitlist = Boolean(CONFIG.waitlistEndpoint);
+
+  const secondaryHref = isBeta
+    ? hasWaitlist
+      ? "#waitlist"
+      : CONFIG.repoUrl
+    : isPrelaunch
+      ? "#benefits"
+      : CONFIG.repoUrl;
+
+  const secondaryLabel = isBeta
+    ? hasWaitlist
+      ? launch.secondary
+      : "View on GitHub"
+    : launch.secondary;
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <Container>
         <div className="intro">
           <div className="badge">
             <Smartphone size={15} />
-            Android 8+ · Free while in beta
+            {launch.chip}
           </div>
           <h1 id="hero-title">
             <span className="muted-line">See what your UPI payments</span>{" "}
@@ -25,8 +43,10 @@ export function Hero() {
           </p>
           <div className="actions">
             <DownloadButton hero />
-            <Button variant="secondary" href={CONFIG.repoUrl}>
-              <GithubMark /> View on GitHub
+            <Button variant="secondary" href={secondaryHref}>
+              {!hasWaitlist && isBeta && <GithubMark />}
+              {!isBeta && !isPrelaunch && <GithubMark />}
+              {secondaryLabel}
             </Button>
           </div>
           <p className="assurance">

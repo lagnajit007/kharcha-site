@@ -1,6 +1,7 @@
 export const CONFIG = {
   siteName: "Kharcha",
   siteUrl: "", // TODO_SITE_URL
+  launchState: "beta", // "beta" | "prelaunch" | "live"
   apkUrl:
     "https://github.com/lagnajit007/kharcha/releases/latest/download/Kharcha.apk",
   releasesUrl: "https://github.com/lagnajit007/kharcha/releases/latest",
@@ -13,6 +14,35 @@ export const CONFIG = {
   makerName: "Lagnajit Ghosh",
   makerUrl: "", // TODO_MAKER_URL
   license: "", // TODO_LICENSE verify public LICENSE first
+  waitlistEndpoint: process.env.NEXT_PUBLIC_WAITLIST_ENDPOINT || "",
+  waitlistProvider: "Formspree / Web3Forms", // update to chosen provider name
+  gaId: process.env.NEXT_PUBLIC_GA_ID || "",
 };
+
+export const LAUNCH_COPY = {
+  beta: {
+    chip: "Beta · 1.0 coming soon",
+    primary: "Download beta APK",
+    secondary: "Get notified for 1.0",
+    showDownload: true,
+    showWaitlist: true,
+  },
+  prelaunch: {
+    chip: "Launching soon on Android",
+    primary: "Get notified",
+    secondary: "Read how it works",
+    showDownload: false,
+    showWaitlist: true,
+  },
+  live: {
+    chip: "Free · Android",
+    primary: "Download APK",
+    secondary: "View on GitHub",
+    showDownload: true,
+    showWaitlist: false,
+  },
+};
+
+export const launch = LAUNCH_COPY[CONFIG.launchState] || LAUNCH_COPY.beta;
 export const origin = CONFIG.siteUrl.replace(/\/$/, "");
 export const download = CONFIG.apkUrl || CONFIG.releasesUrl;
