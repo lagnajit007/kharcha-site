@@ -34,6 +34,8 @@ export function Connect() {
                 <img
                   src={app.src}
                   alt={app.name}
+                  width={app.kind === "icon" ? 34 : 96}
+                  height={app.kind === "icon" ? 34 : 32}
                   loading="lazy"
                   decoding="async"
                 />

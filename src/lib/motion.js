@@ -95,12 +95,14 @@ export function setup() {
       wordReveal();
       lineDraw();
       const row = document.querySelector(".problem-row");
-      ScrollTrigger.create({
-        trigger: row,
-        start: "top 70%",
-        onToggle: (self) => row.classList.toggle("after", self.isActive),
-        end: "bottom top",
-      });
+      if (row) {
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 70%",
+          onToggle: (self) => row.classList.toggle("after", self.isActive),
+          end: "bottom top",
+        });
+      }
     }
     return destroy;
   });
