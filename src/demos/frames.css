@@ -51,6 +51,83 @@ button.demo {
 .scene .demo-A {
   filter: drop-shadow(0 12px 16px var(--border));
 }
+
+/* Upgraded AppDrop-grade flagship device mockup bezel (overrides @layer stageshow) */
+.ss-phone[data-frame="android"] {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    #5b5e66 0%,
+    #26282c 22%,
+    #1b1c20 48%,
+    #3d4047 72%,
+    #17181b 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 1px 2px rgba(255, 255, 255, 0.16),
+    0 calc(var(--ps) * 34) calc(var(--ps) * 64) calc(var(--ps) * -18) rgba(18, 51, 42, 0.26),
+    0 calc(var(--ps) * 18) calc(var(--ps) * 34) calc(var(--ps) * -16) rgba(16, 21, 17, 0.22);
+}
+
+/* Side hardware buttons: right power button & left volume rocker */
+.ss-phone[data-frame="android"]::before,
+.ss-phone[data-frame="android"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #52555c, #24262a 50%, #44474e);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.35);
+}
+.ss-phone[data-frame="android"]::before {
+  left: calc(var(--ps) * -2.2);
+  top: 20%;
+  width: calc(var(--ps) * 2.5);
+  height: 11%;
+}
+.ss-phone[data-frame="android"]::after {
+  right: calc(var(--ps) * -2.2);
+  top: 26%;
+  width: calc(var(--ps) * 2.5);
+  height: 7%;
+}
+
+/* Chamfered deep obsidian glass bezel with subtle top reflection */
+.ss-phone[data-frame="android"] .ss-phone__glass {
+  background: linear-gradient(165deg, #16171a 0%, #050506 42%, #0a0b0d 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 2px 6px rgba(255, 255, 255, 0.04);
+}
+
+/* Inner glass hairline around the lit screen */
+.ss-phone[data-frame="android"] .ss-phone__window {
+  box-shadow: 0 0 0 0.75px rgba(255, 255, 255, 0.09);
+}
+
+/* Realistic punch-hole camera with subtle optical glint */
+.ss-phone[data-frame="android"] .ss-phone__island {
+  top: 13px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 36%, rgba(88, 128, 198, 0.65) 0%, rgba(28, 42, 72, 0.45) 26%, #050506 60%),
+    #020202;
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.14);
+}
+
+/* Refined gesture pill bar */
+.ss-phone[data-frame="android"] .ss-phone__home {
+  width: 112px;
+  height: 4px;
+  border-radius: 999px;
+  opacity: 0.78;
+}
+
 @media (max-width: 640px) {
   .demo-A {
     max-width: 280px;

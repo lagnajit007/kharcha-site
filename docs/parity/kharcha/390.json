@@ -2,7 +2,7 @@
   "overflowX": false,
   "scrollWidth": 390,
   "innerWidth": 390,
-  "scrollHeight": 12125,
+  "scrollHeight": 12175,
   "nav": {
     "top": 20,
     "width": 350,
@@ -126,15 +126,15 @@
       "id": "connect",
       "y": 6700,
       "width": 390,
-      "height": 480,
+      "height": 530,
       "paddingTop": "60px",
       "paddingBottom": "60px",
       "heading": {
         "tag": "H2",
-        "fontSize": "28px",
-        "lineHeight": "34px",
+        "fontSize": "24px",
+        "lineHeight": "29px",
         "fontWeight": "600",
-        "letterSpacing": "-0.84px"
+        "letterSpacing": "-0.72px"
       },
       "body": {
         "fontSize": "15.04px",
@@ -146,7 +146,7 @@
       "index": 6,
       "tag": "SECTION",
       "id": "plan",
-      "y": 7180,
+      "y": 7230,
       "width": 390,
       "height": 1445,
       "paddingTop": "60px",
@@ -164,7 +164,7 @@
       "index": 7,
       "tag": "SECTION",
       "id": "faq",
-      "y": 8625,
+      "y": 8675,
       "width": 390,
       "height": 769,
       "paddingTop": "60px",
@@ -186,7 +186,7 @@
       "index": 8,
       "tag": "SECTION",
       "id": "download",
-      "y": 9394,
+      "y": 9444,
       "width": 390,
       "height": 1875,
       "paddingTop": "60px",
@@ -208,7 +208,7 @@
       "index": 9,
       "tag": "FOOTER",
       "id": "",
-      "y": 11329,
+      "y": 11379,
       "width": 390,
       "height": 796,
       "paddingTop": "60px",
@@ -308,8 +308,8 @@
       "complete": true,
       "naturalWidth": 64,
       "rect": [
-        37,
-        14
+        53,
+        20
       ]
     },
     {
@@ -317,8 +317,8 @@
       "complete": true,
       "naturalWidth": 230,
       "rect": [
-        46,
-        14
+        66,
+        20
       ]
     },
     {
@@ -326,8 +326,8 @@
       "complete": true,
       "naturalWidth": 150,
       "rect": [
-        26,
-        26
+        36,
+        36
       ]
     },
     {
@@ -335,8 +335,8 @@
       "complete": true,
       "naturalWidth": 32,
       "rect": [
-        18,
-        18
+        24,
+        24
       ]
     },
     {
@@ -344,8 +344,8 @@
       "complete": true,
       "naturalWidth": 493,
       "rect": [
-        40,
-        14
+        57,
+        20
       ]
     },
     {
@@ -353,8 +353,8 @@
       "complete": true,
       "naturalWidth": 177,
       "rect": [
-        56,
-        14
+        76,
+        20
       ]
     },
     {
@@ -362,8 +362,8 @@
       "complete": true,
       "naturalWidth": 96,
       "rect": [
-        18,
-        18
+        24,
+        24
       ]
     },
     {
