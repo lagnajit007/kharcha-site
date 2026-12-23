@@ -1,6 +1,6 @@
 export const CONFIG = {
   siteName: "Kharcha",
-  siteUrl: "", // TODO_SITE_URL
+  siteUrl: "https://kharcha-site-delta.vercel.app",
   launchState: "beta", // "beta" | "prelaunch" | "live"
   apkUrl:
     "https://github.com/lagnajit007/kharcha/releases/latest/download/Kharcha.apk",

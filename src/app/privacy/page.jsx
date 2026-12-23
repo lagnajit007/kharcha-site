@@ -88,15 +88,25 @@ export default function Privacy() {
           Waitlist sign-ups are for visitors aged 18 or older.
         </p>
         <p>
-          <strong>2. Analytics (Google Analytics).</strong> When enabled, Google
-          Analytics runs <em>only after you click Accept</em> in the cookie
-          banner. Nothing is loaded or sent before consent, and Google Signals
-          and advertising features are disabled. If you accept, Google Analytics
-          sets <code>_ga</code> and <code>_ga_*</code> cookies to measure page
-          views, referrers, approximate location, and device type. Google may
-          process this data outside India. You can withdraw consent and clear{" "}
-          <code>_ga*</code> cookies at any time using{" "}
-          <strong>Cookie settings</strong> below or in the footer.
+          <strong>2. Analytics.</strong>{" "}
+          {CONFIG.gaId ? (
+            <>
+              Google Analytics runs <em>only after you click Accept</em> in the
+              cookie banner. Nothing is loaded or sent before consent, and
+              Google Signals and advertising features are disabled. If you
+              accept, Google Analytics sets <code>_ga</code> and{" "}
+              <code>_ga_*</code> cookies to measure page views, referrers,
+              approximate location, and device type. Google may process this
+              data outside India. You can withdraw consent and clear{" "}
+              <code>_ga*</code> cookies at any time using{" "}
+              <strong>Cookie settings</strong> below or in the footer.
+            </>
+          ) : (
+            <>
+              Analytics are currently turned off on this website. No analytics
+              scripts run and no tracking cookies are set.
+            </>
+          )}
         </p>
         <CookieSettingsButton />
         <p>
