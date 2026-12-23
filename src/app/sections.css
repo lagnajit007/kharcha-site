@@ -180,6 +180,19 @@
   place-items: center;
   margin-bottom: 12px;
 }
+.feature-clay-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+}
+.feature-clay-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(18, 51, 42, 0.16));
+}
 .feature-pill-card h3 {
   display: flex;
   align-items: center;
@@ -219,14 +232,14 @@
   overflow: hidden;
   border: none;
 }
-.highlight-media.tone-lime {
-  background: #eaf9d7;
+.highlight-media.tone-pastel-1 {
+  background: #eaf9d7 url("/art/pastel-1.webp") center / cover no-repeat;
 }
-.highlight-media.tone-sage {
-  background: #f6f8f1;
+.highlight-media.tone-pastel-2 {
+  background: #eef4e7 url("/art/pastel-2.webp") center / cover no-repeat;
 }
-.highlight-media.tone-neem {
-  background: #12332a;
+.highlight-media.tone-pastel-3 {
+  background: #ddf4e2 url("/art/pastel-3.webp") center / cover no-repeat;
 }
 .highlight-media .art {
   width: min(100%, 240px);

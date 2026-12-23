@@ -3,6 +3,7 @@ import {
   Eyebrow,
   Illustration,
   StatusPill,
+  exists,
 } from "@/components/base";
 import { Demo } from "@/demos";
 import { DownloadButton } from "@/components/release";
@@ -67,6 +68,7 @@ const rightFeatures = [
   },
   {
     id: "encrypted",
+    iconName: "private",
     Icon: ShieldCheck,
     title: "Private by design",
     text: "Encrypted database on your phone. No account. No Kharcha server.",
@@ -78,6 +80,22 @@ const rightFeatures = [
     text: "Airplane mode? Keep tracking payments. Only update checks need internet.",
   },
 ];
+
+function FeatureIcon({ id, iconName, Icon }) {
+  const src = `/art/icon-${iconName || id}.webp`;
+  if (exists(src)) {
+    return (
+      <div className="feature-clay-icon">
+        <img src={src} alt="" width="48" height="48" loading="lazy" />
+      </div>
+    );
+  }
+  return (
+    <div className="feature-icon">
+      <Icon size={20} />
+    </div>
+  );
+}
 
 export function Features() {
   return (
@@ -95,9 +113,7 @@ export function Features() {
           <div className="feature-col left">
             {leftFeatures.map(({ id, Icon, title, text }) => (
               <article key={id} data-reveal className="feature-pill-card">
-                <div className="feature-icon">
-                  <Icon size={20} />
-                </div>
+                <FeatureIcon id={id} Icon={Icon} />
                 <h3>
                   {title} <StatusPill id={id} />
                 </h3>
@@ -111,11 +127,9 @@ export function Features() {
           </div>
 
           <div className="feature-col right">
-            {rightFeatures.map(({ id, Icon, title, text }) => (
+            {rightFeatures.map(({ id, iconName, Icon, title, text }) => (
               <article key={id} data-reveal className="feature-pill-card">
-                <div className="feature-icon">
-                  <Icon size={20} />
-                </div>
+                <FeatureIcon id={id} iconName={iconName} Icon={Icon} />
                 <h3>
                   {title} <StatusPill id={id} />
                 </h3>
@@ -147,7 +161,7 @@ export function Highlights() {
 
         <div className="highlights-grid">
           <article data-reveal className="highlight-card">
-            <div className="highlight-media tone-lime">
+            <div className="highlight-media tone-pastel-1">
               <Illustration name="feature-memory" />
             </div>
             <h3>Shop memory</h3>
@@ -158,7 +172,7 @@ export function Highlights() {
           </article>
 
           <article data-reveal className="highlight-card">
-            <div className="highlight-media tone-sage">
+            <div className="highlight-media tone-pastel-2">
               <Demo name="C2" />
             </div>
             <h3>Item budgets</h3>
@@ -168,7 +182,7 @@ export function Highlights() {
           </article>
 
           <article data-reveal className="highlight-card">
-            <div className="highlight-media tone-neem">
+            <div className="highlight-media tone-pastel-3">
               <Illustration name="feature-private" />
             </div>
             <h3>On-device vault</h3>

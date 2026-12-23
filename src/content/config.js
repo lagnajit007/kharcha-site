@@ -15,7 +15,7 @@ export const CONFIG = {
   makerUrl: "", // TODO_MAKER_URL
   license: "", // TODO_LICENSE verify public LICENSE first
   waitlistEndpoint: process.env.NEXT_PUBLIC_WAITLIST_ENDPOINT || "",
-  waitlistProvider: "Formspree / Web3Forms", // update to chosen provider name
+  waitlistProvider: "Formspree", // Formspree endpoint configured via NEXT_PUBLIC_WAITLIST_ENDPOINT
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
 };
 
