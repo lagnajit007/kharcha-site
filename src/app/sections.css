@@ -37,238 +37,361 @@
   width: 52%;
   height: 52%;
 }
-.strip {
-  background: var(--surface-muted);
+
+/* Challenge (AppDrop section 2: centered 26px H2 muted-to-ink) */
+.challenge-inner {
+  max-width: 520px;
+  margin: 0 auto;
   text-align: center;
-  padding: 40px 0;
-  color: var(--text-muted);
 }
-.strip p {
-  font-weight: 700;
+.challenge .words {
+  font-size: 1.625rem;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  font-weight: 600;
   color: var(--neem);
-}
-.marquee {
-  overflow: hidden;
-  display: flex;
-  margin: 24px auto;
-  max-width: 1680px;
-}
-.marquee > div {
-  display: flex;
-  flex: none;
-}
-.marquee .chip {
-  margin-right: 12px;
-  padding: 10px 16px 10px 10px;
-}
-.chip b,
-.circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-}
-.words {
-  max-width: 1050px;
   text-wrap: balance;
 }
-.problem-row {
+.challenge-art {
+  width: min(100%, 240px);
+  margin: 28px auto 0;
+  filter: drop-shadow(0 14px 20px rgba(18, 51, 42, 0.12));
+}
+
+/* Benefits (AppDrop section 3: 3 cards with cropped swapping phones) */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.benefit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  padding: 0;
+  border-radius: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  min-height: 420px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    translate 0.2s;
+}
+.benefit-card.active {
+  border-color: var(--neem);
+  box-shadow: 0 18px 34px rgba(18, 51, 42, 0.08);
+}
+.benefit-text {
+  padding: 36px 32px 16px;
+}
+.benefit-text h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.benefit-text p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.benefit-screen {
+  position: relative;
+  height: 240px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+.benefit-screen > * {
+  transform: scale(0.76);
+  transform-origin: center top;
+}
+.benefit-caption {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.875rem;
+}
+.benefit-caption b {
+  color: var(--neem);
+}
+
+/* Features (AppDrop section 4: 3 flanking cards left + phone center + 3 cards right) */
+.features-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+.feature-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.feature-pill-card {
+  padding: 24px;
+  border-radius: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.feature-pill-card:hover {
+  border-color: var(--hover);
+}
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: var(--lime-soft);
+  color: var(--neem);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+.feature-pill-card h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.feature-pill-card p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.feature-center-phone {
+  display: flex;
+  justify-content: center;
+  width: 248px;
+  margin: 0 auto;
+  filter: drop-shadow(0 20px 30px rgba(18, 51, 42, 0.14));
+}
+
+/* Highlights (AppDrop section 5: 3 big square-media cards) */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.highlight-media {
+  aspect-ratio: 1;
+  border-radius: 40px;
+  padding: 28px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.highlight-media.tone-lime {
+  background: var(--lime-soft);
+}
+.highlight-media.tone-sage {
+  background: var(--surface-muted);
+}
+.highlight-media.tone-neem {
+  background: var(--neem);
+}
+.highlight-media .art {
+  width: min(100%, 240px);
+  filter: drop-shadow(0 18px 24px rgba(18, 51, 42, 0.22));
+}
+.highlight-card h3 {
+  font-size: 1.25rem;
+}
+.highlight-card p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* Connect (AppDrop section 6: concentric circular dashed orbit around center heading) */
+.connect-orbit {
+  position: relative;
+  width: min(594px, 100%);
+  height: 594px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+.orbit-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1.5px dashed var(--border);
+  pointer-events: none;
+}
+.orbit-ring.outer {
+  inset: 0;
+}
+.orbit-ring.inner {
+  inset: 90px;
+}
+.connect-center {
+  position: relative;
+  z-index: 2;
+  max-width: 310px;
+  text-align: center;
+}
+.connect-center p {
+  margin-top: 12px;
+  font-size: 0.94rem;
+}
+.connect-center small {
+  margin-top: 10px;
+  color: var(--text-faint);
+}
+.orbit-node {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 24px rgba(18, 51, 42, 0.08);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--neem);
+}
+.orbit-node b {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--lime-soft);
+  color: var(--neem);
+  display: grid;
+  place-items: center;
+  font-size: 0.8125rem;
+}
+.orbit-node.n0 {
+  top: 2%;
+  left: 50%;
+  translate: -50% 0;
+}
+.orbit-node.n1 {
+  top: 22%;
+  right: -2%;
+}
+.orbit-node.n2 {
+  bottom: 22%;
+  right: -2%;
+}
+.orbit-node.n3 {
+  bottom: 2%;
+  left: 50%;
+  translate: -50% 0;
+}
+.orbit-node.n4 {
+  bottom: 22%;
+  left: -2%;
+}
+.orbit-node.n5 {
+  top: 22%;
+  left: -2%;
+}
+
+/* Plan / Boundaries split card with overlapping center phone (AppDrop section 8) */
+.plan-split {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.plan-side {
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.plan-light {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 40px 0 0 40px;
+}
+.plan-dark {
+  background: var(--neem);
+  color: var(--white);
+  border-radius: 0 40px 40px 0;
+}
+.plan-dark h2,
+.plan-dark .eyebrow {
+  color: var(--white);
+}
+.plan-dark .eyebrow {
+  color: var(--lime-soft);
+}
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.plan-price strong {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--neem);
+  letter-spacing: -0.04em;
+}
+.plan-price span {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+.plan-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.plan-light .plan-list svg {
+  color: var(--credit);
+}
+.plan-dark .plan-list svg {
+  color: var(--lime);
+}
+.plan-side .btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+.plan-phone {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 48px;
-  margin-top: 40px;
+  width: 248px;
+  margin: -34px -38px;
+  filter: drop-shadow(0 24px 36px rgba(18, 51, 42, 0.25));
 }
-.problem-row .art:has(.placeholder) {
-  display: none;
-}
-.problem-row .art {
-  margin: 0;
-}
-#how {
-  background: var(--surface-muted);
-  padding-block: 72px;
+.plan-phone > * {
+  transform: scale(0.84);
 }
 
-.story {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 48px;
-  max-width: 960px;
-  margin: auto;
-}
-.story li {
-  padding: 18px 0 18px 28px;
-  border-left: 2px solid var(--border);
-  position: relative;
-}
-.story small {
-  margin-bottom: 8px;
-  font-weight: 700;
-  color: var(--neem);
-}
-.mobile-story {
-  display: none;
-}
-.bento {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
-}
-.tile {
-  display: flex;
-  flex-direction: column;
-  grid-column: span 4;
-  overflow: hidden;
-}
-.tile:first-child {
-  grid-column: span 7;
-}
-.tile:nth-child(2) {
-  grid-column: span 5;
-}
-.tile:last-child {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: 1fr 1.4fr auto;
-  align-items: center;
-  gap: 20px;
-}
-.tile:last-child p {
-  margin: 0;
-}
-.tile .art {
-  width: 135px;
-  margin: 28px auto 0;
-}
-.tile:nth-child(2) .placeholder,
-.dark .placeholder {
-  background: var(--lime-soft);
-}
-.tile > b {
-  text-align: center;
-  margin-top: 16px;
-}
-.tile p {
-  margin-bottom: auto;
-}
-.tile .status {
-  vertical-align: middle;
-}
-.dark {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  align-items: center;
-  gap: 32px;
-  background: var(--neem);
-  color: var(--surface);
-  padding: clamp(28px, 6vw, 80px);
-  overflow: hidden;
-}
-.dark h2 {
-  color: inherit;
-}
-.dark p {
-  color: inherit;
-  opacity: 0.8;
-  margin-top: 20px;
-}
-.dark .eyebrow {
-  color: var(--lime-soft);
-}
-.dark .art {
-  width: min(100%, 260px);
-  align-self: center;
-}
-.stats,
-.pair,
-.stepper {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 20px;
-}
-.stats strong {
-  display: block;
-  font-size: 3rem;
-  line-height: 1.2;
-  color: var(--neem);
-}
-.table-wrap,
+/* Gallery */
 .gallery {
   overflow-x: auto;
   text-align: center;
-  border-radius: 24px;
-  border: 1px solid var(--border);
-}
-table {
-  width: 100%;
-  min-width: 680px;
-  background: var(--surface);
-  color: var(--neem);
-}
-th,
-td {
-  padding: 22px 16px;
-  border-bottom: 1px solid var(--border);
-}
-th:first-child {
-  position: sticky;
-  left: 0;
-  text-align: left;
-  background: var(--surface);
-}
-thead th:last-child {
-  background: var(--lime-soft);
-}
-td:last-child {
-  background: var(--canvas);
-}
-td svg {
-  margin: auto;
-}
-#compare .micro {
-  text-align: center;
-}
-#privacy {
-  background: var(--surface-muted);
-}
-
-.pair {
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 40px;
-}
-.circle {
-  width: 50px;
-  height: 50px;
-  margin-bottom: 24px;
-}
-.pair ul {
-  list-style: disc;
-  padding-left: 20px;
-  margin-top: 16px;
-  color: var(--text-muted);
-}
-.links,
-.textlink,
-.faq a,
-.copy {
-  font-weight: 700;
-  color: var(--neem);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  gap: 10px;
-}
-.links {
-  margin-top: 32px;
-  gap: 22px;
-}
-.gallery {
   display: flex;
   gap: 24px;
   scroll-snap-type: x mandatory;
-  border: none;
 }
 .gallery figure {
   flex: 0 0 min(280px, 90%);
@@ -281,56 +404,126 @@ td svg {
   border: 6px solid var(--neem);
   margin-bottom: 14px;
 }
-.stepper {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  position: relative;
+
+/* FAQ (AppDrop section 9: centered 600px rounded card rows) */
+.faq-center {
+  max-width: 600px;
+  margin: 0 auto;
 }
-.stepper li {
-  position: relative;
-}
-.stepper .card {
-  padding: 24px;
-}
-.stepper h3 {
-  font-size: 1.25rem;
-}
-.stepper .circle {
+.faq-center > [data-orientation="vertical"] {
   display: flex;
-  justify-content: center;
-  width: 76px;
-  border-radius: 32px;
-  gap: 6px;
+  flex-direction: column;
+  gap: 8px;
 }
-.stepper:before {
-  content: "";
-  position: absolute;
-  inset: 49px 5% auto;
-  height: 2px;
-  background: var(--neem);
-  transform-origin: left;
-  scale: var(--line, 1) 1;
+.faq-center [data-orientation="vertical"] > [data-orientation="vertical"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
 }
+.faq-center h3 {
+  display: flex;
+  width: 100%;
+  margin: 0;
+}
+.faq-center button {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 18px 22px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--neem);
+}
+.faq-center button span {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.faq-center button svg {
+  margin-left: auto;
+  transition: rotate 0.24s;
+}
+.faq-center button[data-state="open"] svg {
+  rotate: 180deg;
+}
+.answer {
+  overflow: hidden;
+}
+.answer p {
+  padding: 0 22px 20px 22px;
+  font-size: 0.9375rem;
+}
+.faq-help {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.9rem;
+}
+
+/* Stepper (AppDrop section 10: 4 equal cards) */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.step-card {
+  padding: 30px;
+  border-radius: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.step-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--lime-soft);
+  color: var(--neem);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.step-card h3 {
+  font-size: 1.125rem;
+}
+.step-card p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
 .download-card {
   text-align: center;
   max-width: 820px;
-  margin: 32px auto 0;
+  margin: 28px auto 0;
+}
+.download-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.download-art {
+  width: 210px;
+  filter: drop-shadow(0 16px 24px rgba(18, 51, 42, 0.16));
 }
 .download-inner {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 36px;
+  gap: 28px;
 }
 .download-inner > div {
   min-width: 0;
 }
 .download-inner .btn,
 .download-card .textlink {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .hash {
-  margin-top: 16px;
+  margin-top: 14px;
   font-size: 0.875rem;
 }
 .hash code {
@@ -338,29 +531,36 @@ td svg {
   max-width: 36ch;
   overflow-wrap: anywhere;
 }
+.links,
+.textlink,
+.faq-help a,
+.copy {
+  font-weight: 600;
+  color: var(--neem);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  gap: 8px;
+}
 .copy {
   font-size: 0.875rem;
   display: flex;
   margin: auto;
   justify-content: center;
 }
-.copy svg {
-  width: 18px;
-}
 .qr {
-  max-width: 210px;
+  max-width: 190px;
   display: none;
 }
 .desktop .qr {
   display: block;
   background: var(--lime-soft);
-  padding: 16px;
+  padding: 14px;
   border-radius: 20px;
 }
 .qr svg {
   width: 100%;
   height: auto;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .tip {
   padding: 6px 12px;
@@ -368,62 +568,31 @@ td svg {
   background: var(--neem);
   color: var(--surface);
 }
-.faq {
+
+/* Guide & Privacy subpages */
+.pair {
   display: grid;
-  grid-template-columns: 3fr 1fr;
-  gap: 48px;
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
 }
-.faq button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  text-align: left;
-  padding: 20px 2px;
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-.faq button span {
-  font-size: 0.875rem;
+.pair ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin-top: 12px;
   color: var(--text-muted);
 }
-.faq button svg {
-  margin-left: auto;
-  transition: rotate 0.24s;
-}
-.faq button[data-state="open"] svg {
-  rotate: 180deg;
-}
-.faq h3 {
-  border-bottom: 1px solid var(--border);
-}
-.faq .card h3 {
-  border: none;
-}
-.answer {
-  overflow: hidden;
-}
-.answer p {
-  padding: 20px 0 22px 34px;
-}
-.final .btn {
-  margin-top: 28px;
-}
-.final .art {
-  max-width: 240px;
-}
 .guide {
-  padding-top: 148px;
+  padding-top: 132px;
   max-width: 920px;
 }
 .guide > h1 {
   text-align: center;
-  margin-bottom: 38px;
+  margin-bottom: 32px;
 }
 .guide > h2 {
-  font-size: 1.8rem;
-  margin: 48px 0 16px;
+  font-size: 1.75rem;
+  margin: 40px 0 14px;
 }
 .guide p + p {
   margin-top: 12px;
@@ -439,80 +608,84 @@ td svg {
 .guide .stepper {
   grid-template-columns: 1fr 1fr;
 }
-.guide .stepper:before {
-  display: none;
-}
 .guide .section {
   padding-block: 36px;
 }
 .guide .container-k {
   width: 100%;
 }
-@media (max-width: 960px) {
-  .faq,
-  .story {
-    grid-template-columns: 1fr;
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .features-stage {
+    grid-template-columns: 1fr 1fr;
   }
-  .bento,
+  .feature-center-phone {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .plan-split {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plan-phone {
+    display: none;
+  }
   .stepper {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .tile:nth-child(n) {
-    grid-column: auto;
-  }
-  .tile:last-child {
-    display: flex;
-    align-items: start;
-  }
-  .mobile-story {
-    display: block;
-    margin: 24px auto;
-  }
-  .desktop-story {
-    display: none;
-  }
-  .story li {
-    padding: 22px;
-    border: none;
-    background: var(--surface);
-    border-radius: 24px;
-  }
-  .story ol {
-    display: grid;
-    gap: 16px;
-  }
-  .stepper:before {
-    display: none;
-  }
 }
+
+/* Mobile 390px parity */
 @media (max-width: 640px) {
-  .strip {
-    padding-inline: 12px;
-  }
-  .bento,
+  .benefits-grid,
+  .highlights-grid,
+  .features-stage,
+  .plan-split,
+  .stepper,
   .pair,
-  .stats,
-  .dark,
-  .guide .stepper,
-  .stepper {
+  .guide .stepper {
     grid-template-columns: 1fr;
   }
-  .stats {
-    gap: 10px;
+  .plan-light {
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 36px 36px 0 0;
+    padding: 36px 28px;
   }
-  .stats strong {
-    display: inline;
-    font-size: 1.65rem;
+  .plan-dark {
+    border-radius: 0 0 36px 36px;
+    padding: 36px 28px;
   }
-  .dark .art {
-    max-width: 160px;
+  .plan-phone {
+    display: flex;
+    margin: -16px auto;
   }
-  .problem-row {
-    flex-direction: column;
-    gap: 20px;
+  .plan-phone > * {
+    transform: scale(0.76);
   }
-  .problem-row .art {
-    width: 120px;
+  .connect-orbit {
+    height: 440px;
+  }
+  .orbit-ring.inner {
+    inset: 58px;
+  }
+  .orbit-node {
+    padding: 6px 10px 6px 6px;
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+  .orbit-node b {
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+  }
+  .orbit-node.n1,
+  .orbit-node.n2 {
+    right: -4px;
+  }
+  .orbit-node.n4,
+  .orbit-node.n5 {
+    left: -4px;
   }
   .download-inner {
     flex-direction: column;
@@ -520,17 +693,7 @@ td svg {
   .desktop .qr {
     display: none;
   }
-  .table-wrap th:first-child {
-    width: 142px;
-  }
-  .links {
-    gap: 6px;
-    flex-direction: column;
-  }
-  .faq {
-    gap: 24px;
-  }
   .guide {
-    padding-top: 112px;
+    padding-top: 108px;
   }
 }

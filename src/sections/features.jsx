@@ -1,161 +1,243 @@
 import {
-  Section,
-  StatusPill,
-  Illustration,
   Container,
-  Reveal,
   Eyebrow,
+  Illustration,
+  StatusPill,
 } from "@/components/base";
 import { Demo } from "@/demos";
-import { Check, WifiOff } from "lucide-react";
-function BentoTile({ id, title, text, children }) {
+import { DownloadButton } from "@/components/release";
+import { BenefitsGrid } from "./benefits";
+import {
+  Tag,
+  Stamp,
+  Target,
+  Users,
+  ShieldCheck,
+  WifiOff,
+  Check,
+  LockKeyhole,
+  Ban,
+  Database,
+  Smartphone,
+} from "lucide-react";
+
+export function Benefits() {
   return (
-    <article data-reveal className="card big tile">
-      <h3>
-        {title} <StatusPill id={id} />
-      </h3>
-      <p>{text}</p>
-      {children}
-    </article>
+    <section id="benefits" className="section" aria-labelledby="benefits-title">
+      <Container>
+        <div data-reveal className="heading">
+          <Eyebrow>Key benefits</Eyebrow>
+          <h2 id="benefits-title">
+            <span className="muted-line">Smarter</span> everyday tracking
+          </h2>
+        </div>
+        <BenefitsGrid />
+      </Container>
+    </section>
   );
 }
+
+const leftFeatures = [
+  {
+    id: "items",
+    Icon: Tag,
+    title: "Items for every payment",
+    text: "Tap a suggestion or split one payment into several items, even without a bill.",
+  },
+  {
+    id: "memory",
+    Icon: Stamp,
+    title: "Shop memory",
+    text: "Remembers what you usually buy at each shop and suggests it next time.",
+  },
+  {
+    id: "goals",
+    Icon: Target,
+    title: "Habits and goals",
+    text: "Set a monthly limit for an item. Get a gentle nudge when you reach 80%.",
+  },
+];
+
+const rightFeatures = [
+  {
+    id: "owed",
+    Icon: Users,
+    title: "Paid for someone",
+    text: "A friend’s share goes to Owed to me. Only your share counts as spending.",
+  },
+  {
+    id: "encrypted",
+    Icon: ShieldCheck,
+    title: "Private by design",
+    text: "Encrypted database on your phone. No account. No Kharcha server.",
+  },
+  {
+    id: "offline",
+    Icon: WifiOff,
+    title: "Works offline",
+    text: "Airplane mode? Keep tracking payments. Only update checks need internet.",
+  },
+];
+
 export function Features() {
   return (
-    <Section
-      id="features"
-      eyebrow="Features"
-      title="Track the little things you buy every day"
-      lead="See what you spend on chai, milk or metro rides across shops."
-    >
-      <div className="bento">
-        <BentoTile
-          id="items"
-          title="Items for every payment"
-          text="Tap a suggestion or split a single payment into several items, even when there’s no bill."
-        >
-          <Demo name="C1" />
-        </BentoTile>
-        <BentoTile
-          id="memory"
-          title="Shop memory"
-          text="Kharcha remembers what you usually buy at each shop and suggests it next time."
-        >
-          <Illustration name="feature-memory" />
-          <b>Seen 9 times → Chai</b>
-        </BentoTile>
-        <BentoTile
-          id="goals"
-          title="Habits and goals"
-          text="Set a monthly limit for an item. Get a nudge when you reach 80%."
-        >
-          <Demo name="C2" />
-        </BentoTile>
-        <BentoTile
-          id="owed"
-          title="Paid for someone"
-          text="A friend’s share of dinner goes to Owed to me. Only your share counts towards your spending."
-        >
-          <Demo name="C3" />
-        </BentoTile>
-        <BentoTile
-          id="encrypted"
-          title="Private by design"
-          text="Your data lives in an encrypted database on your phone. No account. No Kharcha server."
-        >
-          <Illustration name="feature-private" />
-        </BentoTile>
-        <BentoTile
-          id="offline"
-          title="Works without internet"
-          text="Airplane mode? Keep tracking payments offline. Checking for updates needs a connection."
-        >
-          <WifiOff size={46} />
-        </BentoTile>
-      </div>
-    </Section>
-  );
-}
-export function Boundaries() {
-  return (
-    <Container>
-      <Reveal className="dark">
-        <div>
-          <Eyebrow>Clear boundaries</Eyebrow>
-          <h2>Kharcha never touches your money</h2>
-          <p>
-            It does not move money, ask for your bank login, your UPI PIN or
-            your card details. It only reads messages already on your phone, and
-            only if you allow it.
-          </p>
+    <section id="features" className="section" aria-labelledby="features-title">
+      <Container>
+        <div data-reveal className="heading">
+          <Eyebrow>Features</Eyebrow>
+          <h2 id="features-title">
+            <span className="muted-line">Built for daily UPI.</span>{" "}
+            <span>Tracked on your phone.</span>
+          </h2>
         </div>
-        <Illustration name="feature-private" />
-      </Reveal>
-      <div className="stats">
-        {["accounts to create", "ads", "tabs in the app"].map((s, i) => (
-          <div className="card" key={s}>
-            <strong>{i === 2 ? 3 : 0}</strong> {s}
+
+        <div className="features-stage">
+          <div className="feature-col">
+            {leftFeatures.map(({ id, Icon, title, text }) => (
+              <article key={id} data-reveal className="feature-pill-card">
+                <div className="feature-icon">
+                  <Icon size={20} />
+                </div>
+                <h3>
+                  {title} <StatusPill id={id} />
+                </h3>
+                <p>{text}</p>
+              </article>
+            ))}
           </div>
-        ))}
-      </div>
-    </Container>
+
+          <div className="feature-center-phone">
+            <Demo name="B" step={1} />
+          </div>
+
+          <div className="feature-col">
+            {rightFeatures.map(({ id, Icon, title, text }) => (
+              <article key={id} data-reveal className="feature-pill-card">
+                <div className="feature-icon">
+                  <Icon size={20} />
+                </div>
+                <h3>
+                  {title} <StatusPill id={id} />
+                </h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
   );
 }
-const rows = [
-  ["Shows payee and amount", 1, 1],
-  ["Groups by category", 0, 1],
-  ["Knows what you bought (items)", 0, 0],
-  ["Habits by item", 0, 0],
-  ["Works offline, no account", 0, "Varies"],
-  ["Learns your usual items per shop", 0, 0],
-];
-export function CompareTable() {
+
+export function Highlights() {
   return (
-    <Section
-      id="compare"
-      eyebrow="Why Kharcha"
-      title="What you can see after a payment"
+    <section
+      id="highlights"
+      className="section"
+      aria-labelledby="highlights-title"
     >
-      <div
-        className="table-wrap"
-        tabIndex={0}
-        role="region"
-        aria-label="Feature comparison"
-      >
-        <table>
-          <thead>
-            <tr>
-              {["Feature", "Bank app", "Most expense trackers", "Kharcha"].map(
-                (label) => (
-                  <th scope="col" key={label}>
-                    {label}
-                  </th>
-                ),
-              )}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(([label, ...cells]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                {[...cells, 1].map((v, i) => (
-                  <td key={i}>
-                    {v === "Varies" ? (
-                      v
-                    ) : v ? (
-                      <Check role="img" aria-label="Yes" />
-                    ) : (
-                      <span role="img" aria-label="No">
-                        –
-                      </span>
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="micro">General comparison. Individual apps differ.</p>
-    </Section>
+      <Container>
+        <div data-reveal className="heading">
+          <Eyebrow>How it thinks</Eyebrow>
+          <h2 id="highlights-title">
+            <span className="muted-line">Three quiet details</span>{" "}
+            <span>that save real time.</span>
+          </h2>
+        </div>
+
+        <div className="highlights-grid">
+          <article data-reveal className="highlight-card">
+            <div className="highlight-media tone-lime">
+              <Illustration name="feature-memory" />
+            </div>
+            <h3>Shop memory</h3>
+            <p>
+              Seen 9 times at Sharma Tea Stall. Suggests Chai before you even
+              type.
+            </p>
+          </article>
+
+          <article data-reveal className="highlight-card">
+            <div className="highlight-media tone-sage">
+              <Demo name="C2" />
+            </div>
+            <h3>Item budgets</h3>
+            <p>
+              Track coffee, metro or snacks separately and notice habits early.
+            </p>
+          </article>
+
+          <article data-reveal className="highlight-card">
+            <div className="highlight-media tone-neem">
+              <Illustration name="feature-private" />
+            </div>
+            <h3>On-device vault</h3>
+            <p>
+              Encrypted locally with zero cloud sync required. You own every
+              row.
+            </p>
+          </article>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function PlanCard() {
+  return (
+    <section id="plan" className="section" aria-labelledby="plan-title">
+      <Container>
+        <div className="plan-split">
+          <div className="plan-side plan-light">
+            <Eyebrow>Free while in beta</Eyebrow>
+            <div className="plan-price">
+              <strong>₹0</strong>
+              <span>/ forever in beta</span>
+            </div>
+            <ul className="plan-list">
+              <li>
+                <Check size={18} /> Unlimited items & splits
+              </li>
+              <li>
+                <Check size={18} /> Shop memory suggestions
+              </li>
+              <li>
+                <Check size={18} /> Works completely offline
+              </li>
+              <li>
+                <Check size={18} /> 0 ads, 0 accounts to create
+              </li>
+            </ul>
+            <DownloadButton />
+          </div>
+
+          <div className="plan-phone" aria-hidden="true">
+            <Demo name="B" step={0} />
+          </div>
+
+          <div className="plan-side plan-dark">
+            <Eyebrow>Clear boundaries</Eyebrow>
+            <h2 id="plan-title">Never touches your money</h2>
+            <ul className="plan-list">
+              <li>
+                <LockKeyhole size={18} /> No bank login or UPI PIN
+              </li>
+              <li>
+                <Ban size={18} /> Cannot move or hold money
+              </li>
+              <li>
+                <Database size={18} /> No Kharcha cloud server
+              </li>
+              <li>
+                <Smartphone size={18} /> Android SMS only with permission
+              </li>
+            </ul>
+            <a href="/privacy/" className="btn on-dark">
+              Read privacy details
+            </a>
+          </div>
+        </div>
+      </Container>
+    </section>
   );
 }

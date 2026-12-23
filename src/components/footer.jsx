@@ -13,10 +13,10 @@ export default function Footer() {
           </div>
           <div>
             <b>Product</b>
-            <a href="/#how">How it works</a>
+            <a href="/#benefits">Benefits</a>
             <a href="/#features">Features</a>
-            <a href="/#privacy">Privacy</a>
-            <a href="/#faq">FAQ</a>
+            <a href="/#plan">Privacy</a>
+            <a href="/#faq">FAQs</a>
           </div>
           <div>
             <b>Get the app</b>

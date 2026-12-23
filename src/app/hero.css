@@ -1,252 +1,216 @@
+/* AppDrop Hero parity: centered text, 5 floating clay objects, 2 overlapping phones bleeding off bottom */
 .hero {
   overflow: clip;
-  padding: 152px 0 80px;
+  padding: 132px 0 0;
+  text-align: center;
 }
 .hero > .container-k {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 52px;
+}
+.intro {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .intro .badge {
-  padding: 0;
-  gap: 8px;
-  background: transparent;
-  border: none;
+  background: var(--surface);
   color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
 }
 .hero h1 {
-  font-size: clamp(3rem, 5.6vw, 4.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  margin: 24px 0;
-}
-.hero h1 span {
-  display: block;
+  margin: 22px 0 16px;
+  font-size: clamp(2.35rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  max-width: 18ch;
 }
 .hero .lead {
-  max-width: 480px;
+  max-width: 46ch;
   text-wrap: pretty;
 }
 .intro .actions {
-  justify-content: flex-start;
-  margin-top: 32px;
+  justify-content: center;
+  margin-top: 28px;
+  gap: 12px;
 }
 .intro .btn.apk-badge {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background: var(--neem);
+  color: var(--white);
+  border: 1px solid var(--neem);
   border-radius: var(--radius-input);
-  box-shadow: 0 2px 4px var(--border);
-  padding: 12px 20px;
-  gap: 12px;
-  font-size: 1.125rem;
+  padding: 10px 20px;
+  gap: 10px;
+  font-size: 0.95rem;
   font-weight: 600;
+  min-height: 48px;
 }
 .intro .apk-badge svg {
   flex: none;
 }
 @media (hover: hover) {
   .intro .btn.apk-badge:hover {
-    border-color: var(--hover);
-    background: var(--surface-muted);
+    background: var(--neem-strong);
   }
 }
 .assurance {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.875rem;
-  margin-top: 20px;
+  gap: 6px;
+  font-size: 0.8125rem;
+  margin-top: 16px;
+  color: var(--text-muted);
 }
+
+/* Stage with 5 floating clay illustrations + two overlapping tilted phones bleeding off bottom */
 .scene {
   position: relative;
   isolation: isolate;
-  display: grid;
-  align-items: end;
-  justify-items: center;
-  overflow: clip;
-  padding-top: 40px;
-  background: var(--neem);
-  border-radius: var(--radius-card-lg);
+  width: 100%;
+  max-width: 1040px;
+  height: 520px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 24px;
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
 }
+.hero-phones {
+  position: relative;
+  width: 560px;
+  max-width: 100%;
+  height: 540px;
+}
+.phone-back {
+  position: absolute;
+  left: 36px;
+  top: 28px;
+  width: 248px;
+  transform: rotate(-10deg) scale(1.12);
+  transform-origin: center top;
+  z-index: 1;
+  filter: drop-shadow(0 22px 34px rgba(18, 51, 42, 0.18));
+}
+.phone-front {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  width: 360px;
+  transform: rotate(6deg) scale(0.95);
+  transform-origin: center top;
+  z-index: 2;
+  filter: drop-shadow(0 28px 40px rgba(18, 51, 42, 0.24));
+}
+
 .scene .art {
   position: absolute;
-  width: 18%;
-  z-index: 1;
+  width: clamp(92px, 12vw, 134px);
+  z-index: 3;
+  filter: drop-shadow(0 14px 20px rgba(18, 51, 42, 0.14));
 }
 .scene .art:has(.placeholder) {
   display: none;
 }
-.hero-chai {
-  right: 2%;
-  bottom: 24%;
+.hero-tag {
+  top: 2%;
+  left: 6%;
 }
 .hero-coin {
   top: 4%;
-  left: 4%;
+  right: 7%;
+}
+.hero-chai {
+  top: 36%;
+  left: 1%;
 }
 .hero-receipt {
-  top: 30%;
-  right: 0;
+  top: 36%;
+  right: 1%;
 }
 .hero-shield {
-  bottom: 32%;
-  left: 0;
+  bottom: 18%;
+  left: 9%;
 }
-.hero-tag {
-  top: 0;
-  right: 8%;
-}
-.receipt {
-  position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  background: var(--lime-soft);
-  padding: 24px 32px;
-  color: var(--neem);
-  border-top: 2px dashed var(--hover);
-}
-.receipt-shop,
-.receipt-item {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.receipt-item {
-  gap: 24px;
-  justify-content: space-between;
-  font-size: 1.5rem;
-  line-height: 1.25;
-}
-.receipt-item b {
-  font-weight: 700;
-}
-@media (max-width: 1100px) {
-  .hero > .container-k {
-    gap: 24px;
-  }
-  .intro .btn {
-    padding-inline: 16px;
-  }
-  .scene .demo-A {
-    max-width: 320px;
-  }
-  .receipt {
-    padding: 20px;
-  }
-}
+
 @media (max-width: 960px) {
-  .hero {
-    padding-block: 128px 64px;
-  }
-  .hero > .container-k {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    justify-items: center;
-  }
-  .intro {
-    text-align: center;
-  }
-  .intro .actions,
-  .assurance {
-    justify-content: center;
-  }
-  .hero h1 {
-    max-width: 720px;
-    font-size: clamp(2.75rem, 7vw, 4rem);
-    margin: 16px auto;
-  }
-  .hero h1 span {
-    display: inline;
-  }
-  .hero .lead {
-    margin: auto;
-    max-width: 540px;
-  }
   .scene {
-    width: 100%;
-    max-width: 680px;
-    padding-top: 40px;
+    height: 490px;
   }
-  .scene .demo-A {
-    max-width: 360px;
+  .phone-back {
+    left: 2%;
+    transform: rotate(-9deg) scale(0.8);
+  }
+  .phone-front {
+    left: 12%;
+    transform: rotate(5deg) scale(0.88);
+  }
+  .scene .art {
+    width: 92px;
   }
 }
+
 @media (max-width: 640px) {
   .hero {
-    padding-block: 112px 40px;
+    padding: 112px 0 0;
   }
   .hero > .container-k {
-    gap: 32px;
+    gap: 36px;
   }
   .hero h1 {
-    font-size: clamp(2.5rem, 10vw, 3.25rem);
-    line-height: 1.06;
-  }
-  .hero h1 span {
-    display: block;
-  }
-  .hero .lead {
-    font-size: 1rem;
-    line-height: 1.5;
+    max-width: 14ch;
   }
   .intro .actions {
-    gap: 8px;
-    margin-top: 24px;
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
   }
-  .intro .btn {
-    padding-inline: 8px;
-    font-size: 0.875rem;
-    gap: 4px;
-  }
-  .intro .btn svg {
-    width: 16px;
-  }
-  .intro .btn.apk-badge {
-    font-size: 0.875rem;
-    padding-inline: 8px;
-    gap: 8px;
-  }
-  .intro .btn.apk-badge svg {
-    display: block;
-    width: 24px;
-    height: 24px;
-  }
-  .assurance {
-    font-size: 0.8125rem;
-    margin-top: 16px;
+  .intro .actions .btn {
+    width: 100%;
   }
   .scene {
-    padding: 24px 0 0;
-    border-radius: 24px;
+    height: 420px;
+    padding-top: 8px;
   }
-  .scene .demo-A {
-    max-width: 280px;
+  .hero-phones {
+    width: 350px;
+    height: 480px;
   }
-  .receipt {
-    padding: 16px;
-    gap: 8px;
+  .phone-back {
+    left: -10px;
+    top: 26px;
+    transform: rotate(-10deg) scale(0.76);
   }
-  .receipt-shop {
-    font-size: 0.75rem;
+  .phone-front {
+    right: -12px;
+    top: 0;
+    transform: rotate(6deg) scale(0.68);
   }
-  .receipt-item {
-    font-size: 1.125rem;
-    gap: 12px;
+  .scene .art {
+    width: 66px;
   }
-}
-@media (max-width: 355px) {
-  .hero h1 {
-    font-size: 2.125rem;
+  .hero-tag {
+    top: 0;
+    left: 2%;
   }
-  .intro .btn svg {
+  .hero-coin {
+    top: 2%;
+    right: 2%;
+  }
+  .hero-chai {
+    top: 38%;
+    left: -2%;
+  }
+  .hero-receipt {
+    top: 38%;
+    right: -2%;
+  }
+  .hero-shield {
     display: none;
   }
 }

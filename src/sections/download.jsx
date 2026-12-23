@@ -2,8 +2,9 @@ import QRCode from "qrcode";
 import { Download, Settings, Smartphone, MessageSquare } from "lucide-react";
 import { steps } from "@/content/copy";
 import { origin } from "@/content/config";
-import { Section, Card } from "@/components/base";
+import { Container, Eyebrow, Card, Illustration } from "@/components/base";
 import { Details } from "@/components/release";
+
 async function QrCard() {
   if (!origin) return null;
   const svg = await QRCode.toString(origin + "/install", {
@@ -17,16 +18,16 @@ async function QrCard() {
     </figure>
   );
 }
+
 export function Stepper({ guide }) {
   return (
     <ol className="stepper">
       {steps.map(([label, text], i) => {
         const Icon = [Download, Settings, Smartphone, MessageSquare][i];
         return (
-          <li className="card" key={label}>
-            <div className="circle">
-              {i + 1}
-              <Icon size={20} />
+          <li className="card step-card" key={label}>
+            <div className="step-icon">
+              <Icon size={22} />
             </div>
             <h3>{label}</h3>
             <p>{text}</p>
@@ -48,24 +49,37 @@ export function Stepper({ guide }) {
     </ol>
   );
 }
+
 export function GetStarted({ guide = false }) {
   return (
-    <Section
-      id="download"
-      title="Install Kharcha in four steps"
-      eyebrow="Get started"
-    >
-      <Stepper guide={guide} />
-      <Card large className="download-card">
-        <Details>
-          <QrCard />
-        </Details>
-        {!guide && (
-          <a href="/install/" className="textlink">
-            Full install guide
-          </a>
-        )}
-      </Card>
-    </Section>
+    <section id="download" className="section" aria-labelledby="download-title">
+      <Container>
+        <div data-reveal className="heading">
+          <Eyebrow>4 easy steps to get started</Eyebrow>
+          <h2 id="download-title">
+            <span className="muted-line">Remember your next ₹20.</span>{" "}
+            <span>Install Kharcha today.</span>
+          </h2>
+        </div>
+        <Stepper guide={guide} />
+        <Card large className="download-card">
+          <div className="download-cta-row">
+            <Details>
+              <QrCard />
+            </Details>
+            {!guide && (
+              <div className="download-art">
+                <Illustration name="final-cta" />
+              </div>
+            )}
+          </div>
+          {!guide && (
+            <a href="/install/" className="textlink">
+              Full install guide
+            </a>
+          )}
+        </Card>
+      </Container>
+    </section>
   );
 }

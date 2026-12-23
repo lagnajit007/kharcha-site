@@ -1,12 +1,9 @@
-import {
-  LockKeyhole,
-  MessageSquareText,
-  FolderLock,
-  UserRoundCheck,
-} from "lucide-react";
-import { Section, Card, StatusPill, exists } from "@/components/base";
-import { privacy } from "@/content/copy";
+import { Container, Eyebrow, StatusPill, exists } from "@/components/base";
+import { GalleryTrack } from "@/components/gallery";
 import { CONFIG as c } from "@/content/config";
+
+const apps = ["GPay", "PhonePe", "Paytm", "Navi", "BHIM", "Amazon Pay"];
+
 export function Source() {
   return c.license ? (
     <a href={c.repoUrl + "/blob/main/LICENSE"}>Open source ({c.license})</a>
@@ -14,6 +11,81 @@ export function Source() {
     <a href={c.repoUrl}>Source on GitHub</a>
   );
 }
+
+export function Connect() {
+  return (
+    <section id="connect" className="section" aria-labelledby="connect-title">
+      <Container>
+        <div className="connect-orbit">
+          <div className="orbit-ring outer" aria-hidden="true" />
+          <div className="orbit-ring inner" aria-hidden="true" />
+
+          {apps.map((name, i) => (
+            <div className={"orbit-node n" + i} key={name}>
+              <b>{name[0]}</b>
+              <span>{name}</span>
+            </div>
+          ))}
+
+          <div className="connect-center">
+            <Eyebrow>Connect</Eyebrow>
+            <h2 id="connect-title">
+              <span className="muted-line">Fits into the apps</span>{" "}
+              <span>you already use.</span>
+            </h2>
+            <p>
+              Reads bank SMS today. Optional UPI app alerts{" "}
+              <StatusPill id="alerts" />
+            </p>
+            <small>
+              Names belong to their owners. Kharcha is not affiliated with them.
+            </small>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function Gallery() {
+  const shots = [
+    "Home",
+    "Tag sheet",
+    "Payments",
+    "Items",
+    "Owed to me",
+    "Backup",
+  ]
+    .map((label) => [
+      label,
+      "/screens/" + label.toLowerCase().replaceAll(" ", "-") + ".png",
+    ])
+    .filter(([, src]) => exists(src));
+  return shots.length ? (
+    <section id="screens" className="section" aria-labelledby="screens-title">
+      <Container>
+        <div data-reveal className="heading">
+          <Eyebrow>Real screens</Eyebrow>
+          <h2 id="screens-title">Inside Kharcha</h2>
+        </div>
+        <GalleryTrack>
+          {shots.map(([label, src]) => (
+            <figure key={src}>
+              <img
+                draggable={false}
+                src={src}
+                alt={"Kharcha " + label}
+                loading="lazy"
+              />
+              <figcaption>{label}</figcaption>
+            </figure>
+          ))}
+        </GalleryTrack>
+      </Container>
+    </section>
+  ) : null;
+}
+
 export function Reads() {
   return (
     <div className="pair">
@@ -36,72 +108,4 @@ export function Reads() {
       </div>
     </div>
   );
-}
-export function Privacy() {
-  return (
-    <Section
-      id="privacy"
-      eyebrow="Privacy"
-      title="Your payment history stays on your phone"
-      lead="Kharcha reads bank alerts on your device, only with your permission."
-    >
-      <div className="pair">
-        {privacy.map(([name, text], i) => {
-          const Icon = [
-            LockKeyhole,
-            MessageSquareText,
-            FolderLock,
-            UserRoundCheck,
-          ][i];
-          return (
-            <Card key={name}>
-              <div className="circle">
-                <Icon />
-              </div>
-              <h3>{name}</h3>
-              <p>{text}</p>
-            </Card>
-          );
-        })}
-      </div>
-      <Reads />
-      <div className="links">
-        <a href="/privacy/">Read the privacy page →</a>
-        <Source />
-      </div>
-    </Section>
-  );
-}
-import { GalleryTrack } from "@/components/gallery";
-export function Gallery() {
-  const shots = [
-    "Home",
-    "Tag sheet",
-    "Payments",
-    "Items",
-    "Owed to me",
-    "Backup",
-  ]
-    .map((label) => [
-      label,
-      "/screens/" + label.toLowerCase().replaceAll(" ", "-") + ".png",
-    ])
-    .filter(([, src]) => exists(src));
-  return shots.length ? (
-    <Section id="screens" eyebrow="Real screens" title="Inside Kharcha">
-      <GalleryTrack>
-        {shots.map(([label, src]) => (
-          <figure key={src}>
-            <img
-              draggable={false}
-              src={src}
-              alt={"Kharcha " + label}
-              loading="lazy"
-            />
-            <figcaption>{label}</figcaption>
-          </figure>
-        ))}
-      </GalleryTrack>
-    </Section>
-  ) : null;
 }

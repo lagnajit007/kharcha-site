@@ -1,10 +1,11 @@
-import { Hero, MarqueeChips } from "@/sections/hero";
-import { Problem, How } from "@/sections/story";
-import { Features, Boundaries, CompareTable } from "@/sections/features";
-import { Privacy, Gallery } from "@/sections/privacy";
+import { Hero } from "@/sections/hero";
+import { Problem } from "@/sections/story";
+import { Benefits, Features, Highlights, PlanCard } from "@/sections/features";
+import { Connect, Gallery } from "@/sections/privacy";
+import { FAQ } from "@/sections/end";
 import { GetStarted } from "@/sections/download";
-import { FAQ, FinalCTA } from "@/sections/end";
 import { download } from "@/content/config";
+
 export default function Home() {
   return (
     <>
@@ -23,17 +24,15 @@ export default function Home() {
         }}
       />
       <Hero />
-      <MarqueeChips />
       <Problem />
-      <How />
+      <Benefits />
       <Features />
-      <Boundaries />
-      <CompareTable />
-      <Privacy />
+      <Highlights />
+      <Connect />
       <Gallery />
-      <GetStarted />
+      <PlanCard />
       <FAQ />
-      <FinalCTA />
+      <GetStarted />
     </>
   );
 }

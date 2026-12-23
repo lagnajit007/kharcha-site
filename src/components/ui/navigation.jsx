@@ -3,25 +3,29 @@ import { useState, useEffect } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { DownloadButton } from "../release";
+
 export const links = [
-  ["how", "How it works"],
+  ["benefits", "Benefits"],
   ["features", "Features"],
-  ["privacy", "Privacy"],
-  ["faq", "FAQ"],
+  ["connect", "Apps"],
+  ["plan", "Privacy"],
+  ["faq", "FAQs"],
 ];
+
 export function Brand() {
   return (
     <a className="brand" href="/">
-      <img src="/mark.svg" width="34" height="34" alt="" />
+      <img src="/mark.svg" width="32" height="32" alt="" />
       Kharcha
     </a>
   );
 }
+
 export function MobileMenuSheet() {
   return (
     <Dialog.Root>
       <Dialog.Trigger className="menu" aria-label="Open menu">
-        <Menu />
+        <Menu size={20} />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="overlay" />
@@ -45,9 +49,11 @@ export function MobileMenuSheet() {
     </Dialog.Root>
   );
 }
+
 export function NavPill() {
   const [active, set] = useState(""),
     [small, tighten] = useState(false);
+
   useEffect(() => {
     function update() {
       tighten(scrollY > 80);
@@ -64,6 +70,7 @@ export function NavPill() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+
   return (
     <header className={small ? "tight" : ""}>
       <nav className="navpill" aria-label="Main">
@@ -79,11 +86,7 @@ export function NavPill() {
             </a>
           ))}
         </div>
-        <DownloadButton
-          navigation
-          size="sm"
-          variant={small ? "primary" : "secondary"}
-        />
+        <DownloadButton navigation size="sm" variant="primary" />
         <MobileMenuSheet />
       </nav>
     </header>

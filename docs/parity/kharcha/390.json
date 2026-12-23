@@ -1,0 +1,327 @@
+{
+  "overflowX": false,
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "scrollHeight": 12534,
+  "nav": {
+    "top": 20,
+    "width": 350,
+    "height": 58,
+    "borderRadius": "20px"
+  },
+  "hasLenisClass": true,
+  "hasStageshow": false,
+  "brokenImages": 0,
+  "placeholderCount": 0,
+  "sections": [
+    {
+      "index": 0,
+      "tag": "SECTION",
+      "id": "hero",
+      "y": 0,
+      "width": 390,
+      "height": 1016,
+      "paddingTop": "112px",
+      "paddingBottom": "0px",
+      "heading": {
+        "tag": "H1",
+        "fontSize": "37.6px",
+        "lineHeight": "45.12px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.504px"
+      },
+      "body": {
+        "fontSize": "15px",
+        "lineHeight": "24px",
+        "fontWeight": "500"
+      }
+    },
+    {
+      "index": 1,
+      "tag": "SECTION",
+      "id": "section",
+      "y": 1016,
+      "width": 390,
+      "height": 501,
+      "paddingTop": "60px",
+      "paddingBottom": "60px",
+      "heading": {
+        "tag": "H2",
+        "fontSize": "26px",
+        "lineHeight": "36.4px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.04px"
+      },
+      "body": null
+    },
+    {
+      "index": 2,
+      "tag": "SECTION",
+      "id": "benefits",
+      "y": 1518,
+      "width": 390,
+      "height": 1598,
+      "paddingTop": "60px",
+      "paddingBottom": "60px",
+      "heading": {
+        "tag": "H2",
+        "fontSize": "30px",
+        "lineHeight": "39px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.2px"
+      },
+      "body": {
+        "fontSize": "15.04px",
+        "lineHeight": "23.312px",
+        "fontWeight": "500"
+      }
+    },
+    {
+      "index": 3,
+      "tag": "SECTION",
+      "id": "features",
+      "y": 3115,
+      "width": 390,
+      "height": 2000,
+      "paddingTop": "60px",
+      "paddingBottom": "60px",
+      "heading": {
+        "tag": "H2",
+        "fontSize": "30px",
+        "lineHeight": "39px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.2px"
+      },
+      "body": {
+        "fontSize": "15.04px",
+        "lineHeight": "22.56px",
+        "fontWeight": "500"
+      }
+    },
+    {
+      "index": 4,
+      "tag": "SECTION",
+      "id": "highlights",
+      "y": 5115,
+      "width": 390,
+      "height": 1702,
+      "paddingTop": "60px",
+      "paddingBottom": "60px",
+      "heading": {
+        "tag": "H2",
+        "fontSize": "30px",
+        "lineHeight": "39px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.2px"
+      },
+      "body": {
+        "fontSize": "15.2px",
+        "lineHeight": "23.56px",
+        "fontWeight": "500"
+      }
+    },
+    {
+      "index": 5,
+      "tag": "SECTION",
+      "id": "connect",
+      "y": 6817,
+      "width": 390,
+      "height": 560,
+      "paddingTop": "60px",
+      "paddingBottom": "60px",
+      "heading": {
+        "tag": "H2",
+        "fontSize": "30px",
+        "lineHeight": "39px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.2px"
+      },
+      "body": {
+        "fontSize": "15.04px",
+        "lineHeight": "24.064px",
+        "fontWeight": "500"
+      }
+    },
+    {
+      "index": 6,
+      "tag": "SECTION",
+      "id": "plan",
+      "y": 7377,
+      "width": 390,
+      "height": 1438,
+      "paddingTop": "60px",
+      "paddingBottom": "60px",
+      "heading": {
+        "tag": "H2",
+        "fontSize": "30px",
+        "lineHeight": "39px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.2px"
+      },
+      "body": null
+    },
+    {
+      "index": 7,
+      "tag": "SECTION",
+      "id": "faq",
+      "y": 8815,
+      "width": 390,
+      "height": 995,
+      "paddingTop": "60px",
+      "paddingBottom": "60px",
+      "heading": {
+        "tag": "H2",
+        "fontSize": "30px",
+        "lineHeight": "39px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.2px"
+      },
+      "body": {
+        "fontSize": "14.4px",
+        "lineHeight": "23.04px",
+        "fontWeight": "500"
+      }
+    },
+    {
+      "index": 8,
+      "tag": "SECTION",
+      "id": "download",
+      "y": 9809,
+      "width": 390,
+      "height": 1883,
+      "paddingTop": "60px",
+      "paddingBottom": "60px",
+      "heading": {
+        "tag": "H2",
+        "fontSize": "30px",
+        "lineHeight": "39px",
+        "fontWeight": "600",
+        "letterSpacing": "-1.2px"
+      },
+      "body": {
+        "fontSize": "15px",
+        "lineHeight": "22.5px",
+        "fontWeight": "500"
+      }
+    },
+    {
+      "index": 9,
+      "tag": "FOOTER",
+      "id": "",
+      "y": 11753,
+      "width": 390,
+      "height": 781,
+      "paddingTop": "60px",
+      "paddingBottom": "40px",
+      "heading": null,
+      "body": {
+        "fontSize": "15.04px",
+        "lineHeight": "24.064px",
+        "fontWeight": "500"
+      }
+    }
+  ],
+  "images": [
+    {
+      "src": "/mark.svg",
+      "complete": true,
+      "naturalWidth": 150,
+      "rect": [
+        32,
+        32
+      ]
+    },
+    {
+      "src": "/art/hero-tag@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        66,
+        66
+      ]
+    },
+    {
+      "src": "/art/hero-coin@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        66,
+        66
+      ]
+    },
+    {
+      "src": "/art/hero-chai@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        66,
+        66
+      ]
+    },
+    {
+      "src": "/art/hero-receipt@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        66,
+        66
+      ]
+    },
+    {
+      "src": "/art/hero-shield@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        0,
+        0
+      ]
+    },
+    {
+      "src": "/art/problem-tangle@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        200,
+        140
+      ]
+    },
+    {
+      "src": "/art/feature-memory@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        240,
+        240
+      ]
+    },
+    {
+      "src": "/art/feature-private@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        240,
+        240
+      ]
+    },
+    {
+      "src": "/art/final-cta@1x.webp",
+      "complete": true,
+      "naturalWidth": 800,
+      "rect": [
+        200,
+        160
+      ]
+    },
+    {
+      "src": "/mark.svg",
+      "complete": true,
+      "naturalWidth": 150,
+      "rect": [
+        32,
+        32
+      ]
+    }
+  ],
+  "errors": [],
+  "failedAssets": []
+}
