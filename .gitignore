@@ -8,5 +8,6 @@ skills-lock.json
 next-env.d.ts
 .env*
 .qa/
+docs/parity/appdrop/
 
 public/icon-*.png

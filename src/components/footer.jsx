@@ -22,7 +22,7 @@ export default function Footer() {
             <b>Get the app</b>
             <a href={download}>Download APK</a>
             <a href="/install/">Install guide</a>
-            <a href={c.repoUrl + "/releases"}>Release notes</a>
+            <a href="/releases/">Release notes</a>
           </div>
           <div>
             <b>Project</b>

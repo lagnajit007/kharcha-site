@@ -1,5 +1,13 @@
 # Kharcha website: Codex build prompt (light theme)
 
+> **Current Design & Route Overrides (AppDrop Parity Pass — December 2026)**
+> - **Type scale:** H1 `52px / 58px` (`700`, `-0.03em`); section H2 `32px / 38px` (`600`, `-0.03em`); eyebrow `14px / 18px` (`500`, muted grey); body `16px / 26px`. Mobile H1 `36px / 42px`, H2 `28px / 34px`.
+> - **Two-tone headings:** muted lead phrase (`--text-muted`) followed by dark neem/ink phrase (`--neem`).
+> - **Surfaces & softness:** pure white page ground (`#FFFFFF`), soft `#F6F8F1` cards with `32px` radius, **no borders and no shadows** on cards. Primary button uses a lime vertical gradient with inner highlight and soft glow.
+> - **Navigation:** translucent neem pill (`rgba(18, 51, 42, 0.92)` + blur), `48px` height, `~52%` width (`748px` max on `1440px`), `999px` pill radius.
+> - **Landing page sections (11):** Nav, Hero (2-line two-tone H1, `Download APK` + `View on GitHub`, 5 floating clay illustrations, 2 tilted `±8°` Android phones bleeding into white), Challenge, Key Benefits (3 cards, middle flipped), Features (center phone + 6 staggered cards), Smart by learning (3 pastel image cards), Connect ring (7 real UPI brand logos rotating on a thin circle), Plan/Install split card (Free `#F6F8F1` + neem `#12332A` with straddling phone), FAQ (6 borderless rounded rows), 4 steps + wide bottom neem CTA banner with QR & bleeding phone, Footer. No reviews, no marquee, no comparison table, no stat tiles.
+> - **Dedicated on-site pages:** `/install/` (visual step-by-step sideload & Play Protect trust guide with SHA-256 verification) and `/releases/` (static snapshot + silent live GitHub API refresh for release notes).
+
 Paste everything below the line into Codex as one goal. Nothing is left to guess: copy, tokens, assets, motion and checks are all written down. Where a fact is unknown it is a named config value, never invented.
 
 ---

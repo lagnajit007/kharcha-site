@@ -4,6 +4,7 @@
 @import "./tokens.css";
 @import "./sections.css";
 @import "./hero.css";
+@import "./guide.css";
 @import "./motion.css";
 
 @theme inline {
