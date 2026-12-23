@@ -166,8 +166,8 @@ export function Highlights() {
             </div>
             <h3>Shop memory</h3>
             <p>
-              Seen 9 times at Sharma Tea Stall. Suggests Chai before you even
-              type.
+              Nine visits to Sharma Tea Stall? Kharcha already knows to suggest
+              Chai before you type.
             </p>
           </article>
 
@@ -177,7 +177,8 @@ export function Highlights() {
             </div>
             <h3>Item budgets</h3>
             <p>
-              Track coffee, metro or snacks separately and notice habits early.
+              Set separate limits for coffee, metro, or snacks so small habits
+              don’t surprise you.
             </p>
           </article>
 
@@ -187,8 +188,8 @@ export function Highlights() {
             </div>
             <h3>On-device vault</h3>
             <p>
-              Encrypted locally with zero cloud sync required. You own every
-              row.
+              Everything stays encrypted on your phone with zero cloud sync.
+              Your data is actually yours.
             </p>
           </article>
         </div>

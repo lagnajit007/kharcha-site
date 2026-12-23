@@ -38,8 +38,8 @@ export function Hero() {
             <span>actually bought.</span>
           </h1>
           <p className="lead">
-            Kharcha reads bank SMS on your phone and turns “₹20 at Sharma Tea
-            Stall” into “Chai × 1” in one tap.
+            Kharcha reads bank SMS right on your phone and turns “₹20 at Sharma
+            Tea Stall” into “Chai × 1” in a tap.
           </p>
           <div className="actions">
             <DownloadButton hero />

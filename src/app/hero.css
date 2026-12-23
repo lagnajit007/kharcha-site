@@ -55,9 +55,8 @@
   flex: none;
 }
 @media (hover: hover) {
-  .intro .btn.apk-badge:hover {
-    filter: brightness(1.04) saturate(1.04);
-    transform: translateY(-1px);
+  .intro .btn.apk-badge:hover::before {
+    opacity: 1;
   }
 }
 .assurance {

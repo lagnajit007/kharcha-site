@@ -35,6 +35,28 @@
   .scene .hero-coin > * {
     animation-duration: 5.6s;
   }
+  /* Subtle 2px lime scroll progress hairline clipped cleanly inside the nav pill */
+  .navpill::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(182, 243, 106, 0.35), var(--lime));
+    transform-origin: left;
+    transform: scaleX(var(--scroll-p, 0));
+    pointer-events: none;
+    will-change: transform;
+  }
+  .phone-back,
+  .phone-front,
+  .feature-center-phone,
+  .plan-phone,
+  .cta-banner-phone {
+    will-change: transform;
+  }
   @keyframes drift {
     from {
       translate: 0 -10px;
@@ -73,24 +95,6 @@
   .answer[data-state="closed"] {
     animation: expand var(--duration-fast) var(--ease-smooth-out) reverse;
   }
-  #how[data-step] li:not(.current) :is(h3, p, small) {
-    color: var(--text-muted);
-  }
-  #how[data-step] .current h3 {
-    color: var(--neem);
-  }
-  #how[data-step] ol {
-    position: relative;
-  }
-  #how[data-step] ol:after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 3px;
-    background: var(--neem);
-    scale: 1 var(--progress);
-    transform-origin: top;
-  }
 }
 @keyframes run {
   to {
@@ -105,24 +109,15 @@
     height: var(--radix-accordion-content-height);
   }
 }
-@media (prefers-reduced-motion: reduce), (max-height: 819px) {
-  .story {
-    grid-template-columns: 1fr;
-  }
-  .mobile-story {
-    display: block;
-    margin-top: 24px;
-  }
-  .desktop-story {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+  .navpill::after {
+    display: none;
   }
   .marquee {
     overflow: auto;

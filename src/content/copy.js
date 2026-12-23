@@ -1,88 +1,88 @@
 export const faq = [
   [
     "Is Kharcha really free?",
-    "Yes. It is free while in beta, with no ads and no subscription. If that ever changes, it will be announced here first.",
+    "Yes — completely free while in beta, with no ads and no subscription. If pricing ever changes, we’ll share it here first.",
   ],
   [
     "Does Kharcha see my bank account or passwords?",
-    "No. It never asks for your bank login, card details, UPI PIN or OTPs. It only reads messages and alerts already on your phone, and only after you allow it.",
+    "Never. It won’t ask for your bank login, card details, UPI PIN, or OTPs. It only reads payment SMS already on your phone, and only after you say yes.",
   ],
   [
     "Where is my data stored?",
-    "On your phone, in an encrypted database. There is no account and no Kharcha server. Optional features like the update check use the internet.",
+    "Right on your phone in an encrypted database. There’s no account to create and no Kharcha server. Only optional update checks touch the internet.",
   ],
   [
-    "Why isn't Kharcha on the Play Store?",
-    "Google Play restricts apps that read SMS. For now Kharcha is installed from GitHub. A Play version without SMS reading may come later.",
+    "Why isn’t Kharcha on the Play Store?",
+    "Google Play limits apps that read SMS, so beta builds live on GitHub for now. A Play version without SMS reading may follow later.",
   ],
   [
     "Is the APK safe to install?",
-    "Android warns about any app installed from outside Play Store. You can check that the SHA-256 shown next to the download matches your file, and the source code is on GitHub.",
+    "Android warns about every app installed outside Play Store. You can verify the SHA-256 checksum right beside the download, and all source code is public on GitHub.",
   ],
   [
     "Does it work on iPhone?",
-    "Not yet. iPhones do not let apps read SMS, so Kharcha is Android only for now.",
+    "Not yet. iOS doesn’t let apps read SMS, so Kharcha is Android-only for now.",
   ],
   [
     "What happens if I lose my phone?",
-    "Make an encrypted backup and keep a copy somewhere safe, away from your phone. Keep your password or recovery phrase safe too. Without it, you cannot open the backup.",
+    "Keep an encrypted backup somewhere safe off your phone — and save your recovery password too, since we can’t reset it for you.",
   ],
   [
     "Which banks and apps work?",
-    "Common bank SMS formats work, and alerts from GPay, PhonePe, Paytm, Navi, BHIM, Amazon Pay and CRED are being added. A message Kharcha cannot read goes to a list so nothing is lost.",
+    "Most major bank SMS formats work today, and alerts from GPay, PhonePe, Paytm, Navi, BHIM, Amazon Pay, and CRED are on the way. Any message it can’t parse is saved in a list so nothing gets missed.",
   ],
   [
     "Can I use it without allowing SMS?",
-    "Yes. You can add payments by hand and still get items, habits and Owed to me.",
+    "Absolutely. Skip the SMS permission and add payments by hand — items, habits, and Owed to me still work the same.",
   ],
 ];
 export const steps = [
   [
     "Download the APK",
-    "Tap Download APK. It is a normal Android installer file.",
+    "Grab the latest Kharcha.apk — just a standard Android installer, straight from GitHub.",
   ],
   [
     "Allow the install",
-    "Android asks once to allow installs from your browser or file manager. This is normal for apps outside Play Store.",
+    "Android asks once to trust installs from your browser. Totally normal for apps outside Play Store.",
   ],
   [
     "Open Kharcha",
-    "Take the 3-screen intro. Nothing is asked until you use a feature that needs it.",
+    "Walk through a quick 3-screen intro. No sign-ups, no nagging permissions up front.",
   ],
   [
-    "Allow SMS, if you want automatic capture",
-    "Say yes and Kharcha reads bank messages on the phone. Say no and you can still add payments by hand.",
+    "Turn on SMS if you want",
+    "Allow it for automatic capture right on your phone, or skip it and log expenses by hand.",
   ],
 ];
 export const story = [
   [
     "Capture the payment",
-    "A bank SMS arrives. Kharcha reads it on your phone, links the amount and the shop, and ignores OTPs and promos.",
+    "When a bank SMS arrives, Kharcha picks up the amount and shop on-device. OTPs and promos stay ignored.",
   ],
   [
     "What was it?",
-    "Kharcha suggests items based on your past visits. Tap Chai right in the notification.",
+    "It remembers what you usually grab there. Tap Chai right from the notification and move on.",
   ],
   [
     "See your habits",
-    "See the month’s total, like 38 cups of chai for ₹760. You can also set a monthly goal.",
+    "Spot patterns at a glance — like 38 cups of chai for ₹760 this month. Set a limit whenever you want.",
   ],
 ];
 export const privacy = [
   [
     "Encrypted on the phone",
-    "Payments are stored in an encrypted database. The key stays in your phone's secure storage.",
+    "Payments stay in an encrypted database on your device, with the key kept in Android’s secure storage.",
   ],
   [
     "Messages read on-device",
-    "Bank messages are parsed on the phone. OTPs and promotional messages are ignored.",
+    "Bank SMS are parsed locally on your phone. OTPs and promotional messages are ignored.",
   ],
   [
     "Backups you control",
-    "Back up to a folder you pick, protected by your own password. If you forget the password, the backup cannot be opened, and Kharcha says so before you set it.",
+    "Save encrypted backups to any folder you pick, locked with your own password. If you forget it, the backup can’t be opened.",
   ],
   [
     "No account, no analytics",
-    "There is nothing to sign in to and no tracking inside the app. Checking GitHub for updates needs an internet connection.",
+    "Nothing to sign in to and zero tracking inside the app. Only optional GitHub update checks use the internet.",
   ],
 ];

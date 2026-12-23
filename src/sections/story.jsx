@@ -8,10 +8,10 @@ export function Problem() {
           <Eyebrow>The problem</Eyebrow>
           <h2 id="problem" className="words">
             <span className="muted-line">
-              ₹20 at the tea stall. Was it chai, biscuits or both?
+              Your bank app only says “₹20 paid to Sharma Tea Stall.” Was it
+              chai, biscuits, or a split with a friend?
             </span>{" "}
-            Your bank statement only shows the shop. Kharcha remembers the
-            items.
+            <span>Kharcha helps you remember the actual stuff you bought.</span>
           </h2>
           <div className="challenge-art">
             <Illustration name="problem-tangle" />

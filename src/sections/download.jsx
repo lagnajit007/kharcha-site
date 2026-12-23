@@ -1,27 +1,11 @@
-import QRCode from "qrcode";
 import { Download, Settings, Smartphone, MessageSquare } from "lucide-react";
 import { steps } from "@/content/copy";
-import { origin, download, CONFIG, launch } from "@/content/config";
+import { CONFIG, launch } from "@/content/config";
 import { Container, Eyebrow } from "@/components/base";
+import { Button } from "@/components/ui";
 import { DownloadButton } from "@/components/release";
+import { GithubMark } from "@/components/github-mark";
 import { WaitlistForm } from "@/components/waitlist-form";
-import { Demo } from "@/demos";
-
-async function QrTile() {
-  const target = origin ? origin + "/install" : download;
-  const svg = await QRCode.toString(target, {
-    type: "svg",
-    margin: 2,
-    width: 112,
-    color: { dark: "#12332a", light: "#ffffff" },
-  });
-  return (
-    <div className="cta-qr">
-      <span>Or scan the QR code below</span>
-      <div className="cta-qr-box" dangerouslySetInnerHTML={{ __html: svg }} />
-    </div>
-  );
-}
 
 export function Stepper({ guide }) {
   return (
@@ -61,38 +45,26 @@ export function GetStarted({ guide = false }) {
         <div data-reveal className="heading">
           <Eyebrow>4 easy steps to get started</Eyebrow>
           <h2 id="download-title">
-            <span className="muted-line">Remember your next ₹20.</span>{" "}
+            <span className="muted-line">Ready to track what you buy?</span>
+            <br />
             <span>Install Kharcha today.</span>
           </h2>
         </div>
         <Stepper guide={guide} />
 
         {launch.showDownload ? (
-          <div className="cta-banner">
-            <div className="cta-banner-left">
-              <div className="cta-eyebrow">
-                <Smartphone size={16} />
-                Download the app
-              </div>
-              <h2>Take charge of your daily UPI spending</h2>
-              <p>
-                Install Kharcha in under a minute. {CONFIG.minAndroid}. Free
-                while in beta, stored privately on your phone.
-              </p>
-              <div className="cta-actions">
-                <DownloadButton />
-                {!guide && (
-                  <a href="/install/" className="btn cta-secondary">
-                    Full install guide
-                  </a>
-                )}
-              </div>
-              <QrTile />
-            </div>
-
-            <div className="cta-banner-phone" aria-hidden="true">
-              <Demo name="B" step={2} />
-            </div>
+          <div className="steps-cta-row">
+            <DownloadButton />
+            {guide ? (
+              <Button variant="secondary" href={CONFIG.repoUrl}>
+                <GithubMark />
+                View on GitHub
+              </Button>
+            ) : (
+              <Button variant="secondary" href="/install/">
+                Full install guide
+              </Button>
+            )}
           </div>
         ) : (
           <div id="waitlist" className="waitlist-section">

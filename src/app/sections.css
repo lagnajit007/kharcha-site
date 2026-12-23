@@ -413,7 +413,7 @@
   left: calc(50% - 140px);
   top: -36px;
   width: 140px;
-  height: 52px;
+  height: 36px;
   pointer-events: none;
   z-index: 1;
 }
@@ -489,8 +489,7 @@
   position: relative;
   width: 248px;
   transform-origin: center top;
-  transform: perspective(1200px) rotateY(-12deg) rotateX(2deg) scale(1.04);
-  filter: drop-shadow(-14px 20px 30px rgba(18, 51, 42, 0.28));
+  transform: scale(1.04);
 }
 .plan-phone .demo,
 .plan-phone .ss-stage {
@@ -498,13 +497,10 @@
 }
 .plan-phone .ss-phone[data-frame="android"] {
   box-shadow:
-    -3px 0 0 #3f434a,
-    -6px 0 0 #1f2126,
-    -8px 0 0 #7a7f88,
-    -9px 0 0 #111215,
     inset 0 0 0 1px rgba(255, 255, 255, 0.34),
-    inset 0 2px 3px rgba(255, 255, 255, 0.22),
-    -18px 24px 44px -10px rgba(11, 35, 29, 0.38);
+    inset 0 2px 3px rgba(255, 255, 255, 0.2),
+    0 24px 48px -14px rgba(11, 35, 29, 0.26),
+    0 6px 18px -6px rgba(18, 51, 42, 0.12);
 }
 
 /* Gallery */
@@ -624,6 +620,28 @@
 .step-card p {
   font-size: 0.9375rem;
   line-height: 1.5;
+}
+
+/* Centered two-button row directly below the 4 step cards */
+.steps-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.steps-cta-row .btn {
+  min-height: 48px;
+  padding: 10px 24px;
+}
+@media (max-width: 640px) {
+  .steps-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+    margin: 28px auto 0;
+  }
 }
 
 /* Bottom wide CTA banner card matching reference layout in Kharcha neem + lime mesh */
@@ -975,7 +993,7 @@
     background: var(--surface);
   }
   .plan-phone {
-    transform: perspective(1000px) rotateY(-6deg) scale(0.92);
+    transform: scale(0.94);
   }
   .connect-orbit {
     height: 266px;
