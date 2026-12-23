@@ -84,13 +84,18 @@ export function WaitlistForm({ idPrefix = "waitlist", inputId }) {
       >
         <input
           type="text"
-          name="website"
+          name="_gotcha"
           tabIndex={-1}
           autoComplete="off"
           aria-hidden="true"
           className="waitlist-hp"
           value={honeypot}
           onChange={(e) => setHoneypot(e.target.value)}
+        />
+        <input
+          type="hidden"
+          name="_subject"
+          value="Kharcha 1.0 Waitlist Signup"
         />
         <div className="waitlist-row">
           <label htmlFor={fieldId} className="sr-only">
