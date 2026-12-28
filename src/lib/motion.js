@@ -49,15 +49,15 @@ function heroDepth(backY = -26, frontY = -52) {
   gsap.utils.toArray(".scene .art").forEach((el, i) => {
     gsap.fromTo(
       el,
-      { yPercent: -10 },
+      { y: -12 },
       {
-        yPercent: 14 * (i % 2 ? 1 : -1.6),
+        y: 16 * (i % 2 ? 1 : -1.4),
         ease: "none",
         scrollTrigger: {
           trigger: scene,
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.6,
+          scrub: true,
         },
       },
     );
@@ -73,7 +73,7 @@ function heroDepth(backY = -26, frontY = -52) {
         trigger: scene,
         start: "top 75%",
         end: "bottom top",
-        scrub: 0.6,
+        scrub: true,
       },
     });
   }
@@ -85,7 +85,7 @@ function heroDepth(backY = -26, frontY = -52) {
         trigger: scene,
         start: "top 75%",
         end: "bottom top",
-        scrub: 0.6,
+        scrub: true,
       },
     });
   }
@@ -104,7 +104,7 @@ function problemScrub() {
           trigger: words,
           start: "top 88%",
           end: "bottom 52%",
-          scrub: 0.4,
+          scrub: true,
         },
       });
     }
@@ -114,16 +114,15 @@ function problemScrub() {
   if (art) {
     gsap.fromTo(
       art,
-      { yPercent: -8, scale: 0.96 },
+      { y: -14 },
       {
-        yPercent: 10,
-        scale: 1,
+        y: 16,
         ease: "none",
         scrollTrigger: {
           trigger: ".challenge",
           start: "top bottom",
           end: "bottom top",
-          scrub: 0.6,
+          scrub: true,
         },
       },
     );

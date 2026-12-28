@@ -40,18 +40,18 @@
   }
   .phone-back,
   .phone-front,
+  .scene .art,
+  .challenge-art,
   .bento-phone,
   .plan-phone {
     will-change: transform;
   }
   @keyframes drift {
     from {
-      translate: 0 calc(var(--distance-base) * -1);
-      rotate: -1.5deg;
+      transform: translate3d(0, -6px, 0) rotate(-1.2deg);
     }
     to {
-      translate: 0 var(--distance-base);
-      rotate: 1.5deg;
+      transform: translate3d(0, 6px, 0) rotate(1.2deg);
     }
   }
   @keyframes enter {

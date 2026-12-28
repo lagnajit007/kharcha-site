@@ -68,10 +68,11 @@
   color: var(--text-muted);
 }
 
-/* Stage with 5 floating clay illustrations + two overlapping tilted phones fading cleanly at the exact same bottom line */
+/* Stage with 5 floating clay illustrations + two overlapping tilted phones fading cleanly into white */
 .scene {
   position: relative;
   isolation: isolate;
+  contain: layout style paint;
   width: 100%;
   max-width: 1040px;
   height: 470px;
@@ -80,8 +81,20 @@
   align-items: flex-start;
   justify-content: center;
   padding-top: 34px;
-  mask-image: linear-gradient(to bottom, #000 66%, transparent 99%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 99%);
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 36%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.82) 72%,
+    #ffffff 100%
+  );
+  pointer-events: none;
+  z-index: 4;
 }
 .hero-phones {
   position: relative;
@@ -97,7 +110,6 @@
   transform: rotate(-8deg) scale(1.12);
   transform-origin: center top;
   z-index: 1;
-  filter: drop-shadow(0 22px 34px rgba(18, 51, 42, 0.16));
 }
 .phone-front {
   position: absolute;
@@ -107,7 +119,6 @@
   transform: rotate(6deg) scale(0.92);
   transform-origin: center top;
   z-index: 2;
-  filter: drop-shadow(0 28px 40px rgba(18, 51, 42, 0.22));
 }
 /* Let both full phone bezels extend past the shared bottom fade line with zero mid-frame cutoff */
 .hero-phones .demo,
@@ -119,7 +130,6 @@
   position: absolute;
   width: clamp(92px, 12vw, 134px);
   z-index: 3;
-  filter: drop-shadow(0 14px 20px rgba(18, 51, 42, 0.14));
 }
 .scene .art:has(.placeholder) {
   display: none;

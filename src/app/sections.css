@@ -58,7 +58,6 @@
 .challenge-art {
   width: min(100%, 240px);
   margin: 28px auto 0;
-  filter: drop-shadow(0 14px 20px rgba(18, 51, 42, 0.12));
 }
 
 /* Benefits (AppDrop section 3: 3 cards with cropped swapping phones) */
