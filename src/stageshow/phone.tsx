@@ -193,6 +193,7 @@ export function Phone({ width, frame: asked = 'pro', time = '9:41', island, stat
         </svg>
       )}
       <div className="ss-phone__glass" style={{ padding: pt(glass), borderRadius: pt(SCREEN.r + glass) }}>
+        {frame === 'android' && <span className="ss-phone__speaker" aria-hidden />}
         <div
           className="ss-phone__window"
           style={{
@@ -210,9 +211,19 @@ export function Phone({ width, frame: asked = 'pro', time = '9:41', island, stat
               <div className="ss-phone__status">
                 <span className="ss-phone__time">{fidelity === 'minimal' ? <span className="ss-phone__time-bar" /> : time}</span>
                 <span className="ss-phone__glyphs">
-                  <Signal />
-                  <Wifi />
-                  <Battery />
+                  {frame === 'android' ? (
+                    <>
+                      <AndroidSignal />
+                      <AndroidWifi />
+                      <AndroidBattery />
+                    </>
+                  ) : (
+                    <>
+                      <Signal />
+                      <Wifi />
+                      <Battery />
+                    </>
+                  )}
                 </span>
               </div>
             )}
@@ -357,6 +368,43 @@ function Battery() {
     <svg viewBox="0 0 29.33 13.67" width="29.33" height="13.67" className="ss-phone__glyph ss-phone__battery">
       <path fill="currentColor" d="M0 6.4C0 4.15979 0 3.03969 0.435974 2.18404C0.819467 1.43139 1.43139 0.819467 2.18404 0.435974C3.03969 0 4.15979 0 6.4 0L19.933 0C22.1732 0 23.2933 0 24.149 0.435974C24.9016 0.819467 25.5135 1.43139 25.897 2.18404C26.333 3.03969 26.333 4.15979 26.333 6.4L26.333 7.26666C26.333 9.50687 26.333 10.627 25.897 11.4826C25.5135 12.2353 24.9016 12.8472 24.149 13.2307C23.2933 13.6667 22.1732 13.6667 19.933 13.6667L6.4 13.6667C4.15979 13.6667 3.03969 13.6667 2.18404 13.2307C1.43139 12.8472 0.819467 12.2353 0.435974 11.4826C0 10.627 0 9.50687 0 7.26666L0 6.4Z" />
       <path fillRule="evenodd" fill="currentColor" transform="translate(27.33 4.33)" d="M0 0L0 5C0.601505 4.8625 2 3.75 2 2.5C2 1.25 0.601505 0.1375 0 0Z" />
+    </svg>
+  )
+}
+
+// Android / Pixel Material status bar glyphs in 412dp screen coordinates
+function AndroidSignal() {
+  return (
+    <svg viewBox="0 0 15 14" width="14.5" height="13.5" className="ss-phone__glyph ss-phone__signal" aria-hidden>
+      <path
+        fill="currentColor"
+        d="M2.2 13H12.3Q13.5 13 13.5 11.8V2.0Q13.5 0.7 12.58 1.6L1.85 11.98Q0.9 12.9 2.2 13Z"
+      />
+    </svg>
+  )
+}
+
+function AndroidWifi() {
+  return (
+    <svg viewBox="0 0 18 14" width="16" height="12.5" className="ss-phone__glyph ss-phone__wifi" aria-hidden>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        d="M1.5 4.5A10.6 10.6 0 0 1 16.5 4.5M4.33 7.33A6.6 6.6 0 0 1 13.67 7.33"
+      />
+      <circle cx="9" cy="11.4" r="1.75" fill="currentColor" />
+    </svg>
+  )
+}
+
+function AndroidBattery() {
+  return (
+    <svg viewBox="0 0 10 15" width="9.5" height="14.2" className="ss-phone__glyph ss-phone__battery" aria-hidden>
+      <rect x="3" y="0.5" width="4" height="1.5" rx="0.65" fill="currentColor" />
+      <rect x="1" y="2.3" width="8" height="12.2" rx="1.6" fill="currentColor" fillOpacity="0.35" />
+      <path fill="currentColor" d="M1 4.8H9V12.9A1.6 1.6 0 0 1 7.4 14.5H2.6A1.6 1.6 0 0 1 1 12.9Z" />
     </svg>
   )
 }

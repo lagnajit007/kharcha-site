@@ -28,6 +28,7 @@ export function BenefitsGrid() {
             }
             onClick={() => setActive(i)}
             onMouseEnter={() => setActive(i)}
+            onFocus={() => setActive(i)}
             aria-pressed={active === i}
           >
             <div className="benefit-text">

@@ -47,8 +47,7 @@ function groupStagger(parentSelector, itemSelector, opts = {}) {
   if (!items.length) return;
   gsap.from(items, {
     y: opts.y ?? 26,
-    x: opts.x ?? 0,
-    scale: opts.scale ?? 1,
+    ...(opts.scale !== undefined ? { scale: opts.scale } : {}),
     opacity: 0,
     duration: opts.duration ?? 0.65,
     stagger: opts.stagger ?? 0.075,
@@ -62,7 +61,7 @@ function groupStagger(parentSelector, itemSelector, opts = {}) {
   });
 }
 
-function heroDepth() {
+function heroDepth(backY = -26, frontY = -52) {
   const scene = document.querySelector(".scene");
   if (!scene) return;
 
@@ -87,7 +86,7 @@ function heroDepth() {
   const front = scene.querySelector(".phone-front");
   if (back) {
     gsap.to(back, {
-      y: -26,
+      y: backY,
       ease: "none",
       scrollTrigger: {
         trigger: scene,
@@ -99,7 +98,7 @@ function heroDepth() {
   }
   if (front) {
     gsap.to(front, {
-      y: -52,
+      y: frontY,
       ease: "none",
       scrollTrigger: {
         trigger: scene,
@@ -203,62 +202,20 @@ function connectScroll() {
   }
 }
 
-function ctaBannerReveal() {
-  const banner = document.querySelector(".cta-banner");
-  if (!banner) return;
-
-  gsap.from(banner, {
-    y: 28,
-    scale: 0.985,
-    opacity: 0,
-    duration: 0.7,
-    ease: "power3.out",
-    clearProps: "transform,opacity",
-    scrollTrigger: {
-      trigger: banner,
-      start: "top 86%",
-      once: true,
-    },
-  });
-
-  const phone = banner.querySelector(".cta-banner-phone");
-  if (phone) {
-    gsap.fromTo(
-      phone,
-      { y: 28 },
-      {
-        y: -10,
-        ease: "none",
-        scrollTrigger: {
-          trigger: banner,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      },
-    );
-  }
-}
-
 function desktopChoreography() {
-  groupStagger(".features-stage .feature-col.left", ".feature-pill-card", {
-    x: -18,
-    y: 16,
-    stagger: 0.08,
-  });
-  groupStagger(".features-stage .feature-col.right", ".feature-pill-card", {
-    x: 18,
-    y: 16,
-    stagger: 0.08,
+  groupStagger(".bento-grid", ".bento-card", {
+    y: 26,
+    scale: 0.985,
+    stagger: 0.065,
   });
 
-  const featurePhone = document.querySelector(".feature-center-phone");
-  if (featurePhone) {
+  const bentoPhone = document.querySelector(".bento-phone");
+  if (bentoPhone) {
     gsap.fromTo(
-      featurePhone,
-      { y: 26 },
+      bentoPhone,
+      { y: 24 },
       {
-        y: -18,
+        y: -12,
         ease: "none",
         scrollTrigger: {
           trigger: "#features",
@@ -290,13 +247,9 @@ function desktopChoreography() {
 }
 
 function mobileChoreography() {
-  groupStagger(".features-stage .feature-col.left", ".feature-pill-card", {
+  groupStagger(".bento-grid", ".bento-card", {
     y: 20,
-    stagger: 0.06,
-  });
-  groupStagger(".features-stage .feature-col.right", ".feature-pill-card", {
-    y: 20,
-    stagger: 0.06,
+    stagger: 0.055,
   });
 }
 
@@ -310,7 +263,6 @@ export function setup() {
 
     if (home) {
       revealHeadings();
-      heroDepth();
       problemScrub();
       groupStagger(".benefits-grid", ".benefit-card", {
         y: 28,
@@ -335,13 +287,30 @@ export function setup() {
         y: 24,
         stagger: 0.065,
       });
-      ctaBannerReveal();
     }
 
     return destroy;
   });
 
   if (home) {
+    mm.add(
+      "(prefers-reduced-motion: no-preference) and (min-width: 961px)",
+      () => {
+        heroDepth(-26, -52);
+      },
+    );
+    mm.add(
+      "(prefers-reduced-motion: no-preference) and (min-width: 641px) and (max-width: 960px)",
+      () => {
+        heroDepth(-20, -40);
+      },
+    );
+    mm.add(
+      "(prefers-reduced-motion: no-preference) and (max-width: 640px)",
+      () => {
+        heroDepth(-14, -28);
+      },
+    );
     mm.add(
       "(prefers-reduced-motion: no-preference) and (min-width: 1025px)",
       desktopChoreography,

@@ -9,7 +9,7 @@ const labels = {
   C3: "₹600 dinner split into three shares",
   D: "UPI/4821/SHARMA TEA ST · ₹20 → Chai × 1",
 };
-export function Demo({ name, step }) {
+export function Demo({ name, step, inHero = false }) {
   const ref = useRef(null),
     [Scenes, load] = useState(null),
     [play, replay] = useState(0);
@@ -44,7 +44,7 @@ export function Demo({ name, step }) {
         : {})}
     >
       {Scenes ? (
-        <Scenes key={play} name={name} step={step} />
+        <Scenes key={play} name={name} step={step} inHero={inHero} />
       ) : (
         <div className="still">{labels[name]}</div>
       )}

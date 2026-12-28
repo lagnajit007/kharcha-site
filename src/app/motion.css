@@ -1,5 +1,5 @@
 @media (prefers-reduced-motion: no-preference) {
-  .hero :is(.badge, h1 span, .lead, .actions) {
+  .hero :is(.badge, h1 span, .lead, .actions, .assurance) {
     animation: enter var(--duration-very-slow) var(--ease-smooth-out) both;
   }
   .hero h1 span {
@@ -14,6 +14,9 @@
   .hero .actions {
     animation-delay: calc(var(--duration-stagger) * 4);
   }
+  .hero .assurance {
+    animation-delay: calc(var(--duration-stagger) * 5);
+  }
   .scene .demo {
     animation: rise var(--duration-very-slow) var(--duration-fast) var(--ease-smooth-out) both;
   }
@@ -21,7 +24,7 @@
     animation: pop var(--duration-very-slow) var(--duration-quick) var(--ease-bounce) both;
   }
   .scene .art > * {
-    animation: drift 6s ease-in-out infinite alternate;
+    animation: drift 6s var(--ease-in-out) infinite alternate;
   }
   .scene .hero-tag > * {
     animation-duration: 5s;
@@ -53,16 +56,17 @@
   .phone-back,
   .phone-front,
   .feature-center-phone,
-  .plan-phone,
-  .cta-banner-phone {
+  .plan-phone {
     will-change: transform;
   }
   @keyframes drift {
     from {
-      translate: 0 -10px;
+      translate: 0 calc(var(--distance-base) * -1);
+      rotate: -1.5deg;
     }
     to {
-      translate: 0 10px;
+      translate: 0 var(--distance-base);
+      rotate: 1.5deg;
     }
   }
   @keyframes enter {

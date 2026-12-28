@@ -155,6 +155,7 @@
   }
   .phone-front {
     left: 12%;
+    right: auto;
     transform: rotate(5deg) scale(0.88);
   }
   .scene .art {
@@ -184,43 +185,44 @@
   }
   .scene {
     height: 420px;
-    padding-top: 8px;
+    padding-top: 20px;
   }
   .hero-phones {
     width: 350px;
     height: 480px;
   }
   .phone-back {
-    left: -10px;
-    top: 26px;
-    transform: rotate(-10deg) scale(0.76);
+    left: -28px;
+    top: 32px;
+    transform: rotate(-9deg) scale(0.72);
   }
   .phone-front {
-    right: -12px;
-    top: 0;
-    transform: rotate(6deg) scale(0.68);
+    left: auto;
+    right: -24px;
+    top: 18px;
+    transform: rotate(5deg) scale(0.62);
   }
   .hero .lead {
     max-width: 34ch;
     text-wrap: balance;
   }
   .scene .art {
-    width: 50px;
+    width: 46px;
   }
   .hero-tag {
-    top: -4px;
-    left: 2%;
+    top: 0;
+    left: 1%;
   }
   .hero-coin {
-    top: -6px;
-    right: 1%;
+    top: -2px;
+    right: 0;
   }
   .hero-chai {
-    top: 46%;
+    top: 48%;
     left: -1%;
   }
   .hero-receipt {
-    top: 48%;
+    top: 50%;
     right: -1%;
   }
   .hero-shield {

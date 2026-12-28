@@ -21,7 +21,7 @@ export const CONFIG = {
 
 export const LAUNCH_COPY = {
   beta: {
-    chip: "Beta · 1.0 coming soon",
+    chip: "Beta · Free on Android",
     primary: "Download beta APK",
     secondary: "Get notified for 1.0",
     showDownload: true,

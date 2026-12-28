@@ -3,16 +3,11 @@ import {
   Eyebrow,
   Illustration,
   StatusPill,
-  exists,
 } from "@/components/base";
 import { Demo } from "@/demos";
 import { DownloadButton } from "@/components/release";
 import { BenefitsGrid } from "./benefits";
 import {
-  Tag,
-  Stamp,
-  Target,
-  Users,
   ShieldCheck,
   WifiOff,
   Check,
@@ -38,65 +33,6 @@ export function Benefits() {
   );
 }
 
-const leftFeatures = [
-  {
-    id: "items",
-    Icon: Tag,
-    title: "Items for every payment",
-    text: "Tap a suggestion or split one payment into several items, even without a bill.",
-  },
-  {
-    id: "memory",
-    Icon: Stamp,
-    title: "Shop memory",
-    text: "Remembers what you usually buy at each shop and suggests it next time.",
-  },
-  {
-    id: "goals",
-    Icon: Target,
-    title: "Habits and goals",
-    text: "Set a monthly limit for an item. Get a gentle nudge when you reach 80%.",
-  },
-];
-
-const rightFeatures = [
-  {
-    id: "owed",
-    Icon: Users,
-    title: "Paid for someone",
-    text: "A friend’s share goes to Owed to me. Only your share counts as spending.",
-  },
-  {
-    id: "encrypted",
-    iconName: "private",
-    Icon: ShieldCheck,
-    title: "Private by design",
-    text: "Encrypted database on your phone. No account. No Kharcha server.",
-  },
-  {
-    id: "offline",
-    Icon: WifiOff,
-    title: "Works offline",
-    text: "Airplane mode? Keep tracking payments. Only update checks need internet.",
-  },
-];
-
-function FeatureIcon({ id, iconName, Icon }) {
-  const src = `/art/icon-${iconName || id}.webp`;
-  if (exists(src)) {
-    return (
-      <div className="feature-clay-icon">
-        <img src={src} alt="" width="48" height="48" loading="lazy" />
-      </div>
-    );
-  }
-  return (
-    <div className="feature-icon">
-      <Icon size={20} />
-    </div>
-  );
-}
-
 export function Features() {
   return (
     <section id="features" className="section" aria-labelledby="features-title">
@@ -109,34 +45,197 @@ export function Features() {
           </h2>
         </div>
 
-        <div className="features-stage">
-          <div className="feature-col left">
-            {leftFeatures.map(({ id, Icon, title, text }) => (
-              <article key={id} data-reveal className="feature-pill-card">
-                <FeatureIcon id={id} Icon={Icon} />
-                <h3>
-                  {title} <StatusPill id={id} />
-                </h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
+        <div className="bento-grid">
+          {/* Tile 1: Tall left neem card with rising Android phone */}
+          <article className="bento-card bento-tall bento-neem">
+            <div className="bento-copy">
+              <h3>Items for every payment</h3>
+              <p>
+                Tap a suggestion or split one payment into several items, even
+                without a bill.
+              </p>
+            </div>
+            <div className="bento-phone-wrap" aria-hidden="true">
+              <div className="bento-phone">
+                <Demo name="B" step={1} />
+              </div>
+            </div>
+          </article>
 
-          <div className="feature-center-phone">
-            <Demo name="B" step={1} />
-          </div>
+          {/* Tile 2: Wide top-right sage/lime-soft card */}
+          <article className="bento-card bento-wide bento-tint">
+            <div className="bento-copy">
+              <h3>Shop memory</h3>
+              <p>
+                Remembers what you usually buy at each shop and suggests it next
+                time.
+              </p>
+            </div>
+            <div className="bento-memory-visual" aria-hidden="true">
+              <div className="bento-ring" />
+              <div className="bento-memory-card">
+                <div className="bento-memory-head">
+                  <i>S</i>
+                  <div>
+                    <b>Sharma Tea Stall</b>
+                    <small>9 visits this month</small>
+                  </div>
+                </div>
+                <div className="bento-memory-tags">
+                  <span className="active">Chai × 1</span>
+                  <span>Snacks</span>
+                  <span>₹20</span>
+                </div>
+              </div>
+              <div className="bento-memory-pill">
+                <div>
+                  <small>Auto-suggested</small>
+                  <b>Chai × 1</b>
+                </div>
+                <span>₹20</span>
+              </div>
+            </div>
+          </article>
 
-          <div className="feature-col right">
-            {rightFeatures.map(({ id, iconName, Icon, title, text }) => (
-              <article key={id} data-reveal className="feature-pill-card">
-                <FeatureIcon id={id} iconName={iconName} Icon={Icon} />
-                <h3>
-                  {title} <StatusPill id={id} />
-                </h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
+          {/* Tile 3: Middle square calm card — Works offline */}
+          <article className="bento-card bento-offline bento-sage">
+            <div className="bento-offline-icon" aria-hidden="true">
+              <WifiOff size={22} />
+            </div>
+            <h3>Works offline</h3>
+            <p className="bento-offline-sub">
+              Airplane mode? Keep logging payments. Only update checks need the
+              internet.
+            </p>
+            <div className="bento-offline-pill">
+              <ShieldCheck size={14} /> 0 cloud servers
+            </div>
+          </article>
+
+          {/* Tile 4: Right dark neem card — Paid for someone */}
+          <article className="bento-card bento-owed bento-neem">
+            <div className="bento-copy">
+              <h3>Paid for someone</h3>
+              <p>
+                A friend’s share goes to Owed to me. Only your share counts as
+                spending.
+              </p>
+            </div>
+            <div className="bento-split-visual" aria-hidden="true">
+              <div className="bento-split-card back">
+                <i className="mira">M</i>
+                <small>Owed · Mira</small>
+                <b>₹200</b>
+              </div>
+              <div className="bento-split-card front">
+                <i className="rohan">R</i>
+                <small>Owed · Rohan</small>
+                <b>₹200</b>
+                <span>Dinner split</span>
+              </div>
+            </div>
+          </article>
+
+          {/* Tile 5: Bottom-left bright lime gradient card — Private by design */}
+          <article className="bento-card bento-bottom-left bento-lime">
+            <div className="bento-copy">
+              <h3>Private by design</h3>
+              <p>
+                Encrypted database on your phone. No account, no ads, and no
+                Kharcha server.
+              </p>
+            </div>
+            <div className="bento-vault-card" aria-hidden="true">
+              <div className="bento-vault-badge">
+                <LockKeyhole size={18} />
+              </div>
+              <b>Zero cloud sync</b>
+              <small>Key stays in Android’s secure storage on your device.</small>
+            </div>
+          </article>
+
+          {/* Tile 6: Bottom-right soft sage card — Habits and goals + donut */}
+          <article className="bento-card bento-bottom-right bento-sage">
+            <div className="bento-copy">
+              <h3>
+                Habits and goals <StatusPill id="goals" />
+              </h3>
+              <p>
+                Set a monthly limit for an item and get a gentle nudge when you
+                reach 80%.
+              </p>
+            </div>
+            <div className="bento-donut-card" aria-hidden="true">
+              <div className="bento-donut-head">
+                <b>Monthly items</b>
+                <small>Sample breakdown</small>
+              </div>
+              <div className="bento-donut-wrap">
+                <svg viewBox="0 0 120 120" className="bento-donut">
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="44"
+                    fill="none"
+                    stroke="#ECEFE6"
+                    strokeWidth="12"
+                  />
+                  {/* Food 44% */}
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="44"
+                    fill="none"
+                    stroke="#4E9F6F"
+                    strokeWidth="12"
+                    strokeDasharray="116 276.5"
+                    strokeDashoffset="0"
+                    strokeLinecap="round"
+                  />
+                  {/* Groceries 26% */}
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="44"
+                    fill="none"
+                    stroke="#C9853A"
+                    strokeWidth="12"
+                    strokeDasharray="64 276.5"
+                    strokeDashoffset="-126"
+                    strokeLinecap="round"
+                  />
+                  {/* Travel 16% */}
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="44"
+                    fill="none"
+                    stroke="#3F7FBF"
+                    strokeWidth="12"
+                    strokeDasharray="36 276.5"
+                    strokeDashoffset="-200"
+                    strokeLinecap="round"
+                  />
+                  {/* Habits 14% */}
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="44"
+                    fill="none"
+                    stroke="#C25A7C"
+                    strokeWidth="12"
+                    strokeDasharray="24 276.5"
+                    strokeDashoffset="-246"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <div className="bento-donut-center">
+                  <small>This month</small>
+                  <b>₹8,440</b>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </Container>
     </section>
@@ -160,7 +259,7 @@ export function Highlights() {
         </div>
 
         <div className="highlights-grid">
-          <article data-reveal className="highlight-card">
+          <article className="highlight-card">
             <div className="highlight-media tone-pastel-1">
               <Illustration name="feature-memory" />
             </div>
@@ -171,7 +270,7 @@ export function Highlights() {
             </p>
           </article>
 
-          <article data-reveal className="highlight-card">
+          <article className="highlight-card">
             <div className="highlight-media tone-pastel-2">
               <Demo name="C2" />
             </div>
@@ -182,7 +281,7 @@ export function Highlights() {
             </p>
           </article>
 
-          <article data-reveal className="highlight-card">
+          <article className="highlight-card">
             <div className="highlight-media tone-pastel-3">
               <Illustration name="feature-private" />
             </div>
@@ -229,7 +328,7 @@ export function PlanCard() {
           <div className="plan-bridge" aria-hidden="true">
             <svg viewBox="0 0 120 80" preserveAspectRatio="none">
               <path
-                d="M 120 0 C 66 0, 56 76, 0 76 L 0 80 L 120 80 Z"
+                d="M 120 0 C 66 0, 54 80, 0 80 L 120 80 Z"
                 fill="var(--neem)"
               />
             </svg>
