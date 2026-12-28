@@ -34,7 +34,8 @@ export function Hero() {
             {launch.chip}
           </div>
           <h1 id="hero-title">
-            <span className="muted-line">See what your UPI payments</span>{" "}
+            <span className="muted-line">See what your UPI payments</span>
+            <br />
             <span>actually bought.</span>
           </h1>
           <p className="lead">

@@ -257,9 +257,9 @@ header {
   pointer-events: auto;
   width: min(748px, 100% - 40px);
   margin: auto;
-  background: rgba(18, 51, 42, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(18, 51, 42, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: var(--white);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
@@ -662,6 +662,11 @@ footer {
   padding-top: 24px;
   gap: 16px;
   flex-wrap: wrap;
+}
+.bottom a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(18, 51, 42, 0.35);
 }
 
 @media (hover: hover) {

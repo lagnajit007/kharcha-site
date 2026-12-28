@@ -26,15 +26,15 @@ export function Demo({ name, step }) {
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-  const isCard = name.startsWith("C");
-  const Tag = isCard ? "button" : "div";
+  const isReplayCard = name === "C1" || name === "C3";
+  const Tag = isReplayCard ? "button" : "div";
   return (
     <Tag
       className={"demo demo-" + name}
       ref={ref}
-      role={isCard ? undefined : "img"}
-      aria-label={(isCard ? "Replay demo. " : "") + labels[name]}
-      {...(isCard
+      role={isReplayCard || name === "C2" ? undefined : "img"}
+      aria-label={(isReplayCard ? "Replay demo. " : "") + labels[name]}
+      {...(isReplayCard
         ? {
             onClick: () => replay((p) => p + 1),
             onPointerEnter: (e) => {

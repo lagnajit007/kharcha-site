@@ -190,6 +190,76 @@ async function fill(a) {
     await a.set({ phase });
   }
 }
+function ItemBudgetCard() {
+  const MAX = 50;
+  const [cups, setCups] = useState(38);
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    if (touched) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timers = [
+      setTimeout(() => setCups(36), 450),
+      setTimeout(() => setCups(40), 1150),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [touched]);
+
+  const pct = Math.min(100, Math.round((cups / MAX) * 100));
+  const state = cups >= MAX ? "over" : pct >= 80 ? "near" : "ok";
+  const label =
+    state === "over"
+      ? "Limit reached"
+      : state === "near"
+        ? "Near your limit"
+        : "On track";
+
+  return (
+    <div className="mini budget-card">
+      <div className="line">
+        <Coffee size={18} /> Chai limit
+        <b className="budget-count">
+          {cups} / {MAX}
+        </b>
+      </div>
+      <div className={"track " + state}>
+        <div style={{ transform: `scaleX(${pct / 100})` }} />
+      </div>
+      <div className="line budget-meta">
+        <span className="status-label">{label}</span>
+        <b>{pct}%</b>
+      </div>
+      <div className="budget-actions">
+        <button
+          type="button"
+          className="budget-btn primary-chip"
+          disabled={cups >= MAX}
+          onClick={() => {
+            setTouched(true);
+            setCups((c) => Math.min(MAX, c + 1));
+          }}
+        >
+          <Plus size={14} /> Add cup
+        </button>
+        <button
+          type="button"
+          className="budget-btn ghost-chip"
+          onClick={() => {
+            setTouched(true);
+            setCups(32);
+          }}
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+}
 function Tile({ name, phase }) {
   if (name === "C1") {
     const index = Math.floor(phase / 2);
@@ -207,26 +277,7 @@ function Tile({ name, phase }) {
       </div>
     );
   }
-  if (name === "C2")
-    return (
-      <div className="mini">
-        <div className="line">
-          <Coffee /> Monthly limit
-        </div>
-        <div className={"track " + (phase === 3 ? "near" : "")}>
-          <div style={{ width: [8, 40, 65, 80][phase] + "%" }} />
-        </div>
-        <div className="line">
-          <span className="limit-text">
-            <span style={{ opacity: phase === 3 ? 0 : 1 }}>On track</span>
-            <span style={{ opacity: phase === 3 ? 1 : 0 }}>
-              Near your limit
-            </span>
-          </span>
-          <b>{[8, 40, 65, 80][phase]}%</b>
-        </div>
-      </div>
-    );
+  if (name === "C2") return <ItemBudgetCard />;
   return (
     <div className="mini">
       <strong>₹600 dinner</strong>
