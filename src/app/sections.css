@@ -76,22 +76,10 @@
   padding: 0;
   border-radius: 32px;
   background: var(--surface);
-  border: 1.5px solid transparent;
+  border: none;
   box-shadow: none;
   overflow: hidden;
   min-height: 420px;
-  transition:
-    transform var(--duration-fast) var(--ease-smooth-out),
-    border-color var(--duration-fast) var(--ease-smooth-out),
-    box-shadow var(--duration-fast) var(--ease-smooth-out),
-    background-color var(--duration-fast) var(--ease-smooth-out);
-}
-@media (hover: hover) {
-  .benefit-card:hover {
-    transform: translateY(-3px);
-    background-color: #eff4e6;
-    transition-duration: var(--duration-quick);
-  }
 }
 .benefit-card.flipped {
   flex-direction: column-reverse;
@@ -106,13 +94,6 @@
 }
 .benefit-card.flipped .benefit-screen > * {
   transform-origin: center bottom;
-}
-.benefit-card.active {
-  background: #eef6e1;
-  border-color: rgba(18, 51, 42, 0.24);
-  box-shadow:
-    0 0 0 3px rgba(182, 243, 106, 0.52),
-    0 16px 34px -12px rgba(18, 51, 42, 0.14);
 }
 .benefit-text {
   padding: 36px 32px 16px;
@@ -141,21 +122,6 @@
 .benefit-screen > * {
   transform: scale(0.76);
   transform-origin: center top;
-  transition:
-    transform var(--duration-fast) var(--ease-smooth-out),
-    filter var(--duration-fast) var(--ease-smooth-out);
-}
-.benefit-card.active .benefit-screen > * {
-  transform: scale(0.79);
-  filter: drop-shadow(0 12px 22px rgba(18, 51, 42, 0.16));
-}
-.benefit-caption {
-  text-align: center;
-  margin-top: 18px;
-  font-size: 0.875rem;
-}
-.benefit-caption b {
-  color: var(--neem);
 }
 
 /* Features Bento Grid (asymmetric 3-column layout matching reference in Kharcha palette) */
@@ -289,110 +255,77 @@
   filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.34));
 }
 
-/* Tile 2: Shop memory card + overlapping neem pill */
-.bento-memory-visual {
-  position: relative;
-  flex: 1 0 260px;
-  height: 184px;
-  display: grid;
-  place-items: center;
+/* Tile 2: Shop memory — open layout directly on surface */
+.bento-memory-open {
+  flex: 1 0 264px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 24px;
+  border-left: 1px solid rgba(18, 51, 42, 0.1);
 }
-.bento-ring {
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  border-radius: 50%;
-  border: 1px solid rgba(18, 51, 42, 0.08);
-  pointer-events: none;
-}
-.bento-memory-card {
-  position: relative;
-  z-index: 1;
-  width: 236px;
-  padding: 16px;
-  border-radius: 22px;
-  background: #ffffff;
-  border: 1px solid rgba(18, 51, 42, 0.06);
-  box-shadow: 0 14px 30px -10px rgba(18, 51, 42, 0.14);
-  transform: translateY(-22px);
-}
-.bento-memory-head {
+.bento-memory-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-.bento-memory-head i {
-  width: 34px;
-  height: 34px;
+.bento-memory-row i {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--lime-soft);
-  color: var(--neem);
+  background: var(--neem);
+  color: var(--lime);
   font-style: normal;
   font-weight: 700;
+  font-size: 0.95rem;
   display: grid;
   place-items: center;
   flex: none;
 }
-.bento-memory-head b {
+.bento-memory-row b {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   color: var(--neem);
 }
-.bento-memory-head small {
+.bento-memory-row small {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
+}
+.bento-amt {
+  margin-left: auto;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--neem);
+  font-variant-numeric: tabular-nums;
+}
+.bento-memory-divider {
+  height: 1px;
+  background: rgba(18, 51, 42, 0.09);
+  margin: 14px 0;
 }
 .bento-memory-tags {
   display: flex;
-  gap: 6px;
-  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .bento-memory-tags span {
-  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.75rem;
+  background: rgba(18, 51, 42, 0.06);
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 .bento-memory-tags span.active {
-  background: var(--lime-grad);
-  color: var(--neem);
-}
-.bento-memory-pill {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  width: 264px;
-  padding: 12px 16px;
-  border-radius: 16px;
   background: var(--neem);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 14px 28px -8px rgba(11, 35, 29, 0.36);
-}
-.bento-memory-pill small {
-  display: block;
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.68);
-}
-.bento-memory-pill b {
-  display: block;
-  font-size: 0.92rem;
-}
-.bento-memory-pill > span {
-  font-size: 0.95rem;
-  font-weight: 700;
   color: var(--lime);
-  font-variant-numeric: tabular-nums;
 }
 
-/* Tile 3: Works offline */
+/* Tile 3: Works offline — clean minimal */
 .bento-offline-icon {
   width: 48px;
   height: 48px;
@@ -412,139 +345,114 @@
   color: var(--text-muted);
   max-width: 24ch;
 }
-.bento-offline-pill {
+.bento-offline-meta {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--neem);
   margin-top: 6px;
 }
 
-/* Tile 4: Paid for someone — overlapping split tiles */
-.bento-split-visual {
-  position: relative;
-  height: 118px;
-  margin-top: 12px;
+/* Tile 4: Paid for someone — structured split ledger on neem surface */
+.bento-ledger {
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
 }
-.bento-split-card {
-  position: absolute;
-  width: 132px;
-  padding: 12px 14px;
-  border-radius: 18px;
-  background: #ffffff;
-  color: var(--neem);
-  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.28);
+.bento-ledger li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.88rem;
 }
-.bento-split-card.back {
-  left: 4px;
-  bottom: -4px;
-  transform: rotate(-6deg);
+.bento-ledger li:first-child {
+  border-top: none;
+  padding-top: 2px;
 }
-.bento-split-card.front {
-  right: 0;
-  bottom: 8px;
-  transform: rotate(3deg);
-  z-index: 2;
-}
-.bento-split-card i {
+.bento-ledger i {
   width: 26px;
   height: 26px;
   border-radius: 50%;
   font-style: normal;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   display: grid;
   place-items: center;
-  margin-bottom: 6px;
+  flex: none;
 }
-.bento-split-card i.mira {
-  background: var(--haldi-soft);
-  color: var(--neem);
-}
-.bento-split-card i.rohan {
-  background: var(--lime-soft);
-  color: var(--neem);
-}
-.bento-split-card small {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-.bento-split-card b {
-  display: block;
-  font-size: 1.05rem;
-  font-variant-numeric: tabular-nums;
-}
-.bento-split-card span {
-  display: inline-block;
-  margin-top: 2px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--credit);
-}
-
-/* Tile 5: Private by design — tilted dark vault card */
-.bento-vault-card {
-  flex: 0 0 210px;
-  padding: 18px 20px;
-  border-radius: 22px;
-  background: linear-gradient(155deg, #164034 0%, #0b231d 100%);
+.bento-ledger i.me {
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  transform: rotate(-3deg);
-  box-shadow: 0 16px 32px -10px rgba(11, 35, 29, 0.34);
 }
-.bento-vault-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+.bento-ledger i.rohan {
   background: var(--lime);
   color: var(--neem);
-  display: grid;
-  place-items: center;
-  margin-bottom: 10px;
 }
-.bento-vault-card b {
-  display: block;
-  font-size: 1.05rem;
-}
-.bento-vault-card small {
-  display: block;
-  font-size: 0.76rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.72);
-  margin-top: 4px;
-}
-
-/* Tile 6: Habits and goals — clean SVG donut panel */
-.bento-donut-card {
-  flex: 0 0 206px;
-  padding: 14px 16px;
-  border-radius: 22px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  box-shadow: 0 10px 24px -10px rgba(18, 51, 42, 0.1);
-}
-.bento-donut-head b {
-  display: block;
-  font-size: 0.85rem;
+.bento-ledger i.mira {
+  background: var(--haldi);
   color: var(--neem);
 }
-.bento-donut-head small {
-  display: block;
+.bento-ledger span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+.bento-ledger small {
   font-size: 0.7rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.54);
+  font-weight: 500;
+}
+.bento-ledger b {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+.bento-ledger b.lime-num {
+  color: var(--lime);
+}
+
+/* Tile 5: Private by design — clean direct checklist on lime surface */
+.bento-privacy-list {
+  flex: 0 0 212px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(18, 51, 42, 0.14);
+}
+.bento-privacy-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--neem);
+}
+.bento-privacy-list svg {
+  flex: none;
+  color: var(--neem);
+  opacity: 0.82;
+}
+
+/* Tile 6: Habits and goals — donut chart + legend directly on sage surface */
+.bento-donut-open {
+  flex: 0 0 212px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 .bento-donut-wrap {
   position: relative;
-  width: 118px;
-  height: 118px;
-  margin: 10px auto 2px;
+  width: 112px;
+  height: 112px;
+  flex: none;
 }
 .bento-donut {
   width: 100%;
@@ -563,9 +471,29 @@
   color: var(--text-muted);
 }
 .bento-donut-center b {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   color: var(--neem);
   font-variant-numeric: tabular-nums;
+}
+.bento-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bento-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.bento-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
 }
 
 @media (max-width: 1024px) {
@@ -587,13 +515,16 @@
     flex-direction: column;
     align-items: flex-start;
   }
-  .bento-vault-card,
-  .bento-donut-card {
-    align-self: stretch;
+  .bento-memory-open,
+  .bento-privacy-list {
+    width: 100%;
     flex: none;
-    transform: none;
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: none;
+    border-top: 1px solid rgba(18, 51, 42, 0.12);
   }
-  .bento-memory-visual {
+  .bento-donut-open {
     width: 100%;
     flex: none;
   }

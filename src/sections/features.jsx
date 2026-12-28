@@ -62,7 +62,7 @@ export function Features() {
             </div>
           </article>
 
-          {/* Tile 2: Wide top-right sage/lime-soft card */}
+          {/* Tile 2: Wide top-right sage/lime-soft card — clean surface, zero nested boxes */}
           <article className="bento-card bento-wide bento-tint">
             <div className="bento-copy">
               <h3>Shop memory</h3>
@@ -71,33 +71,27 @@ export function Features() {
                 time.
               </p>
             </div>
-            <div className="bento-memory-visual" aria-hidden="true">
-              <div className="bento-ring" />
-              <div className="bento-memory-card">
-                <div className="bento-memory-head">
-                  <i>S</i>
-                  <div>
-                    <b>Sharma Tea Stall</b>
-                    <small>9 visits this month</small>
-                  </div>
-                </div>
-                <div className="bento-memory-tags">
-                  <span className="active">Chai × 1</span>
-                  <span>Snacks</span>
-                  <span>₹20</span>
-                </div>
-              </div>
-              <div className="bento-memory-pill">
+            <div className="bento-memory-open" aria-hidden="true">
+              <div className="bento-memory-row">
+                <i>S</i>
                 <div>
-                  <small>Auto-suggested</small>
-                  <b>Chai × 1</b>
+                  <b>Sharma Tea Stall</b>
+                  <small>9 visits this month</small>
                 </div>
-                <span>₹20</span>
+                <span className="bento-amt">₹20</span>
+              </div>
+              <div className="bento-memory-divider" />
+              <div className="bento-memory-tags">
+                <span className="active">
+                  <Check size={13} /> Chai × 1
+                </span>
+                <span>Snacks</span>
+                <span>Biscuits</span>
               </div>
             </div>
           </article>
 
-          {/* Tile 3: Middle square calm card — Works offline */}
+          {/* Tile 3: Middle calm card — Works offline */}
           <article className="bento-card bento-offline bento-sage">
             <div className="bento-offline-icon" aria-hidden="true">
               <WifiOff size={22} />
@@ -107,12 +101,12 @@ export function Features() {
               Airplane mode? Keep logging payments. Only update checks need the
               internet.
             </p>
-            <div className="bento-offline-pill">
+            <span className="bento-offline-meta">
               <ShieldCheck size={14} /> 0 cloud servers
-            </div>
+            </span>
           </article>
 
-          {/* Tile 4: Right dark neem card — Paid for someone */}
+          {/* Tile 4: Right dark neem card — clean split ledger directly on surface */}
           <article className="bento-card bento-owed bento-neem">
             <div className="bento-copy">
               <h3>Paid for someone</h3>
@@ -121,22 +115,30 @@ export function Features() {
                 spending.
               </p>
             </div>
-            <div className="bento-split-visual" aria-hidden="true">
-              <div className="bento-split-card back">
-                <i className="mira">M</i>
-                <small>Owed · Mira</small>
+            <ul className="bento-ledger" aria-hidden="true">
+              <li>
+                <i className="me">Y</i>
+                <span>My share</span>
                 <b>₹200</b>
-              </div>
-              <div className="bento-split-card front">
+              </li>
+              <li>
                 <i className="rohan">R</i>
-                <small>Owed · Rohan</small>
-                <b>₹200</b>
-                <span>Dinner split</span>
-              </div>
-            </div>
+                <span>
+                  Rohan <small>Owed</small>
+                </span>
+                <b className="lime-num">₹200</b>
+              </li>
+              <li>
+                <i className="mira">M</i>
+                <span>
+                  Mira <small>Owed</small>
+                </span>
+                <b className="lime-num">₹200</b>
+              </li>
+            </ul>
           </article>
 
-          {/* Tile 5: Bottom-left bright lime gradient card — Private by design */}
+          {/* Tile 5: Bottom-left bright lime gradient — direct checklist, zero tilted box */}
           <article className="bento-card bento-bottom-left bento-lime">
             <div className="bento-copy">
               <h3>Private by design</h3>
@@ -145,16 +147,20 @@ export function Features() {
                 Kharcha server.
               </p>
             </div>
-            <div className="bento-vault-card" aria-hidden="true">
-              <div className="bento-vault-badge">
-                <LockKeyhole size={18} />
-              </div>
-              <b>Zero cloud sync</b>
-              <small>Key stays in Android’s secure storage on your device.</small>
-            </div>
+            <ul className="bento-privacy-list" aria-hidden="true">
+              <li>
+                <LockKeyhole size={15} /> Encrypted on-device
+              </li>
+              <li>
+                <Ban size={15} /> No bank login or PIN
+              </li>
+              <li>
+                <Database size={15} /> Zero cloud sync
+              </li>
+            </ul>
           </article>
 
-          {/* Tile 6: Bottom-right soft sage card — Habits and goals + donut */}
+          {/* Tile 6: Bottom-right soft sage — donut chart directly on surface */}
           <article className="bento-card bento-bottom-right bento-sage">
             <div className="bento-copy">
               <h3>
@@ -165,11 +171,7 @@ export function Features() {
                 reach 80%.
               </p>
             </div>
-            <div className="bento-donut-card" aria-hidden="true">
-              <div className="bento-donut-head">
-                <b>Monthly items</b>
-                <small>Sample breakdown</small>
-              </div>
+            <div className="bento-donut-open" aria-hidden="true">
               <div className="bento-donut-wrap">
                 <svg viewBox="0 0 120 120" className="bento-donut">
                   <circle
@@ -177,10 +179,9 @@ export function Features() {
                     cy="60"
                     r="44"
                     fill="none"
-                    stroke="#ECEFE6"
+                    stroke="#E3E8DB"
                     strokeWidth="12"
                   />
-                  {/* Food 44% */}
                   <circle
                     cx="60"
                     cy="60"
@@ -192,7 +193,6 @@ export function Features() {
                     strokeDashoffset="0"
                     strokeLinecap="round"
                   />
-                  {/* Groceries 26% */}
                   <circle
                     cx="60"
                     cy="60"
@@ -204,7 +204,6 @@ export function Features() {
                     strokeDashoffset="-126"
                     strokeLinecap="round"
                   />
-                  {/* Travel 16% */}
                   <circle
                     cx="60"
                     cy="60"
@@ -216,7 +215,6 @@ export function Features() {
                     strokeDashoffset="-200"
                     strokeLinecap="round"
                   />
-                  {/* Habits 14% */}
                   <circle
                     cx="60"
                     cy="60"
@@ -230,10 +228,24 @@ export function Features() {
                   />
                 </svg>
                 <div className="bento-donut-center">
-                  <small>This month</small>
+                  <small>Monthly</small>
                   <b>₹8,440</b>
                 </div>
               </div>
+              <ul className="bento-legend">
+                <li>
+                  <i style={{ background: "#4E9F6F" }} /> Food
+                </li>
+                <li>
+                  <i style={{ background: "#C9853A" }} /> Groceries
+                </li>
+                <li>
+                  <i style={{ background: "#3F7FBF" }} /> Travel
+                </li>
+                <li>
+                  <i style={{ background: "#C25A7C" }} /> Habits
+                </li>
+              </ul>
             </div>
           </article>
         </div>

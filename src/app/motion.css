@@ -38,24 +38,9 @@
   .scene .hero-coin > * {
     animation-duration: 5.6s;
   }
-  /* Subtle 2px lime scroll progress hairline clipped cleanly inside the nav pill */
-  .navpill::after {
-    content: "";
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 0;
-    height: 2px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, rgba(182, 243, 106, 0.35), var(--lime));
-    transform-origin: left;
-    transform: scaleX(var(--scroll-p, 0));
-    pointer-events: none;
-    will-change: transform;
-  }
   .phone-back,
   .phone-front,
-  .feature-center-phone,
+  .bento-phone,
   .plan-phone {
     will-change: transform;
   }
@@ -119,9 +104,6 @@
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .navpill::after {
-    display: none;
   }
   .marquee {
     overflow: auto;

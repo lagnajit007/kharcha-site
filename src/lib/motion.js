@@ -4,25 +4,6 @@ import { initSmoothScroll } from "./smooth-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function navProgress() {
-  const pill = document.querySelector(".navpill");
-  if (!pill) return;
-  gsap.fromTo(
-    pill,
-    { "--scroll-p": 0 },
-    {
-      "--scroll-p": 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: 0,
-        end: "max",
-        scrub: 0.2,
-      },
-    },
-  );
-}
-
 function revealHeadings() {
   gsap.utils.toArray("[data-reveal]").forEach((el) => {
     gsap.from(el, {
@@ -259,7 +240,6 @@ export function setup() {
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     const destroy = initSmoothScroll();
-    navProgress();
 
     if (home) {
       revealHeadings();

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { DownloadButton } from "../release";
@@ -51,13 +51,28 @@ export function MobileMenuSheet() {
 }
 
 export function NavPill() {
-  const [active, set] = useState(""),
-    [small, tighten] = useState(false);
+  const [active, setActive] = useState("");
+  const [small, setSmall] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
+    lastY.current = window.scrollY;
     function update() {
-      tighten(scrollY > 80);
-      set(
+      const y = window.scrollY;
+      setSmall(y > 80);
+
+      const delta = y - lastY.current;
+      if (y < 80) {
+        setHidden(false);
+      } else if (delta > 6) {
+        setHidden(true);
+      } else if (delta < -4) {
+        setHidden(false);
+      }
+      lastY.current = y;
+
+      setActive(
         links.find(([id]) => {
           const b = document.getElementById(id)?.getBoundingClientRect();
           return (
@@ -72,7 +87,7 @@ export function NavPill() {
   }, []);
 
   return (
-    <header className={small ? "tight" : ""}>
+    <header className={`${small ? "tight" : ""} ${hidden ? "nav-hidden" : ""}`.trim()}>
       <nav className="navpill" aria-label="Main">
         <Brand />
         <div className="navlinks">
