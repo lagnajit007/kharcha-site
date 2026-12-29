@@ -3,6 +3,27 @@ export const SIGNING_CERT_SHA256 =
 
 export const RELEASES = [
   {
+    "tag": "v1.0.0",
+    "name": "Kharcha v1.0.0",
+    "versionCode": 9,
+    "date": "30 Dec 2026",
+    "sizeMb": "83.7 MB",
+    "sha256": "4bbdb88c09c5b7b96ff8ac0372227c57c264450050ef005b6f9cff8f26f618ed",
+    "prerelease": false,
+    "latest": true,
+    "summary": "Release Date: 30 December 2026",
+    "changes": [
+      "scripts/verify-release-manifests.ps1 (package ID, versionName=1.0.0, versionCode=9, allowBackup=false, cleartext disabled, capture permissions isolated to sideload).",
+      "apksigner verify --verbose --print-certs (V2 signature valid).",
+      "aapt2 dump xmltree confirming kharcha.receiptOcr=false in release builds.",
+      "Cohesive v4 visual system: Edge-to-edge OverviewWash gradient in light and dark modes, 22px screen-title header hierarchy (registered in tailwind-merge), generous spacing, and smooth GPU-composited DockFade behind the floating capsule dock.",
+      "Clean empty states: Empty Home and Payments screens show only the illustration, heading, sub-heading, and action button (no ₹0 hero, month picker, or filter bar until data exists).",
+      "Consolidated Payments filters & day cards: Single 48×48 circular icon-only filter button beside the search bar opening a section-wise FilterSheet (Status, Date range, Type, Categories, Merchant, Amount with ₹500+, Payment app), plus rounded day-group cards matching Home.",
+      "Keypad-first Add Payment & seamless sheets: Instant amount keypad, quick amounts, Paid via pills, collapsed \"Shop, items and notes\" row with chevron, and matched surfaceClassName sheet backgrounds eliminating top-strip seams on Add payment and Tag Sheet.",
+      "Active-week Monthly Recap chart: WeeklySpend redesigned with capsule tracks, rounded lime fills, aligned Y-axis ticks, and automatic shift to the latest active 7-day window when the last 7 calendar days have zero spend."
+    ]
+  },
+  {
     "tag": "v1.0.0-beta.3",
     "name": "Kharcha 1.0.0-beta.3",
     "versionCode": 6,
@@ -10,7 +31,7 @@ export const RELEASES = [
     "sizeMb": "83.8 MB",
     "sha256": "023bec3cf1b5fa40a946f09715c5abd6e9c67ac08dbd6d379f779d350eaa842b",
     "prerelease": false,
-    "latest": true,
+    "latest": false,
     "summary": "Kharcha Android Beta (1.0.0-beta.3, versionCode 6) refines the six core screens (Home, Payments, Items, Add payment, Payment detail, and Owed to me) with calmer hierarchy, clear dark-mode separation, and unified navigation.",
     "changes": [
       "Docked center lime + button in Home · Payments · [+] · Items navigation (replaces the floating + Add payment pill).",
