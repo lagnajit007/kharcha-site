@@ -3,59 +3,61 @@ export const SIGNING_CERT_SHA256 =
 
 export const RELEASES = [
   {
-    tag: "v1.0.0-beta.3",
-    name: "Kharcha 1.0.0-beta.3",
-    versionCode: 6,
-    date: "7 Dec 2026",
-    sizeMb: "83.8 MB",
-    sha256:
-      "023bec3cf1b5fa40a946f09715c5abd6e9c67ac08dbd6d379f779d350eaa842b",
-    latest: true,
-    summary:
-      "Refines the six core screens (Home, Payments, Items, Add payment, Payment detail, and Owed to me) with calmer hierarchy, clear dark-mode separation, and unified navigation.",
-    changes: [
+    "tag": "v1.0.0-beta.3",
+    "name": "Kharcha 1.0.0-beta.3",
+    "versionCode": 6,
+    "date": "7 Dec 2026",
+    "sizeMb": "83.8 MB",
+    "sha256": "023bec3cf1b5fa40a946f09715c5abd6e9c67ac08dbd6d379f779d350eaa842b",
+    "prerelease": false,
+    "latest": true,
+    "summary": "Kharcha Android Beta (1.0.0-beta.3, versionCode 6) refines the six core screens (Home, Payments, Items, Add payment, Payment detail, and Owed to me) with calmer hierarchy, clear dark-mode separation, and unified navigation.",
+    "changes": [
       "Docked center lime + button in Home · Payments · [+] · Items navigation (replaces the floating + Add payment pill).",
-      "Home MoneyCard with inline month picker, day pace and previous-month comparison pill, elapsed progress bar, Owed to me card with settlement timeline, comparison deltas on stat tiles, and compact 5-row Recent list.",
-      "Payments All | To tag segmented filter with haldi badge, neutral current-month chip, day spent totals, and swipe actions (Owed and 5-second undoable Delete).",
+      "Home MoneyCard with inline month picker, day pace / previous-month comparison pill, elapsed progress bar, Owed to me card with settlement timeline, comparison deltas on stat tiles, and compact 5-row Recent list.",
+      "Payments All | To tag segmented filter with haldi badge, neutral current-month chip, ₹X spent day totals, and swipe actions (Owed and 5-second undoable Delete).",
       "Items 5-segment progress card, Items | Categories segmented toggle, clean share percentage bars, and local 3D clay empty/locked illustrations.",
-      "Redesigned Add payment, Payment detail, and Owed to me sheets with dashed hairline dividers, live payee autocomplete, uniform 56dp rows (Paid with, Date, Note), header menu delete with Undo, and elbow split tree.",
-      "Delayed 400ms skeletons, 160ms month-switch fade, and cancellable inline SMS import progress row.",
-    ],
+      "Redesigned Add payment, Payment detail, and Owed to me sheets with dashed hairline dividers, live payee autocomplete, uniform 56dp rows (Paid with, Date, Note), header menu delete with Undo, and Linear-style 1px elbow split tree.",
+      "Delayed 400ms skeletons, 160ms month-switch fade, and cancellable inline SMS import progress row."
+    ]
   },
   {
-    tag: "v1.0.0-beta.2",
-    name: "Kharcha 1.0.0-beta.2",
-    versionCode: 5,
-    date: "7 Dec 2026",
-    sizeMb: "83.7 MB",
-    sha256:
-      "8562be03e6ff30e4b276b3342e9588073199208427b48bea61c032b4ccc16863",
-    latest: false,
-    summary:
-      "Adds encrypted 12-word recovery phrase backups, bank statement CSV import, and quick itemized split flows.",
-    changes: [
-      "Encrypted .kharcha backup via 12-word BIP-39 recovery phrase (with 3-word confirm) or password, one-tap Android Share Sheet export, SAF folder backup warnings, 5-failure restore cooldown, and CSV statement rebuild fallback.",
-      "Running (bank, last4) balance-gap alerts on Home, battery optimization helper, and Indian bank statement CSV import.",
-      "Linear-style vertical ItemSplitTree inside Add payment & Payment detail, ranked 3 suggested item chips + searchable More picker, collapsible notes, and capped day groups on Payments.",
-      "Contextual 1-line headers, swipeable 3-step Welcome carousel (Replay intro), 5-second undoable shop/item merges, backup reminder nudges, and Quick Settings tile.",
-    ],
+    "tag": "v1.0.0-beta.2",
+    "name": "Kharcha 1.0.0-beta.2",
+    "versionCode": null,
+    "date": "7 Dec 2026",
+    "sizeMb": "83.7 MB",
+    "sha256": "8562be03e6ff30e4b276b3342e9588073199208427b48bea61c032b4ccc16863",
+    "prerelease": false,
+    "latest": false,
+    "summary": "Direct offline + local bank SMS capture APK for Android (\u0007pp.kharcha.android).",
+    "changes": [
+      "12-word BIP-39 recovery phrase backup & share-sheet export (Spec 08): Encrypted .kharcha backup via 12-word phrase (with 3-word confirm) or password, one-tap Android Share Sheet export, SAF folder backup warnings, 5-failure restore cooldown, and CSV statement rebuild fallback.",
+      "Capture fallbacks & bank CSV import (Spec 05): Running (bank, last4) balance-gap alerts on Home, battery optimization helper, and Indian bank statement CSV import.",
+      "Itemized split tree & quick payment UX (Specs 03–04): Linear-style vertical ItemSplitTree inside Add payment & Payment detail, ranked 3 suggested item chips + searchable More picker, collapsible notes, and capped day groups on Payments.",
+      "Navigation, swipeable onboarding & micro-craft (Specs 01–02, 07): Contextual 1-line headers, swipeable 3-step Welcome carousel (Replay intro), 5-second undoable shop/item merges, backup reminder nudges, and Quick Settings tile.",
+      "APK Size: 87,786,703 bytes (83.72 MB)"
+    ]
   },
   {
-    tag: "v1.0.0-beta.1",
-    name: "Kharcha 1.0.0-beta.1",
-    versionCode: 4,
-    date: "6 Dec 2026",
-    sizeMb: "83.6 MB",
-    sha256:
-      "9f1f5897dbf220c7d19e863f1abe8609e811799b1925f574c11cced5516e2a92",
-    latest: false,
-    summary:
-      "First public direct-sideload Android beta with optional on-device bank SMS capture, encrypted local storage, and itemized splits.",
-    changes: [
-      "Optional local bank/UPI SMS parsing (READ_SMS, RECEIVE_SMS) and 15-column CSV export with Category and Source.",
-      "Fast manual payment entry with focused numeric amount, last-used UPI app preselected, shop chips, 1-tap item chips, optional Evening check-in reminder (off by default), and dismissible 3-day SMS-gap prompt.",
-      "Visual parent-to-share Split Expense tree with live balance status, Split equally counter, Add person, explicit paise remainder handling, and 5-second Undo snackbar.",
-      "Encrypted SQLCipher DB, Argon2id + AES-256-GCM .kharcha backups, FLAG_SECURE, reboot-safe PIN lockout throttling, spoken rupee formatting, and clean 200% font scaling.",
-    ],
-  },
+    "tag": "v1.0.0-beta.1",
+    "name": "Kharcha Android 1.0.0-beta.1",
+    "versionCode": null,
+    "date": "7 Dec 2026",
+    "sizeMb": "83.6 MB",
+    "sha256": "9f1f5897dbf220c7d19e863f1abe8609e811799b1925f574c11cced5516e2a92",
+    "prerelease": false,
+    "latest": false,
+    "summary": "1. Download Kharcha.apk on Android and open it. Allow Install unknown apps for your browser or Files app if prompted.",
+    "changes": [
+      "SHA-256 (Kharcha.apk): 9f1f5897dbf220c7d19e863f1abe8609e811799b1925f574c11cced5516e2a92",
+      "APK Size: 87,706,835 bytes (~83.6 MB)",
+      "On-device Bank SMS capture (optional) & CSV export: Direct sideload release enables local bank/UPI SMS parsing (READ_SMS, RECEIVE_SMS) and 15-column CSV export (Category and Source included).",
+      "Capture-gap UX: Fast manual payment entry (focused numeric amount, last-used UPI app preselected, shop chips, 1-tap item chips), optional Evening check-in reminder (off by default), and calm dismissible 3-day SMS-gap prompt on Home.",
+      "Redesigned Split Expense tree: Visual parent-to-share tree with live balance status, Split equally people counter, Add person, explicit paise remainder handling, itemized recovery action, and 5-second Undo snackbar.",
+      "Security & Accessibility fixes: Encrypted SQLCipher DB, Argon2id + AES-256-GCM .kharcha backups, FLAG_SECURE, reboot-safe PIN lockout throttling, hidden Android LockScreen accessibility subtree, spoken rupee formatting, and clean 200% font scaling.",
+      "Permissions: READ_SMS & RECEIVE_SMS are optional and only parsed locally if you opt in. POST_NOTIFICATIONS powers optional reminders/prompts. USE_BIOMETRIC supports optional App Lock. INTERNET is used only when you tap Check for updates or Send feedback.",
+      "Known limitations: Tested on V2511 (Android 16); budget/low-RAM (<= 3 GB RAM) multi-device verification and live TalkBack audio cadence review are pending external hardware/owner checks (see docs/BLOCKED.md)."
+    ]
+  }
 ];

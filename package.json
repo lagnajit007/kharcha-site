@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "node scripts/assets.mjs && next dev",
-    "build": "node scripts/assets.mjs && next build && node scripts/preload.mjs",
+    "build": "node scripts/sync-releases.mjs && node scripts/assets.mjs && next build && node scripts/preload.mjs",
     "lint": "next lint --dir src/app --dir src/components --dir src/demos --dir src/sections --dir src/lib --dir src/content",
     "preview": "node scripts/preview.mjs"
   },
