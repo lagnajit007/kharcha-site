@@ -3,6 +3,27 @@ export const SIGNING_CERT_SHA256 =
 
 export const RELEASES = [
   {
+    "tag": "v1.0.2",
+    "name": "Kharcha v1.0.2",
+    "versionCode": 11,
+    "date": "30 Dec 2026",
+    "sizeMb": "83.5 MB",
+    "sha256": "84a505b7466613ea1906b13439758175024f314dfb360bf34cb57e0aeb1771ef",
+    "prerelease": false,
+    "latest": true,
+    "summary": "Polish and UX release building on v1.0.1 (versionCode 10). No database schema migrations — existing encrypted data and backups upgrade seamlessly in place.",
+    "changes": [
+      "Interactive Home NoticeStack (9d76bf1, 0e0c68e, 713740e): Stacked notice deck with 12 dp upward peeking edges in light & dark mode, X and horizontal swipe-to-dismiss with slide+fade exit, smooth spring promotion of the next card, long-press / tap-to-expand vertical list, quiet unified <TextButton chevron> actions, and per-month recap banner dismiss.",
+      "Smooth Sheets & Inline Split Editing (9c40226):",
+      "Clean 32 dp top clipping on Add payment, Tag sheet, and Payment details.",
+      "Replaced Payment details overflow menu with a circular Delete button beside Edit (soft-delete with 5 s Undo).",
+      "Inline editable ItemSplitTree inside Payment details (+ Split into items, Edit split, row removal, + New item).",
+      "Removed trailing three-dots menus from Payments tab rows for balanced alignment.",
+      "Replaced nested New person modal in OwedForm with an inline card.",
+      "Unrecognised SMS Resolution (9c40226): \"Add by hand\" pre-fills the SMS date & snippet preview, clears the message on Save (and restores on Undo), and leaves it untouched on Cancel."
+    ]
+  },
+  {
     "tag": "v1.0.1",
     "name": "Kharcha v1.0.1",
     "versionCode": 10,
@@ -10,7 +31,7 @@ export const RELEASES = [
     "sizeMb": "83.5 MB",
     "sha256": "a2a117f79824725646b9b96602ef2aa3a43c22514de10e482cef95657dffca10",
     "prerelease": false,
-    "latest": true,
+    "latest": false,
     "summary": "Production polish release building on v1.0.0 (versionCode 9). No database schema migrations — existing encrypted data and backups upgrade seamlessly in place.",
     "changes": [
       "New Brand Icons & Wise-Inspired Splash: Normalized rupee mark, Android adaptive & monochrome themed icons, and crisp light/dark splash reveal with reduced-motion support (d2b5e1d).",
