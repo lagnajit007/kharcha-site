@@ -13,7 +13,7 @@ export function FaqAccordion() {
         if (val) trackEvent("faq_open");
       }}
     >
-      {faq.slice(0, 6).map(([q, a], i) => {
+      {faq.map(([q, a], i) => {
         const answer =
           i === 7 && live("alerts")
             ? a.replace("are being added", "are supported")
@@ -22,7 +22,7 @@ export function FaqAccordion() {
           <Accordion.Item key={q} value={q}>
             <Accordion.Header>
               <Accordion.Trigger>
-                <span>0{i + 1}</span>
+                <span>{String(i + 1).padStart(2, "0")}</span>
                 {q}
                 <ChevronDown size={20} />
               </Accordion.Trigger>

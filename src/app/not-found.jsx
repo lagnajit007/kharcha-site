@@ -1,5 +1,10 @@
 import { Button } from "@/components/ui";
 import { DownloadButton } from "@/components/release";
+
+export const metadata = {
+  title: "Page not found — Kharcha",
+};
+
 export default function Missing() {
   return (
     <div className="guide container-k text-center">

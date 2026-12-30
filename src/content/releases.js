@@ -11,16 +11,16 @@ export const RELEASES = [
     "sha256": "4bbdb88c09c5b7b96ff8ac0372227c57c264450050ef005b6f9cff8f26f618ed",
     "prerelease": false,
     "latest": true,
-    "summary": "Release Date: 30 December 2026",
+    "summary": "Package ID: app.kharcha.android",
     "changes": [
-      "scripts/verify-release-manifests.ps1 (package ID, versionName=1.0.0, versionCode=9, allowBackup=false, cleartext disabled, capture permissions isolated to sideload).",
-      "apksigner verify --verbose --print-certs (V2 signature valid).",
-      "aapt2 dump xmltree confirming kharcha.receiptOcr=false in release builds.",
       "Cohesive v4 visual system: Edge-to-edge OverviewWash gradient in light and dark modes, 22px screen-title header hierarchy (registered in tailwind-merge), generous spacing, and smooth GPU-composited DockFade behind the floating capsule dock.",
       "Clean empty states: Empty Home and Payments screens show only the illustration, heading, sub-heading, and action button (no ₹0 hero, month picker, or filter bar until data exists).",
       "Consolidated Payments filters & day cards: Single 48×48 circular icon-only filter button beside the search bar opening a section-wise FilterSheet (Status, Date range, Type, Categories, Merchant, Amount with ₹500+, Payment app), plus rounded day-group cards matching Home.",
       "Keypad-first Add Payment & seamless sheets: Instant amount keypad, quick amounts, Paid via pills, collapsed \"Shop, items and notes\" row with chevron, and matched surfaceClassName sheet backgrounds eliminating top-strip seams on Add payment and Tag Sheet.",
-      "Active-week Monthly Recap chart: WeeklySpend redesigned with capsule tracks, rounded lime fills, aligned Y-axis ticks, and automatic shift to the latest active 7-day window when the last 7 calendar days have zero spend."
+      "Active-week Monthly Recap chart: WeeklySpend redesigned with capsule tracks, rounded lime fills, aligned Y-axis ticks, and automatic shift to the latest active 7-day window when the last 7 calendar days have zero spend.",
+      "Immediate Items breakdowns: Unlocks once 1 payment is tagged (with a quiet hint until 5 are tagged), keeping Shops, Apps, Goals, and habit limits accessible without hiding real data.",
+      "Local privacy & release bridge: Encrypted SQLCipher DB, Argon2id + AES-256-GCM .kharcha backups, app lock with PIN/biometrics and FLAG_SECURE, and GitHub Actions release dispatch bridging lagnajit007/kharcha with lagnajit007/kharcha-site.",
+      "Jest: 73/74 suites (368/369 tests) in parallel (perf.test.ts: homeMs: 47 ms, searchMs: 29 ms, receiptMs: 11 ms, sms1000Ms: 4,887 ms, home20kMs: 56 ms, search20kMs: 85 ms). src/capture/ingest.test.ts passed 21/21 in 6,030 ms in isolation."
     ]
   },
   {
@@ -51,13 +51,12 @@ export const RELEASES = [
     "sha256": "8562be03e6ff30e4b276b3342e9588073199208427b48bea61c032b4ccc16863",
     "prerelease": false,
     "latest": false,
-    "summary": "Direct offline + local bank SMS capture APK for Android (\u0007pp.kharcha.android).",
+    "summary": "Direct offline + local bank SMS capture APK for Android (app.kharcha.android).",
     "changes": [
       "12-word BIP-39 recovery phrase backup & share-sheet export (Spec 08): Encrypted .kharcha backup via 12-word phrase (with 3-word confirm) or password, one-tap Android Share Sheet export, SAF folder backup warnings, 5-failure restore cooldown, and CSV statement rebuild fallback.",
       "Capture fallbacks & bank CSV import (Spec 05): Running (bank, last4) balance-gap alerts on Home, battery optimization helper, and Indian bank statement CSV import.",
       "Itemized split tree & quick payment UX (Specs 03–04): Linear-style vertical ItemSplitTree inside Add payment & Payment detail, ranked 3 suggested item chips + searchable More picker, collapsible notes, and capped day groups on Payments.",
-      "Navigation, swipeable onboarding & micro-craft (Specs 01–02, 07): Contextual 1-line headers, swipeable 3-step Welcome carousel (Replay intro), 5-second undoable shop/item merges, backup reminder nudges, and Quick Settings tile.",
-      "APK Size: 87,786,703 bytes (83.72 MB)"
+      "Navigation, swipeable onboarding & micro-craft (Specs 01–02, 07): Contextual 1-line headers, swipeable 3-step Welcome carousel (Replay intro), 5-second undoable shop/item merges, backup reminder nudges, and Quick Settings tile."
     ]
   },
   {
@@ -72,7 +71,6 @@ export const RELEASES = [
     "summary": "1. Download Kharcha.apk on Android and open it. Allow Install unknown apps for your browser or Files app if prompted.",
     "changes": [
       "SHA-256 (Kharcha.apk): 9f1f5897dbf220c7d19e863f1abe8609e811799b1925f574c11cced5516e2a92",
-      "APK Size: 87,706,835 bytes (~83.6 MB)",
       "On-device Bank SMS capture (optional) & CSV export: Direct sideload release enables local bank/UPI SMS parsing (READ_SMS, RECEIVE_SMS) and 15-column CSV export (Category and Source included).",
       "Capture-gap UX: Fast manual payment entry (focused numeric amount, last-used UPI app preselected, shop chips, 1-tap item chips), optional Evening check-in reminder (off by default), and calm dismissible 3-day SMS-gap prompt on Home.",
       "Redesigned Split Expense tree: Visual parent-to-share tree with live balance status, Split equally people counter, Add person, explicit paise remainder handling, itemized recovery action, and 5-second Undo snackbar.",

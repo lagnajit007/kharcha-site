@@ -19,8 +19,14 @@ function formatDate(iso) {
   }
 }
 
+function sanitizeText(str = "") {
+  return str
+    .replace(/\u0007/g, "a")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+}
+
 function parseBody(body = "") {
-  const clean = body.replace(/\r/g, "");
+  const clean = sanitizeText(body).replace(/\r/g, "");
   const lines = clean.split("\n");
   const bullets = [];
   let summary = "";
@@ -30,11 +36,20 @@ function parseBody(body = "") {
     if (!line) continue;
     if (/^[-*]\s+/.test(line)) {
       const text = line.replace(/^[-*]\s+/, "").replace(/\*\*/g, "").replace(/`/g, "");
-      if (text.length > 10 && !/^(Direct APK|Package ID|APK SHA-256|Signing cert)/i.test(text)) {
+      if (
+        text.length > 10 &&
+        !/^(Direct APK|Package ID|APK SHA-256|APK Size|Signing cert|scripts\/|apksigner\s|aapt2\s|npm run\s)/i.test(text)
+      ) {
         bullets.push(text);
       }
-    } else if (!summary && !line.startsWith("#") && !line.startsWith("Updating from") && !line.startsWith("Download ")) {
-      summary = line.replace(/\*\*/g, "").replace(/`/g, "");
+    } else if (!summary && !line.startsWith("#")) {
+      const text = line.replace(/\*\*/g, "").replace(/`/g, "");
+      if (
+        text &&
+        !/^(Updating from|Download |Release Date:)/i.test(text)
+      ) {
+        summary = text;
+      }
     }
   }
 

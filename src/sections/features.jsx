@@ -1,7 +1,6 @@
 import {
   Container,
   Eyebrow,
-  Illustration,
   StatusPill,
 } from "@/components/base";
 import { Demo } from "@/demos";
@@ -160,7 +159,7 @@ export function Features() {
             </ul>
           </article>
 
-          {/* Tile 6: Bottom-right soft sage — donut chart directly on surface */}
+          {/* Tile 6: Bottom-right soft sage — interactive ItemBudgetCard (Demo C2) */}
           <article className="bento-card bento-bottom-right bento-sage">
             <div className="bento-copy">
               <h3>
@@ -171,137 +170,9 @@ export function Features() {
                 reach 80%.
               </p>
             </div>
-            <div className="bento-donut-open" aria-hidden="true">
-              <div className="bento-donut-wrap">
-                <svg viewBox="0 0 120 120" className="bento-donut">
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="44"
-                    fill="none"
-                    stroke="#E3E8DB"
-                    strokeWidth="12"
-                  />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="44"
-                    fill="none"
-                    stroke="#4E9F6F"
-                    strokeWidth="12"
-                    strokeDasharray="116 276.5"
-                    strokeDashoffset="0"
-                    strokeLinecap="round"
-                  />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="44"
-                    fill="none"
-                    stroke="#C9853A"
-                    strokeWidth="12"
-                    strokeDasharray="64 276.5"
-                    strokeDashoffset="-126"
-                    strokeLinecap="round"
-                  />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="44"
-                    fill="none"
-                    stroke="#3F7FBF"
-                    strokeWidth="12"
-                    strokeDasharray="36 276.5"
-                    strokeDashoffset="-200"
-                    strokeLinecap="round"
-                  />
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="44"
-                    fill="none"
-                    stroke="#C25A7C"
-                    strokeWidth="12"
-                    strokeDasharray="24 276.5"
-                    strokeDashoffset="-246"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <div className="bento-donut-center">
-                  <small>Monthly</small>
-                  <b>₹8,440</b>
-                </div>
-              </div>
-              <ul className="bento-legend">
-                <li>
-                  <i style={{ background: "#4E9F6F" }} /> Food
-                </li>
-                <li>
-                  <i style={{ background: "#C9853A" }} /> Groceries
-                </li>
-                <li>
-                  <i style={{ background: "#3F7FBF" }} /> Travel
-                </li>
-                <li>
-                  <i style={{ background: "#C25A7C" }} /> Habits
-                </li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function Highlights() {
-  return (
-    <section
-      id="highlights"
-      className="section"
-      aria-labelledby="highlights-title"
-    >
-      <Container>
-        <div data-reveal className="heading">
-          <Eyebrow>Intelligence</Eyebrow>
-          <h2 id="highlights-title">
-            <span className="muted-line">Smart by</span>{" "}
-            <span>learning.</span>
-          </h2>
-        </div>
-
-        <div className="highlights-grid">
-          <article className="highlight-card">
-            <div className="highlight-media tone-pastel-1">
-              <Illustration name="feature-memory" />
-            </div>
-            <h3>Shop memory</h3>
-            <p>
-              Nine visits to Sharma Tea Stall? Kharcha already knows to suggest
-              Chai before you type.
-            </p>
-          </article>
-
-          <article className="highlight-card">
-            <div className="highlight-media tone-pastel-2">
+            <div className="bento-c2-wrap">
               <Demo name="C2" />
             </div>
-            <h3>Item budgets</h3>
-            <p>
-              Set separate limits for coffee, metro, or snacks so small habits
-              don’t surprise you.
-            </p>
-          </article>
-
-          <article className="highlight-card">
-            <div className="highlight-media tone-pastel-3">
-              <Illustration name="feature-private" />
-            </div>
-            <h3>On-device vault</h3>
-            <p>
-              Everything stays encrypted on your phone with zero cloud sync.
-              Your data is actually yours.
-            </p>
           </article>
         </div>
       </Container>
@@ -315,10 +186,10 @@ export function PlanCard() {
       <Container>
         <div className="plan-split">
           <div className="plan-side plan-light">
-            <Eyebrow>Free while in beta</Eyebrow>
+            <Eyebrow>Free · Android</Eyebrow>
             <div className="plan-price">
               <strong>₹0</strong>
-              <span>/ forever in beta</span>
+              <span>/ free to use</span>
             </div>
             <ul className="plan-list">
               <li>

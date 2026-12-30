@@ -1,5 +1,4 @@
-import { Container, Eyebrow, StatusPill, exists } from "@/components/base";
-import { GalleryTrack } from "@/components/gallery";
+import { Container, Eyebrow, StatusPill } from "@/components/base";
 import { CONFIG as c } from "@/content/config";
 
 const apps = [
@@ -64,45 +63,6 @@ export function Connect() {
   );
 }
 
-export function Gallery() {
-  const shots = [
-    "Home",
-    "Tag sheet",
-    "Payments",
-    "Items",
-    "Owed to me",
-    "Backup",
-  ]
-    .map((label) => [
-      label,
-      "/screens/" + label.toLowerCase().replaceAll(" ", "-") + ".png",
-    ])
-    .filter(([, src]) => exists(src));
-  return shots.length ? (
-    <section id="screens" className="section" aria-labelledby="screens-title">
-      <Container>
-        <div data-reveal className="heading">
-          <Eyebrow>Real screens</Eyebrow>
-          <h2 id="screens-title">Inside Kharcha</h2>
-        </div>
-        <GalleryTrack>
-          {shots.map(([label, src]) => (
-            <figure key={src}>
-              <img
-                draggable={false}
-                src={src}
-                alt={"Kharcha " + label}
-                loading="lazy"
-              />
-              <figcaption>{label}</figcaption>
-            </figure>
-          ))}
-        </GalleryTrack>
-      </Container>
-    </section>
-  ) : null;
-}
-
 export function Reads() {
   return (
     <div className="pair">
@@ -111,8 +71,8 @@ export function Reads() {
         <ul>
           <li>Bank and UPI SMS, only with permission.</li>
           <li>
-            Optional UPI app alerts through Android notification access.{" "}
-            <StatusPill id="alerts" />
+            Optional UPI app alerts through Android notification access
+            (planned for a future release).
           </li>
         </ul>
       </div>

@@ -1,7 +1,7 @@
 export const CONFIG = {
   siteName: "Kharcha",
-  siteUrl: "https://kharcha.vercel.app",
-  launchState: "beta", // "beta" | "prelaunch" | "live"
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "",
+  launchState: "live", // "beta" | "prelaunch" | "live"
   apkUrl:
     "https://github.com/lagnajit007/kharcha/releases/latest/download/Kharcha.apk",
   releasesUrl: "https://github.com/lagnajit007/kharcha/releases/latest",

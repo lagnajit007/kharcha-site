@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="columns">
           <div>
             <Brand />
-            <p>Kharcha. Free while in beta. Android only for now.</p>
+            <p>Kharcha. Free to use. Android only for now.</p>
           </div>
           <div>
             <b>Product</b>

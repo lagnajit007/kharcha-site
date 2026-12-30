@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@source "../app";
 @source "../sections";
 @source "../components";
 @import "./tokens.css";
@@ -291,7 +292,7 @@ header:focus-within {
   font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: -0.04em;
-  min-height: 38px;
+  min-height: 44px;
   color: var(--neem);
 }
 .brand img {
@@ -402,8 +403,8 @@ header:focus-within {
   background: none;
   border: none;
   padding: 0;
-  min-height: 0;
-  min-width: 0;
+  min-height: 44px;
+  min-width: 44px;
   font-size: 0.88rem;
   color: var(--text-muted);
   text-decoration: underline;

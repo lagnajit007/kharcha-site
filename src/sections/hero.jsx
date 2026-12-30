@@ -62,7 +62,7 @@ export function Hero() {
           ))}
           <div className="hero-phones">
             <div className="phone-back" aria-hidden="true">
-              <Demo name="B" step={2} />
+              <Demo name="B" step={1} />
             </div>
             <div className="phone-front">
               <Demo name="A" />

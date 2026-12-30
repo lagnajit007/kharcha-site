@@ -1,7 +1,7 @@
 export const faq = [
   [
     "Is Kharcha really free?",
-    "Yes — completely free while in beta, with no ads and no subscription. If pricing ever changes, we’ll share it here first.",
+    "Yes — free to use, with no ads and no subscription. If pricing ever changes, we’ll share it here first.",
   ],
   [
     "Does Kharcha see my bank account or passwords?",
@@ -13,7 +13,7 @@ export const faq = [
   ],
   [
     "Why isn’t Kharcha on the Play Store?",
-    "Google Play limits apps that read SMS, so beta builds live on GitHub for now. A Play version without SMS reading may follow later.",
+    "Google Play limits apps that read SMS, so Android releases live on GitHub for now. A Play version without SMS reading may follow later.",
   ],
   [
     "Is the APK safe to install?",

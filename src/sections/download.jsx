@@ -1,9 +1,10 @@
 import { Download, Settings, Smartphone, MessageSquare } from "lucide-react";
 import { steps } from "@/content/copy";
 import { CONFIG, launch } from "@/content/config";
+import { RELEASES } from "@/content/releases";
 import { Container, Eyebrow } from "@/components/base";
 import { Button } from "@/components/ui";
-import { DownloadButton } from "@/components/release";
+import { DownloadButton, CopyButton } from "@/components/release";
 import { GithubMark } from "@/components/github-mark";
 import { WaitlistForm } from "@/components/waitlist-form";
 
@@ -53,19 +54,39 @@ export function GetStarted({ guide = false }) {
         <Stepper guide={guide} />
 
         {launch.showDownload ? (
-          <div className="steps-cta-row">
-            <DownloadButton />
-            {guide ? (
-              <Button variant="secondary" href={CONFIG.repoUrl}>
-                <GithubMark />
-                View on GitHub
-              </Button>
-            ) : (
-              <Button variant="secondary" href="/install/">
-                Full install guide
-              </Button>
+          <>
+            <div className="steps-cta-row">
+              <DownloadButton />
+              {guide ? (
+                <Button variant="secondary" href={CONFIG.repoUrl}>
+                  <GithubMark />
+                  View on GitHub
+                </Button>
+              ) : (
+                <Button variant="secondary" href="/install/">
+                  Full install guide
+                </Button>
+              )}
+            </div>
+            {RELEASES[0] && (
+              <div className="download-meta-strip">
+                <span>
+                  {RELEASES[0].tag} · {RELEASES[0].sizeMb} · {CONFIG.minAndroid}
+                </span>
+                {RELEASES[0].sha256 && (
+                  <div className="download-meta-hash">
+                    <span className="hash-preview">
+                      SHA-256: <code>{RELEASES[0].sha256.slice(0, 12)}…{RELEASES[0].sha256.slice(-8)}</code>
+                    </span>
+                    <CopyButton
+                      value={RELEASES[0].sha256}
+                      label="Copy SHA-256"
+                    />
+                  </div>
+                )}
+              </div>
             )}
-          </div>
+          </>
         ) : (
           <div id="waitlist" className="waitlist-section">
             <WaitlistForm idPrefix="prelaunch" />

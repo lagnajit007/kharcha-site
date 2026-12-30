@@ -84,13 +84,13 @@ export function Version() {
 }
 export function DownloadButton({ hero, navigation, ...props }) {
   const { platform } = useContext(Release);
-  if (hero && platform === "ios")
+  if (!navigation && platform === "ios")
     return (
-      <div>
-        Kharcha is Android only for now. Open this page on your Android phone.
+      <div className="ios-note">
+        <span>Kharcha is Android only for now.</span>
         <CopyButton
-          value={(origin || location.origin) + "/install/"}
-          label="Copy link"
+          value={(origin || (typeof window !== "undefined" ? window.location.origin : "")) + "/install/"}
+          label="Copy install link"
         />
       </div>
     );

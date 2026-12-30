@@ -1,7 +1,7 @@
 import { Hero } from "@/sections/hero";
 import { Problem } from "@/sections/story";
-import { Benefits, Features, Highlights, PlanCard } from "@/sections/features";
-import { Connect, Gallery } from "@/sections/privacy";
+import { Benefits, Features, PlanCard } from "@/sections/features";
+import { Connect } from "@/sections/privacy";
 import { FAQ } from "@/sections/end";
 import { GetStarted, WaitlistSection } from "@/sections/download";
 import { download } from "@/content/config";
@@ -27,9 +27,7 @@ export default function Home() {
       <Problem />
       <Benefits />
       <Features />
-      <Highlights />
       <Connect />
-      <Gallery />
       <PlanCard />
       <FAQ />
       <GetStarted />

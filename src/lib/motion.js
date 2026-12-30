@@ -247,11 +247,6 @@ export function setup() {
         y: 28,
         stagger: 0.08,
       });
-      groupStagger(".highlights-grid", ".highlight-card", {
-        y: 30,
-        scale: 0.98,
-        stagger: 0.09,
-      });
       connectScroll();
       groupStagger(
         ".faq-center > [data-orientation='vertical']",

@@ -1,8 +1,10 @@
-import { Container, StatusPill } from "@/components/base";
+import { Container } from "@/components/base";
 import { Reads, Source } from "@/sections/privacy";
 import { Email } from "@/components/release";
 import { CookieSettingsButton } from "@/components/consent-banner";
 import { CONFIG, origin } from "@/content/config";
+
+const LAST_UPDATED = "30 December 2026";
 
 export const metadata = {
   title: "Privacy at Kharcha",
@@ -12,15 +14,10 @@ export const metadata = {
 };
 
 export default function Privacy() {
-  const updated = new Date().toLocaleDateString("en-IN", {
-    dateStyle: "long",
-    timeZone: "Asia/Kolkata",
-  });
-
   return (
     <Container className="guide">
       <h1>Privacy at Kharcha</h1>
-      <p>Last updated {updated}</p>
+      <p>Last updated {LAST_UPDATED}</p>
       <p className="lead">
         This page separates how the Kharcha Android app works from how this
         website works.
@@ -43,8 +40,8 @@ export default function Privacy() {
           Payments, items and shops are kept in an encrypted database. Its key
           stays in your phone’s secure storage. The app can keep encrypted
           message text to read it again when its parsers improve. You can remove
-          stored messages. Goals <StatusPill id="goals" /> will also be stored
-          locally.
+          stored messages. Goals (planned for a future release) will also be
+          stored locally.
         </p>
         <p>
           Optional App Lock uses a PIN or fingerprint and hides amounts in
@@ -58,7 +55,7 @@ export default function Privacy() {
           Drive through Android’s share sheet.
         </p>
         <p>
-          AI receipt reading <StatusPill id="receipt" /> is off in this beta.
+          AI receipt reading (planned for a future release) is currently off.
           The planned option uses your own key and requires a network
           connection.
         </p>
@@ -77,15 +74,24 @@ export default function Privacy() {
       <section id="website" style={{ marginTop: 48 }}>
         <h2>This website</h2>
         <p>
-          <strong>1. Waitlist.</strong> If you join the Kharcha 1.0 launch
-          waitlist, we collect only your email address and whether you ticked
-          the optional early-testing checkbox. We use this solely to send one
-          launch email (and optional beta invitations if requested). Submissions
-          are processed by {CONFIG.waitlistProvider}. The list is deleted within
-          30 days after the launch email is sent, or earlier on request. You can
-          unsubscribe at any time by replying “unsubscribe” or emailing{" "}
-          <a href={`mailto:${CONFIG.contactEmail}`}>{CONFIG.contactEmail}</a>.
-          Waitlist sign-ups are for visitors aged 18 or older.
+          <strong>1. Waitlist.</strong>{" "}
+          {CONFIG.waitlistEndpoint ? (
+            <>
+              If you join the Kharcha launch waitlist, we collect only your
+              email address and whether you ticked the optional early-testing
+              checkbox. We use this solely to send one launch email (and
+              optional invitations if requested). Submissions are processed by{" "}
+              {CONFIG.waitlistProvider}. The list is deleted within 30 days
+              after the launch email is sent, or earlier on request. You can
+              unsubscribe at any time by replying “unsubscribe” or emailing{" "}
+              <a href={`mailto:${CONFIG.contactEmail}`}>
+                {CONFIG.contactEmail}
+              </a>
+              . Waitlist sign-ups are for visitors aged 18 or older.
+            </>
+          ) : (
+            <>The launch waitlist is currently disabled on this website.</>
+          )}
         </p>
         <p>
           <strong>2. Analytics.</strong>{" "}
@@ -129,7 +135,7 @@ export default function Privacy() {
           (response within 7 days).
         </p>
         <p>
-          <strong>6. Last updated:</strong> {updated}.
+          <strong>6. Last updated:</strong> {LAST_UPDATED}.
         </p>
       </section>
 
