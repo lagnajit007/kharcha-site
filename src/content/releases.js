@@ -3,6 +3,27 @@ export const SIGNING_CERT_SHA256 =
 
 export const RELEASES = [
   {
+    "tag": "v1.0.1",
+    "name": "Kharcha v1.0.1",
+    "versionCode": 10,
+    "date": "30 Dec 2026",
+    "sizeMb": "83.5 MB",
+    "sha256": "a2a117f79824725646b9b96602ef2aa3a43c22514de10e482cef95657dffca10",
+    "prerelease": false,
+    "latest": true,
+    "summary": "Production polish release building on v1.0.0 (versionCode 9). No database schema migrations — existing encrypted data and backups upgrade seamlessly in place.",
+    "changes": [
+      "New Brand Icons & Wise-Inspired Splash: Normalized rupee mark, Android adaptive & monochrome themed icons, and crisp light/dark splash reveal with reduced-motion support (d2b5e1d).",
+      "UX Polish & Cleaner Hierarchy:",
+      "Unified glossary (Owed to me everywhere, docs/audits/declutter.md, 46bf8b4).",
+      "Plain text-sindoor (spend up) / text-credit (spend down) comparison deltas without pill backgrounds on Home, Recap, and Item stats (44c8be2).",
+      "P0/P1/P2 fixes: Back-stack safety, Credit Undo, PickerSheet/DeleteDataSheet migrated to AppBottomSheetModal, cold-start skeleton, honest GitHub Issues feedback copy, Change PIN flow, non-overlapping ItemSplitTree stepper, and cleaner PaymentDetail / Items / Recap (70aaf6a, ead40ce, 7d25646).",
+      "Double-Entry Prevention, Credits, Full Merchant Names & Smart Alerts:",
+      "24-hour ambiguous duplicate review banner (Merge / Keep both) + dangling ref cleanup + soft pre-save duplicate confirmation in Add payment (5bd2c43, 49c664c).",
+      "Automatic fuller payee name upgrade on merge (fixes 16-char bank SMS truncation like \"Kainath Ice Crea\" → \"Kainath Ice Cream\") while protecting user-confirmed names."
+    ]
+  },
+  {
     "tag": "v1.0.0",
     "name": "Kharcha v1.0.0",
     "versionCode": 9,
@@ -10,7 +31,7 @@ export const RELEASES = [
     "sizeMb": "83.7 MB",
     "sha256": "4bbdb88c09c5b7b96ff8ac0372227c57c264450050ef005b6f9cff8f26f618ed",
     "prerelease": false,
-    "latest": true,
+    "latest": false,
     "summary": "Package ID: app.kharcha.android",
     "changes": [
       "Cohesive v4 visual system: Edge-to-edge OverviewWash gradient in light and dark modes, 22px screen-title header hierarchy (registered in tailwind-merge), generous spacing, and smooth GPU-composited DockFade behind the floating capsule dock.",
