@@ -3,6 +3,24 @@ export const SIGNING_CERT_SHA256 =
 
 export const RELEASES = [
   {
+    "tag": "v1.0.3",
+    "name": "Kharcha v1.0.3",
+    "versionCode": null,
+    "date": "31 Dec 2026",
+    "sizeMb": "83.5 MB",
+    "sha256": "085ff2f0d9d15582c134f5200cb6924a715ad1dc297adbe8e65a2164869568f4",
+    "prerelease": false,
+    "latest": true,
+    "summary": "Android version code 12. This update does not change the database schema.",
+    "changes": [
+      "Pressing a payment now highlights the full row inside its card, while the text keeps its spacing.",
+      "Refund amounts are easier to read in dark mode. Refunds use the same payment details surface as other payments, and hiding amounts also hides the original price in a linked refund.",
+      "Monthly Recap and receipt previews have smooth rounded corners. The weekly chart opens with the selected day in view.",
+      "Home highlights stack at larger text sizes so category and item names have more room.",
+      "Kharcha.apk (sideload, 87,572,023 bytes): sha256:085ff2f0d9d15582c134f5200cb6924a715ad1dc297adbe8e65a2164869568f4"
+    ]
+  },
+  {
     "tag": "v1.0.2",
     "name": "Kharcha v1.0.2",
     "versionCode": 11,
@@ -10,7 +28,7 @@ export const RELEASES = [
     "sizeMb": "83.5 MB",
     "sha256": "84a505b7466613ea1906b13439758175024f314dfb360bf34cb57e0aeb1771ef",
     "prerelease": false,
-    "latest": true,
+    "latest": false,
     "summary": "Polish and UX release building on v1.0.1 (versionCode 10). No database schema migrations — existing encrypted data and backups upgrade seamlessly in place.",
     "changes": [
       "Interactive Home NoticeStack (9d76bf1, 0e0c68e, 713740e): Stacked notice deck with 12 dp upward peeking edges in light & dark mode, X and horizontal swipe-to-dismiss with slide+fade exit, smooth spring promotion of the next card, long-press / tap-to-expand vertical list, quiet unified <TextButton chevron> actions, and per-month recap banner dismiss.",
